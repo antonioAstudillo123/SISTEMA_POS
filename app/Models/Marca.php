@@ -2,13 +2,26 @@
 
 namespace App\Models;
 
+use Database\Factories\MarcaFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Marca extends Model
 {
+
+    use HasFactory;
+
     protected $table = 'marcas';
 
     protected $fillable = ['marca'];
+
+
+
+    protected static function newFactory()
+    {
+        return MarcaFactory::new();
+    }
+
 
 
     /** Una marca puede tener muchos productos asociados */

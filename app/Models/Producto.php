@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use Database\Factories\ProductoFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Producto extends Model
 {
+    use HasFactory;
 
     protected $table = 'productos';
 
@@ -19,6 +22,12 @@ class Producto extends Model
         'precio',
         'presentacion'
     ];
+
+
+    protected static function newFactory()
+    {
+        return ProductoFactory::new();
+    }
 
 
     /** Un producto pertenece a una categoria  */
