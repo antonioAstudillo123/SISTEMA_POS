@@ -35,7 +35,7 @@
         <main>
             @yield('main')
         </main>
-        @livewireScriptConfig
+        @livewireScripts
     </div>
 </body>
 
