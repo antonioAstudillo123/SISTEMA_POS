@@ -54,83 +54,38 @@
                                 </thead>
 
                                 <tbody class="divide-y divide-slate-100 bg-white">
-                                    <tr class="hover:bg-slate-50/70">
-                                        <td class="px-5 py-4">
-                                            <div class="font-medium text-slate-900">Coca Cola 600 ml</div>
-                                            <div class="text-xs text-slate-500">Bebidas</div>
-                                        </td>
-                                        <td class="px-5 py-4 text-slate-600">SKU-001</td>
-                                        <td class="px-5 py-4 text-right font-medium text-slate-700">$18.00</td>
-                                        <td class="px-5 py-4">
-                                            <div class="flex items-center justify-center gap-2">
-                                                <button type="button"
-                                                    class="h-9 w-9 rounded-lg border border-slate-300 bg-white text-slate-700 transition hover:bg-slate-100">−</button>
-                                                <span
-                                                    class="inline-flex min-w-[42px] justify-center rounded-lg bg-slate-100 px-3 py-2 font-semibold text-slate-800">2</span>
-                                                <button type="button"
-                                                    class="h-9 w-9 rounded-lg border border-slate-300 bg-white text-slate-700 transition hover:bg-slate-100">+</button>
-                                            </div>
-                                        </td>
-                                        <td class="px-5 py-4 text-right font-semibold text-slate-900">$36.00</td>
-                                        <td class="px-5 py-4">
-                                            <div class="flex items-center justify-center">
-                                                <button type="button"
-                                                    class="rounded-lg px-3 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50">Quitar</button>
-                                            </div>
-                                        </td>
-                                    </tr>
 
-                                    <tr class="hover:bg-slate-50/70">
-                                        <td class="px-5 py-4">
-                                            <div class="font-medium text-slate-900">Sabritas Original</div>
-                                            <div class="text-xs text-slate-500">Botanas</div>
-                                        </td>
-                                        <td class="px-5 py-4 text-slate-600">SKU-014</td>
-                                        <td class="px-5 py-4 text-right font-medium text-slate-700">$20.00</td>
-                                        <td class="px-5 py-4">
-                                            <div class="flex items-center justify-center gap-2">
-                                                <button type="button"
-                                                    class="h-9 w-9 rounded-lg border border-slate-300 bg-white text-slate-700 transition hover:bg-slate-100">−</button>
-                                                <span
-                                                    class="inline-flex min-w-[42px] justify-center rounded-lg bg-slate-100 px-3 py-2 font-semibold text-slate-800">1</span>
-                                                <button type="button"
-                                                    class="h-9 w-9 rounded-lg border border-slate-300 bg-white text-slate-700 transition hover:bg-slate-100">+</button>
-                                            </div>
-                                        </td>
-                                        <td class="px-5 py-4 text-right font-semibold text-slate-900">$20.00</td>
-                                        <td class="px-5 py-4">
-                                            <div class="flex items-center justify-center">
-                                                <button type="button"
-                                                    class="rounded-lg px-3 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50">Quitar</button>
-                                            </div>
-                                        </td>
-                                    </tr>
-
-                                    <tr class="hover:bg-slate-50/70">
-                                        <td class="px-5 py-4">
-                                            <div class="font-medium text-slate-900">Pan Blanco Bimbo</div>
-                                            <div class="text-xs text-slate-500">Panadería</div>
-                                        </td>
-                                        <td class="px-5 py-4 text-slate-600">SKU-030</td>
-                                        <td class="px-5 py-4 text-right font-medium text-slate-700">$42.00</td>
-                                        <td class="px-5 py-4">
-                                            <div class="flex items-center justify-center gap-2">
-                                                <button type="button"
-                                                    class="h-9 w-9 rounded-lg border border-slate-300 bg-white text-slate-700 transition hover:bg-slate-100">−</button>
-                                                <span
-                                                    class="inline-flex min-w-[42px] justify-center rounded-lg bg-slate-100 px-3 py-2 font-semibold text-slate-800">1</span>
-                                                <button type="button"
-                                                    class="h-9 w-9 rounded-lg border border-slate-300 bg-white text-slate-700 transition hover:bg-slate-100">+</button>
-                                            </div>
-                                        </td>
-                                        <td class="px-5 py-4 text-right font-semibold text-slate-900">$42.00</td>
-                                        <td class="px-5 py-4">
-                                            <div class="flex items-center justify-center">
-                                                <button type="button"
-                                                    class="rounded-lg px-3 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50">Quitar</button>
-                                            </div>
-                                        </td>
-                                    </tr>
+                                    @forelse ($this->productosAgregados as $item)
+                                        <tr class="hover:bg-slate-50/70">
+                                            <td class="px-5 py-4">
+                                                <div class="font-medium text-slate-900">{{ $item['nombre'] }}</div>
+                                                <div class="text-xs text-slate-500">{{ $item['categoria'] }}</div>
+                                            </td>
+                                            <td class="px-5 py-4 text-slate-600">{{ $item['sku'] }}</td>
+                                            <td class="px-5 py-4 text-right font-medium text-slate-700">
+                                                ${{ number_format($item['precio'], 2, '.', ',') }}</td>
+                                            <td class="px-5 py-4">
+                                                <div class="flex items-center justify-center gap-2">
+                                                    <button type="button"
+                                                        class="h-9 w-9 rounded-lg border border-slate-300 bg-white text-slate-700 transition hover:bg-slate-100">−</button>
+                                                    <span
+                                                        class="inline-flex min-w-[42px] justify-center rounded-lg bg-slate-100 px-3 py-2 font-semibold text-slate-800">{{ $item['cantidad'] }}</span>
+                                                    <button type="button"
+                                                        class="h-9 w-9 rounded-lg border border-slate-300 bg-white text-slate-700 transition hover:bg-slate-100">+</button>
+                                                </div>
+                                            </td>
+                                            <td class="px-5 py-4 text-right font-semibold text-slate-900">
+                                                ${{ number_format($item['importe'], 2, '.', ',') }}</td>
+                                            <td class="px-5 py-4">
+                                                <div class="flex items-center justify-center">
+                                                    <button type="button"
+                                                        class="rounded-lg px-3 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50">Quitar</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <p>No hay productos</p>
+                                    @endforelse
                                 </tbody>
                             </table>
                         </div>
