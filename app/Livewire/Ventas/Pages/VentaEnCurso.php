@@ -34,6 +34,13 @@ class VentaEnCurso extends Component
     }
 
 
+    #[Computed]
+    public function totalDeProductos()
+    {
+        return count($this->items);
+    }
+
+
     /***
      * Este metodo esta en la escucha de un evento del buscador de producto
      */

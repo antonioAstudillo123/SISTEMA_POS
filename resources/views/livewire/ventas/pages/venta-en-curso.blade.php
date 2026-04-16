@@ -36,7 +36,8 @@
                             </div>
 
                             <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
-                                3 productos
+                                {{ $this->totalDeProductos }}
+                                {{ $this->totalDeProductos === 1 ? 'producto' : 'productos' }}
                             </span>
                         </div>
 
@@ -63,7 +64,7 @@
                                             </td>
                                             <td class="px-5 py-4 text-slate-600">{{ $item['sku'] }}</td>
                                             <td class="px-5 py-4 text-right font-medium text-slate-700">
-                                                ${{ number_format($item['precio'], 2, '.', ',') }}</td>
+                                                ${{ format_money($item['precio']) }}</td>
                                             <td class="px-5 py-4">
                                                 <div class="flex items-center justify-center gap-2">
                                                     <button type="button"
@@ -75,7 +76,7 @@
                                                 </div>
                                             </td>
                                             <td class="px-5 py-4 text-right font-semibold text-slate-900">
-                                                ${{ number_format($item['importe'], 2, '.', ',') }}</td>
+                                                ${{ format_money($item['importe']) }}</td>
                                             <td class="px-5 py-4">
                                                 <div class="flex items-center justify-center">
                                                     <button type="button"
