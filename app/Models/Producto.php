@@ -3,8 +3,10 @@
 namespace App\Models;
 
 use Database\Factories\ProductoFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+
 
 class Producto extends Model
 {
@@ -48,5 +50,12 @@ class Producto extends Model
     public function detallesVenta()
     {
         return $this->hasMany(DetalleVenta::class, 'producto_id', 'id');
+    }
+
+
+    //Scope para filtrar solo productos activos
+    public function scopeActivos(Builder $query): Builder
+    {
+        return $query->where('activo', true);
     }
 }

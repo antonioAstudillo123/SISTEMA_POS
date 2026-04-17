@@ -1,6 +1,7 @@
 <?php
 
-namespace App\Application\Producto\BuscarProducto;
+namespace App\Application\Producto\Queries\BuscarProducto;
+
 
 use App\Models\Producto;
 use Illuminate\Database\Eloquent\Builder;

@@ -2,7 +2,8 @@
 
 namespace App\Livewire\Ventas\Pages;
 
-use App\Application\Producto\BuscarProducto\BuscarProducto;
+
+use App\Application\Producto\Queries\BuscarProducto\BuscarProducto;
 use App\Models\Producto;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
@@ -61,6 +62,7 @@ class VentaEnCurso extends Component
         if ($result) {
             $this->agregarItem($this->mapearProductoAItem($result));
         } else {
+            dump('No me deja añadirlo');
         }
     }
 
@@ -69,7 +71,7 @@ class VentaEnCurso extends Component
     {
         return  app(BuscarProducto::class)->execute($termino)->with(['categoria' => function ($query) {
             $query->select('id', 'nombre');
-        }])->select('id', 'nombre', 'sku', 'precio', 'categoria_id')->first();
+        }])->select('id', 'nombre', 'sku', 'precio', 'categoria_id')->activos()->first();
     }
 
 
