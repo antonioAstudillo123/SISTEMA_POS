@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Application\Producto\Queries\BuscarProducto;
+namespace App\Application\Producto\Queries\BuscarProductosPorCriterio;
 
 
 use App\Models\Producto;
@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 
 
-class BuscarProducto
+class BuscarProductosPorCriterio
 {
 
     public function __construct(private Producto $modelo) {}

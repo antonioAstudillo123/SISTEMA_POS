@@ -3,7 +3,10 @@
 namespace App\Livewire\Ventas\Pages;
 
 
-use App\Application\Producto\Queries\BuscarProducto\BuscarProducto;
+use App\Application\Producto\Queries\BuscarProductosPorCriterio\BuscarProductosPorCriterio;
+use App\Application\Venta\Commands\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCurso;
+use App\Application\Venta\Commands\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCursoIn;
+use App\Application\Venta\Commands\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCursoOut;
 use App\Models\Producto;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
@@ -54,53 +57,19 @@ class VentaEnCurso extends Component
 
     private function agregarProducto(string $termino)
     {
-        $result = $this->obtenerProducto($termino);
+        $resultado = app(AgregarProductoVentaEnCurso::class)->execute(new AgregarProductoVentaEnCursoIn($termino, $this->items));
 
-        //Si el producto existe, lo agregamos a la propiedas items, caso contrario, emitimos un evento para notificarle 
-        //al usuario que no existen coincidencias para el producto buscado. 
 
-        if ($result) {
-            $this->agregarItem($this->mapearProductoAItem($result));
-        } else {
-            dump('No me deja añadirlo');
+        switch ($resultado->tipo) {
+            case AgregarProductoVentaEnCursoOut::PRODUCTO_AGREGADO:
+                $this->items = $resultado->data;
+                break;
+            case AgregarProductoVentaEnCursoOut::PRODUCTO_NO_ENCONTRADO:
+                dump('Producto no encontrado');
+                break;
+            case AgregarProductoVentaEnCursoOut::PRODUCTO_SIN_STOCK:
+                dump('Producto sin stock');
+                break;
         }
-    }
-
-
-    private function obtenerProducto(string $termino): ?Producto
-    {
-        return  app(BuscarProducto::class)->execute($termino)->with(['categoria' => function ($query) {
-            $query->select('id', 'nombre');
-        }])->select('id', 'nombre', 'sku', 'precio', 'categoria_id')->activos()->first();
-    }
-
-
-    private function agregarItem(array $item)
-    {
-        $result = $this->buscarItem($item);
-
-        if (is_null($result)) {
-            $this->items[] = $item;
-        } else {
-            $this->items[$result]['cantidad']++;
-        }
-    }
-
-
-    private function buscarItem(array $item)
-    {
-        return array_find_key($this->items, fn($elemento) => $elemento['producto_id'] === $item['producto_id']);
-    }
-
-    private function mapearProductoAItem($producto): array
-    {
-        return [
-            'producto_id' => $producto->id,
-            'nombre' => $producto->nombre,
-            'sku' => $producto->sku,
-            'categoria' => $producto->categoria->nombre,
-            'precio' => $producto->precio,
-            'cantidad' => 1,
-        ];
     }
 }

@@ -58,4 +58,17 @@ class Producto extends Model
     {
         return $query->where('activo', true);
     }
+
+
+    public function scopeConStock(Builder $query, int $cantidad): Builder
+    {
+
+        return $query->where('stock', '>=', $cantidad);
+    }
+
+
+    public function tieneStockSuficiente(int $cantidad): bool
+    {
+        return $this->stock >= $cantidad;
+    }
 }
