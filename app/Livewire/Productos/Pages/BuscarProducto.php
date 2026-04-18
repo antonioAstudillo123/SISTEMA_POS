@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Productos\Pages;
 
+use Livewire\Attributes\On;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 
@@ -64,5 +65,12 @@ class BuscarProducto extends Component
         $this->termino = trim($this->termino);
         $this->validate();
         $this->dispatch('buscarProducto', termino: $this->termino);
+    }
+
+
+    #[On('limpiarInput')]
+    public function limpiarInput()
+    {
+        $this->termino = '';
     }
 }

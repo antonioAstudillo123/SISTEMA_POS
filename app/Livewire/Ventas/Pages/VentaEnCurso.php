@@ -3,11 +3,9 @@
 namespace App\Livewire\Ventas\Pages;
 
 
-use App\Application\Producto\Queries\BuscarProductosPorCriterio\BuscarProductosPorCriterio;
 use App\Application\Venta\Commands\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCurso;
 use App\Application\Venta\Commands\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCursoIn;
 use App\Application\Venta\Commands\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCursoOut;
-use App\Models\Producto;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -63,6 +61,7 @@ class VentaEnCurso extends Component
         switch ($resultado->tipo) {
             case AgregarProductoVentaEnCursoOut::PRODUCTO_AGREGADO:
                 $this->items = $resultado->data;
+                $this->dispatch('limpiarInput');
                 break;
             case AgregarProductoVentaEnCursoOut::PRODUCTO_NO_ENCONTRADO:
                 dump('Producto no encontrado');
