@@ -1,10 +1,11 @@
 <?php
 
 
-namespace App\Application\Venta\Commands\AgregarProductoVentaEnCurso;
+namespace App\Application\Venta\UseCases\AgregarProductoVentaEnCurso;
 
-use App\Application\Producto\Queries\BuscarProductosPorCriterio\BuscarProductosPorCriterio;
-use App\Application\Venta\Commands\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCursoIn;
+use App\Application\Producto\Services\BuscarProductosPorCriterio\BuscarProductosPorCriterio;
+use App\Application\Venta\UseCases\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCursoIn;
+use App\Application\Venta\UseCases\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCursoOut;
 use App\Models\Producto;
 
 class AgregarProductoVentaEnCurso

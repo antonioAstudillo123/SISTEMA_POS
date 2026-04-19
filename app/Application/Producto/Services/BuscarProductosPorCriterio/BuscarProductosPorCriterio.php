@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Application\Producto\Queries\BuscarProductosPorCriterio;
+namespace App\Application\Producto\Services\BuscarProductosPorCriterio;
 
 
 use App\Models\Producto;

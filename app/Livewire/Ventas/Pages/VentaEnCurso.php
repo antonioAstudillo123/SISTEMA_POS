@@ -2,10 +2,9 @@
 
 namespace App\Livewire\Ventas\Pages;
 
-
-use App\Application\Venta\Commands\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCurso;
-use App\Application\Venta\Commands\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCursoIn;
-use App\Application\Venta\Commands\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCursoOut;
+use App\Application\Venta\UseCases\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCurso;
+use App\Application\Venta\UseCases\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCursoIn;
+use App\Application\Venta\UseCases\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCursoOut;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;

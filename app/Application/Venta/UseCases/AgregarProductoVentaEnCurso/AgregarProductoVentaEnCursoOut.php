@@ -1,8 +1,7 @@
 <?php
 
 
-namespace App\Application\Venta\Commands\AgregarProductoVentaEnCurso;
-
+namespace App\Application\Venta\UseCases\AgregarProductoVentaEnCurso;
 
 
 class AgregarProductoVentaEnCursoOut
