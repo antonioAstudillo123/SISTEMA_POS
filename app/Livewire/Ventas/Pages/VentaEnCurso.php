@@ -2,6 +2,9 @@
 
 namespace App\Livewire\Ventas\Pages;
 
+
+use App\Application\Producto\Resolvers\Busqueda\ProductoResolver;
+use App\Application\Producto\Resolvers\Busqueda\TipoResolucionProducto;
 use App\Application\Venta\UseCases\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCurso;
 use App\Application\Venta\UseCases\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCursoIn;
 use App\Application\Venta\UseCases\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCursoOut;
@@ -54,7 +57,8 @@ class VentaEnCurso extends Component
 
     private function agregarProducto(string $termino)
     {
-        $resultado = app(AgregarProductoVentaEnCurso::class)->execute(new AgregarProductoVentaEnCursoIn($termino, $this->items));
+        $producto = app(ProductoResolver::class)->por(TipoResolucionProducto::POR_TERMINO, $termino);
+        $resultado = app(AgregarProductoVentaEnCurso::class)->execute(new AgregarProductoVentaEnCursoIn($producto, $this->items));
 
 
         switch ($resultado->tipo) {
