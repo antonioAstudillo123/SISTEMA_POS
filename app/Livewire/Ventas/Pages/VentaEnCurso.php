@@ -72,4 +72,11 @@ class VentaEnCurso extends Component
                 break;
         }
     }
+
+
+    //Este método se manda a llamar desde un evento click en el DOM. Recibe como parametro el id del producto que se desea incrementar su cantidad
+    public function incrementarItem(int $producto_id)
+    {
+        $this->agregarProducto(TipoResolucionProducto::POR_ID, $producto_id);
+    }
 }

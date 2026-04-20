@@ -4,8 +4,10 @@
 namespace App\Application\Producto\Resolvers\Busqueda;
 
 use App\Application\Producto\Resolvers\Busqueda\TipoResolucionProducto;
+use App\Application\Producto\Services\BuscarProductosPorCriterio\BuscarProductoPorId;
 use App\Application\Producto\Services\BuscarProductosPorCriterio\BuscarProductosPorCriterio;
 use App\Models\Producto;
+use Illuminate\Database\Eloquent\Builder;
 
 class ProductoResolver
 {
@@ -13,9 +15,17 @@ class ProductoResolver
     {
 
         return match ($tipoResolucion) {
-            TipoResolucionProducto::POR_TERMINO => app(BuscarProductosPorCriterio::class)->execute($valor)->with(['categoria' => function ($query) {
-                $query->select('id', 'nombre');
-            }])->select('id', 'nombre', 'sku', 'precio', 'stock', 'categoria_id')->activos()->first()
+            TipoResolucionProducto::POR_TERMINO =>  $this->prepararConsulta(app(BuscarProductosPorCriterio::class)->execute($valor)),
+            TipoResolucionProducto::POR_ID => $this->prepararConsulta(app(BuscarProductoPorId::class)->execute($valor)),
         };
+    }
+
+
+    private function prepararConsulta(Builder $query): ?Producto
+    {
+        return $query->conCategoria()
+            ->seleccionarCampos(['id', 'nombre', 'sku', 'precio', 'stock', 'categoria_id'])
+            ->activos()
+            ->first();
     }
 }

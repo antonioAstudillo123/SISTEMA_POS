@@ -26,10 +26,20 @@ class Producto extends Model
     ];
 
 
+    /**
+     * FACTORYS
+     */
+
+
     protected static function newFactory()
     {
         return ProductoFactory::new();
     }
+
+
+    /**
+     * BLOQUE DE RELACIONES
+     */
 
 
     /** Un producto pertenece a una categoria  */
@@ -52,14 +62,23 @@ class Producto extends Model
         return $this->hasMany(DetalleVenta::class, 'producto_id', 'id');
     }
 
+    /**
+     * BLOQUE DE REGLAS DE NEGOCIO
+     */
 
-    //Scope para filtrar solo productos activos
-    public function scopeActivos(Builder $query): Builder
+
+    //Regla de negocio la cual valida que el producto actual, tenga stock suficiente 
+    public function tieneStockSuficiente(int $cantidad): bool
     {
-        return $query->where('activo', true);
+        return $this->stock >= $cantidad;
     }
 
+    /**
+     * BLOQUE DE SCOPES
+     */
 
+
+    //Scope para filtrar solo aquellos productos que tengan un stock mayor a la cantidad que manden 
     public function scopeConStock(Builder $query, int $cantidad): Builder
     {
 
@@ -67,8 +86,23 @@ class Producto extends Model
     }
 
 
-    public function tieneStockSuficiente(int $cantidad): bool
+    /**Obtenemos la categoria de un producto especifico */
+    public function scopeConCategoria(Builder $query): Builder
     {
-        return $this->stock >= $cantidad;
+        return $query->with(['categoria' => function ($query) {
+            $query->select('id', 'nombre');
+        }]);
+    }
+
+    public function scopeSeleccionarCampos(Builder $query, array $campos): Builder
+    {
+        return $query->select($campos);
+    }
+
+
+    //Scope para filtrar solo productos activos
+    public function scopeActivos(Builder $query): Builder
+    {
+        return $query->where('activo', true);
     }
 }
