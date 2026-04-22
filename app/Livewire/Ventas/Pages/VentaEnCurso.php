@@ -64,10 +64,23 @@ class VentaEnCurso extends Component
     {
         $resultado = app(AgregarProductoVentaEnCurso::class)->execute(new AgregarProductoVentaEnCursoIn($tipoResolucion, $valor, $this->items));
 
+        $this->manejarResultadoAgregarProducto($resultado);
+    }
 
-        switch ($resultado->tipo) {
+
+    //Este método se manda a llamar desde un evento click en el DOM. Recibe como parametro el id del producto que se desea incrementar su cantidad
+    public function incrementarItem(int $producto_id)
+    {
+        $this->agregarProducto(TipoResolucionProducto::POR_ID, $producto_id);
+    }
+
+
+
+    private function manejarResultadoAgregarProducto(AgregarProductoVentaEnCursoOut $out)
+    {
+        switch ($out->tipo) {
             case AgregarProductoVentaEnCursoOut::PRODUCTO_AGREGADO:
-                $this->items = $resultado->data;
+                $this->items = $out->data;
                 $this->dispatch('limpiarInput');
                 break;
             case AgregarProductoVentaEnCursoOut::PRODUCTO_NO_ENCONTRADO:
@@ -80,22 +93,20 @@ class VentaEnCurso extends Component
     }
 
 
-    //Este método se manda a llamar desde un evento click en el DOM. Recibe como parametro el id del producto que se desea incrementar su cantidad
-    public function incrementarItem(int $producto_id)
-    {
-        $this->agregarProducto(TipoResolucionProducto::POR_ID, $producto_id);
-    }
-
-
 
     public function decrementarItem(int $producto_id)
     {
 
         $resultado = app(DecrementarProductoVentaEnCurso::class)->execute(new DecrementarProductoVentaEnCursoIn($producto_id, $this->items));
 
-        switch ($resultado->tipoSalida) {
+        $this->manejarResultadoDecrementarItem($resultado);
+    }
+
+    private function manejarResultadoDecrementarItem(DecrementarProductoVentaEnCursoOut $out)
+    {
+        switch ($out->tipoSalida) {
             case DecrementarProductoVentaEnCursoOut::PRODUCTO_DECREMENTADO:
-                $this->items = $resultado->items;
+                $this->items = $out->items;
                 break;
             case DecrementarProductoVentaEnCursoOut::PRODUCTO_EN_CANTIDAD_MINIMA:
                 dump('El producto ya no puede decrementarse');
@@ -108,9 +119,15 @@ class VentaEnCurso extends Component
     {
         $resultado = app(EliminarProductoVentaEnCurso::class)->execute(new EliminarProductoVentaEnCursoIn($producto_id, $this->items));
 
-        switch ($resultado->tipoSalida) {
+        $this->manejarResultadoEliminacionItem($resultado);
+    }
+
+
+    private function manejarResultadoEliminacionItem(EliminarProductoVentaEnCursoOut $out)
+    {
+        switch ($out->tipoSalida) {
             case EliminarProductoVentaEnCursoOut::PRODUCTO_ELIMINADO:
-                $this->items = $resultado->items;
+                $this->items = $out->items;
                 break;
             case EliminarProductoVentaEnCursoOut::PRODUCTO_NO_ENCONTRADO:
                 dump('El producto no existe');
