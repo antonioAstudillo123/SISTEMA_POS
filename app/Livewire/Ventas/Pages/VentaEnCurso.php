@@ -7,6 +7,9 @@ use App\Application\Producto\Resolvers\Busqueda\TipoResolucionProducto;
 use App\Application\Venta\UseCases\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCurso;
 use App\Application\Venta\UseCases\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCursoIn;
 use App\Application\Venta\UseCases\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCursoOut;
+use App\Application\Venta\UseCases\DecrementarProductoVentaEnCurso\DecrementarProductoVentaEnCurso;
+use App\Application\Venta\UseCases\DecrementarProductoVentaEnCurso\DecrementarProductoVentaEnCursoIn;
+use App\Application\Venta\UseCases\DecrementarProductoVentaEnCurso\DecrementarProductoVentaEnCursoOut;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -78,5 +81,22 @@ class VentaEnCurso extends Component
     public function incrementarItem(int $producto_id)
     {
         $this->agregarProducto(TipoResolucionProducto::POR_ID, $producto_id);
+    }
+
+
+
+    public function decrementarItem(int $producto_id)
+    {
+
+        $resultado = app(DecrementarProductoVentaEnCurso::class)->execute(new DecrementarProductoVentaEnCursoIn($producto_id, $this->items));
+
+        switch ($resultado->tipoSalida) {
+            case DecrementarProductoVentaEnCursoOut::PRODUCTO_DECREMENTADO:
+                $this->items = $resultado->items;
+                break;
+            case DecrementarProductoVentaEnCursoOut::PRODUCTO_EN_CANTIDAD_MINIMA:
+                dump('El producto ya no puede decrementarse');
+                break;
+        }
     }
 }
