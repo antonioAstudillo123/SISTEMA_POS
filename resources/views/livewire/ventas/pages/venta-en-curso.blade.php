@@ -82,6 +82,7 @@
                                             <td class="px-5 py-4">
                                                 <div class="flex items-center justify-center">
                                                     <button type="button"
+                                                        wire:click="eliminarItem({{ $item['producto_id'] }})"
                                                         class="rounded-lg px-3 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50">Quitar</button>
                                                 </div>
                                             </td>

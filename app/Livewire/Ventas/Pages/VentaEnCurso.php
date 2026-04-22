@@ -10,6 +10,9 @@ use App\Application\Venta\UseCases\AgregarProductoVentaEnCurso\AgregarProductoVe
 use App\Application\Venta\UseCases\DecrementarProductoVentaEnCurso\DecrementarProductoVentaEnCurso;
 use App\Application\Venta\UseCases\DecrementarProductoVentaEnCurso\DecrementarProductoVentaEnCursoIn;
 use App\Application\Venta\UseCases\DecrementarProductoVentaEnCurso\DecrementarProductoVentaEnCursoOut;
+use App\Application\Venta\UseCases\EliminarProductoVentaEnCurso\EliminarProductoVentaEnCurso;
+use App\Application\Venta\UseCases\EliminarProductoVentaEnCurso\EliminarProductoVentaEnCursoIn;
+use App\Application\Venta\UseCases\EliminarProductoVentaEnCurso\EliminarProductoVentaEnCursoOut;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -96,6 +99,21 @@ class VentaEnCurso extends Component
                 break;
             case DecrementarProductoVentaEnCursoOut::PRODUCTO_EN_CANTIDAD_MINIMA:
                 dump('El producto ya no puede decrementarse');
+                break;
+        }
+    }
+
+
+    public function eliminarItem(int $producto_id)
+    {
+        $resultado = app(EliminarProductoVentaEnCurso::class)->execute(new EliminarProductoVentaEnCursoIn($producto_id, $this->items));
+
+        switch ($resultado->tipoSalida) {
+            case EliminarProductoVentaEnCursoOut::PRODUCTO_ELIMINADO:
+                $this->items = $resultado->items;
+                break;
+            case EliminarProductoVentaEnCursoOut::PRODUCTO_NO_ENCONTRADO:
+                dump('El producto no existe');
                 break;
         }
     }

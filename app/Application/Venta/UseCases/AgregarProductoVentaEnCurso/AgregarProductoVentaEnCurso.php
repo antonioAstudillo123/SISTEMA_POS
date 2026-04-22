@@ -4,6 +4,7 @@
 namespace App\Application\Venta\UseCases\AgregarProductoVentaEnCurso;
 
 use App\Application\Producto\Resolvers\Busqueda\ProductoResolver;
+use App\Application\Venta\Services\BuscarProductoEnItems;
 use App\Application\Venta\UseCases\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCursoIn;
 use App\Application\Venta\UseCases\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCursoOut;
 use App\Models\Producto;
@@ -30,7 +31,7 @@ class AgregarProductoVentaEnCurso
 
 
         //Si el producto existe, entonces buscamos dentro del array de items, si el modelo obtenido ya se encuentra almacenado en items 
-        $indiceItem = $this->buscarItem($in->items, $producto->id);
+        $indiceItem = app(BuscarProductoEnItems::class)->buscarIndiceItemPorProductoId($producto->id, $in->items);
 
         //Modificamos la cantidad que se pretende añadir
         $cantidad = is_null($indiceItem) ? $in->cantidad : $in->cantidad + (int) $in->items[$indiceItem]['cantidad'];
@@ -70,12 +71,5 @@ class AgregarProductoVentaEnCurso
 
         $items[$indiceItem]['cantidad'] = $item['cantidad'];
         return $items;
-    }
-
-
-
-    private function buscarItem(array $items, int $id)
-    {
-        return array_find_key($items, fn($elemento) => $elemento['producto_id'] === $id);
     }
 }

@@ -2,6 +2,9 @@
 
 namespace App\Application\Venta\UseCases\DecrementarProductoVentaEnCurso;
 
+use App\Application\Venta\Services\BuscarProductoEnItems;
+use App\Application\Venta\UseCases\DecrementarProductoVentaEnCurso\DecrementarProductoVentaEnCursoIn;
+
 
 class DecrementarProductoVentaEnCurso
 {
@@ -21,8 +24,8 @@ class DecrementarProductoVentaEnCurso
     public function execute(DecrementarProductoVentaEnCursoIn $in)
     {
 
-        $indiceItem = $this->buscarProductoItem($in->producto_id, $in->items);
 
+        $indiceItem = app(BuscarProductoEnItems::class)->buscarIndiceItemPorProductoId($in->producto_id, $in->items);
 
         if (is_null($indiceItem)) {
             return new DecrementarProductoVentaEnCursoOut(tipoSalida: DecrementarProductoVentaEnCursoOut::PRODUCTO_NO_ENCONTRADO);
@@ -37,17 +40,5 @@ class DecrementarProductoVentaEnCurso
         $items[$indiceItem]['cantidad']--;
 
         return new DecrementarProductoVentaEnCursoOut(tipoSalida: DecrementarProductoVentaEnCursoOut::PRODUCTO_DECREMENTADO, items: $items);
-    }
-
-
-    /**
-     * El metodo array find key, busca un elemento basado en una condicion dentro de un conjunto de datos (arrays)
-     * si lo encuentra, retorna el indice del elemento encontrado, en caso de que no lo encuentre, retorna null. 
-     */
-
-    private function buscarProductoItem(int $producto_id, array $items)
-    {
-
-        return array_find_key($items, fn($elemento) => $elemento['producto_id'] === $producto_id);
     }
 }
