@@ -7,6 +7,7 @@ return [
         'producto_sin_stock'     => 'No hay existencias disponibles para cubrir la cantidad solicitada.',
         'cantidad_minima'        => 'Has alcanzado el límite mínimo (1). Si no lo necesitas, elimina el artículo del carrito.',
         'stock_insuficiente'     => 'Solo quedan :cantidad unidades disponibles en inventario.',
+        'productos_faltantes' => 'No se puede procesar la venta. Algunos productos ya no están disponibles o no existen.',
 
         // Acciones de Éxito
         'producto_agregado'      => 'Producto añadido correctamente al carrito.',

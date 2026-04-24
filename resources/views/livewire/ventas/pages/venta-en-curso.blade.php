@@ -163,7 +163,7 @@
                             </div>
 
                             <div class="space-y-3">
-                                <button type="button"
+                                <button type="button" wire:click="registrarVenta"
                                     class="w-full rounded-xl bg-white px-4 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100">
                                     Confirmar venta
                                 </button>

@@ -13,6 +13,9 @@ use App\Application\Venta\UseCases\DecrementarProductoVentaEnCurso\DecrementarPr
 use App\Application\Venta\UseCases\EliminarProductoVentaEnCurso\EliminarProductoVentaEnCurso;
 use App\Application\Venta\UseCases\EliminarProductoVentaEnCurso\EliminarProductoVentaEnCursoIn;
 use App\Application\Venta\UseCases\EliminarProductoVentaEnCurso\EliminarProductoVentaEnCursoOut;
+use App\Application\Venta\UseCases\RegistrarVenta\RegistrarVenta;
+use App\Application\Venta\UseCases\RegistrarVenta\RegistrarVentaIn;
+use App\Application\Venta\UseCases\RegistrarVenta\RegistrarVentaOut;
 use App\Support\Traits\AlertasGlobales;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
@@ -197,5 +200,20 @@ class VentaEnCurso extends Component
         }
 
         return true;
+    }
+
+
+
+
+    public function registrarVenta()
+    {
+        $resultado = app(RegistrarVenta::class)->execute(new RegistrarVentaIn($this->items, 'efectivo', 7000));
+
+
+        switch ($resultado->tipoSalida) {
+            case RegistrarVentaOut::PRODUCTOS_FALTANTES:
+                dump('Productos faltantes ', $resultado->data);
+                break;
+        }
     }
 }
