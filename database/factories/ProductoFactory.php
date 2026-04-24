@@ -140,9 +140,9 @@ class ProductoFactory extends Factory
             'nombre' => $this->faker->unique->randomElement($nombresProductos),
             'descripcion' => $this->faker->sentence(10),
             'sku' => $this->faker->unique()->bothify('PROD-####-????'),
-            'precio' => $this->faker->randomFloat(2, 50, 2000),
+            'precio' => $this->faker->randomFloat(2, 50, 500),
             'activo' => $this->faker->boolean(80), // 80% de probabilidad de ser true,
-            'stock' => $this->faker->numberBetween(0, 100), // Genera un entero entre 0 y 100
+            'stock' => $this->faker->numberBetween(0, 20), // Genera un entero entre 0 y 100
             'presentacion' => $this->faker->randomElement(['Pieza', 'Caja x12', 'Paquete', 'Unidad']),
             'created_at' => $this->faker->dateTimeBetween('-6 months', 'now'),
 

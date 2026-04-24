@@ -25,11 +25,23 @@ class VentaEnCurso extends Component
     use AlertasGlobales;
 
     public array $items = [];
+    public ?float $montoRecibido = 0;
 
     public function render()
     {
         return view('livewire.ventas.pages.venta-en-curso');
     }
+
+
+    #[Computed]
+    public function cambioCalculado(): float
+    {
+        if ($this->esPosibleCalcularCambio()) {
+            return $this->montoRecibido - $this->calcularTotalItems();;
+        }
+        return 0.0;
+    }
+
 
     #[Computed]
     public function subtotal(): float
@@ -44,8 +56,6 @@ class VentaEnCurso extends Component
 
         return $this->calcularTotalItems();
     }
-
-
 
 
     #[Computed]
@@ -162,5 +172,30 @@ class VentaEnCurso extends Component
         return  array_reduce($this->items, function ($subtotal, $item) {
             return $subtotal += ($item['cantidad'] * $item['precio']);
         }, 0);
+    }
+
+
+    public function updatedMontoRecibido()
+    {
+        if (!$this->esPosibleCalcularCambio()) {
+            $this->toastError('El monto recibido es menor a la cantidad total de la compra');
+        }
+    }
+
+    private function esPosibleCalcularCambio(): bool
+    {
+        if (!(count($this->items) > 0 && $this->montoRecibido !== 0.0)) {
+
+            return false;
+        }
+
+
+        $total = $this->calcularTotalItems();
+
+        if ($total > $this->montoRecibido) {
+            return false;
+        }
+
+        return true;
     }
 }

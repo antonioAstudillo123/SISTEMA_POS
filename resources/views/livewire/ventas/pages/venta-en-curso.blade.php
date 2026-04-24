@@ -143,13 +143,15 @@
                                 <div>
                                     <label for="monto_recibido"
                                         class="mb-2 block text-sm font-medium text-slate-700">Monto recibido</label>
-                                    <input id="monto_recibido" type="number" step="0.01" placeholder="0.00"
+                                    <input id="monto_recibido" wire:model.live.blur='montoRecibido' type="number"
+                                        step="0.00" placeholder="0.00"
                                         class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200">
                                 </div>
 
                                 <div class="rounded-xl bg-emerald-50 px-4 py-4">
                                     <div class="text-sm text-emerald-700">Cambio calculado</div>
-                                    <div class="mt-1 text-2xl font-bold tracking-tight text-emerald-800">$2.00</div>
+                                    <div class="mt-1 text-2xl font-bold tracking-tight text-emerald-800">
+                                        ${{ format_money($this->cambioCalculado) }}</div>
                                 </div>
                             </div>
                         </div>
