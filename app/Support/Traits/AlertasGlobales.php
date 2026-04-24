@@ -1,0 +1,43 @@
+<?php
+
+
+namespace App\Support\Traits;
+
+use Jantinnerezo\LivewireAlert\Facades\LivewireAlert;
+
+trait AlertasGlobales
+{
+
+    public function toastInfo(string $mensaje)
+    {
+        return LivewireAlert::title($mensaje)
+            ->info()
+            ->asToast()
+            ->show();
+    }
+
+
+    public function toastSucces(string $mensaje)
+    {
+        return LivewireAlert::title($mensaje)
+            ->success()
+            ->asToast()
+            ->show();
+    }
+
+    public function toastError(string $mensaje)
+    {
+        return LivewireAlert::title($mensaje)
+            ->error()
+            ->asToast()
+            ->show();
+    }
+
+    public function toastWarning(string $mensaje)
+    {
+        return LivewireAlert::title($mensaje)
+            ->warning()
+            ->asToast()
+            ->show();
+    }
+}

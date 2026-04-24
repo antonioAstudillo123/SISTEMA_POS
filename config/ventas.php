@@ -1,0 +1,17 @@
+<?php
+
+return [
+    'venta_en_curso' => [
+        // Errores o Advertencias
+        'producto_no_encontrado' => 'No se encontraron coincidencias para la búsqueda realizada.',
+        'producto_sin_stock'     => 'No hay existencias disponibles para cubrir la cantidad solicitada.',
+        'cantidad_minima'        => 'Has alcanzado el límite mínimo (1). Si no lo necesitas, elimina el artículo del carrito.',
+        'stock_insuficiente'     => 'Solo quedan :cantidad unidades disponibles en inventario.',
+
+        // Acciones de Éxito
+        'producto_agregado'      => 'Producto añadido correctamente al carrito.',
+        'producto_incrementado'  => 'Se ha actualizado la cantidad del producto.',
+        'producto_eliminado'     => 'El artículo ha sido removido de la venta actual.',
+        'carrito_vaciado'        => 'Se han quitado todos los productos del carrito.',
+    ],
+];

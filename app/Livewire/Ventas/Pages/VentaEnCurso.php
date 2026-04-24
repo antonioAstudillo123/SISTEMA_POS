@@ -13,6 +13,7 @@ use App\Application\Venta\UseCases\DecrementarProductoVentaEnCurso\DecrementarPr
 use App\Application\Venta\UseCases\EliminarProductoVentaEnCurso\EliminarProductoVentaEnCurso;
 use App\Application\Venta\UseCases\EliminarProductoVentaEnCurso\EliminarProductoVentaEnCursoIn;
 use App\Application\Venta\UseCases\EliminarProductoVentaEnCurso\EliminarProductoVentaEnCursoOut;
+use App\Support\Traits\AlertasGlobales;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -20,6 +21,9 @@ use Livewire\Component;
 
 class VentaEnCurso extends Component
 {
+
+    use AlertasGlobales;
+
     public array $items = [];
 
     public function render()
@@ -84,10 +88,10 @@ class VentaEnCurso extends Component
                 $this->dispatch('limpiarInput');
                 break;
             case AgregarProductoVentaEnCursoOut::PRODUCTO_NO_ENCONTRADO:
-                dump('Producto no encontrado');
+                $this->toastInfo(config('ventas.venta_en_curso.producto_no_encontrado'));
                 break;
             case AgregarProductoVentaEnCursoOut::PRODUCTO_SIN_STOCK:
-                dump('Producto sin stock');
+                $this->toastWarning(config('ventas.venta_en_curso.producto_sin_stock'));
                 break;
         }
     }
@@ -109,7 +113,7 @@ class VentaEnCurso extends Component
                 $this->items = $out->items;
                 break;
             case DecrementarProductoVentaEnCursoOut::PRODUCTO_EN_CANTIDAD_MINIMA:
-                dump('El producto ya no puede decrementarse');
+                $this->toastWarning(config('ventas.venta_en_curso.cantidad_minima'));
                 break;
         }
     }
@@ -128,6 +132,7 @@ class VentaEnCurso extends Component
         switch ($out->tipoSalida) {
             case EliminarProductoVentaEnCursoOut::PRODUCTO_ELIMINADO:
                 $this->items = $out->items;
+                $this->toastSucces(config('ventas.venta_en_curso.producto_eliminado'));
                 break;
             case EliminarProductoVentaEnCursoOut::PRODUCTO_NO_ENCONTRADO:
                 dump('El producto no existe');
