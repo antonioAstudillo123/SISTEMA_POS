@@ -14,6 +14,7 @@
 namespace App\Application\Venta\UseCases\RegistrarVenta;
 
 use App\Application\Producto\Services\BuscarProductosPorCriterio\ServicioCargaLoteProductos;
+use Illuminate\Support\Collection;
 
 
 class RegistrarVenta
@@ -22,30 +23,51 @@ class RegistrarVenta
     public function execute(RegistrarVentaIn $in)
     {
 
-        //obtenemos los ids que nos manda el cliente 
-        $ids = collect($in->items)->pluck('producto_id');
+        if (!$this->tieneProductos($in->items)) {
+            return new RegistrarVentaOut(RegistrarVentaOut::SIN_PRODUCTOS, config('ventas.venta_en_curso.no_hay_productos_agregados'), []);
+        }
+
+        $productoIdsSolicitados = collect($in->items)->pluck('producto_id');
 
         //obtenemos los productos que se encuentren activos y esten dentro del conjunto de productos que el cliente nos manda.
-        $productos = app(ServicioCargaLoteProductos::class)->execute($ids->all())->activos()->get();
+        $productosEncontrados = app(ServicioCargaLoteProductos::class)->execute($productoIdsSolicitados->all())->activos()->get();
 
-        //Comprobamos si el lote esta completo entre lo que se encuentra y lo que manda el cliente 
+        $productosFaltantes = $this->obtenerProductosFaltantes($productoIdsSolicitados, $productosEncontrados);
 
-        if (!$this->estaElLoteCompleto($productos->count(), $ids->count())) {
-            $productosFaltantes = $this->identificarFaltantes($productos->pluck('id'), $ids);
+
+        if (!empty($productosFaltantes)) {
             return new RegistrarVentaOut(RegistrarVentaOut::PRODUCTOS_FALTANTES, config('ventas.venta_en_curso.productos_faltantes'), ['productos' => $productosFaltantes]);
         }
     }
 
 
-
-    private function estaElLoteCompleto(int $productosEncontrados, int $productosBase): bool
+    private function obtenerProductosFaltantes(Collection $productoIdsSolicitados, Collection $productosEncontrados): array
     {
-        return ($productosEncontrados === $productosBase);
+
+        //Comprobamos si el lote esta completo entre lo que se encuentra y lo que manda el cliente 
+        if (!$this->estaElLoteCompleto($productoIdsSolicitados->count(), $productosEncontrados->count())) {
+            return $this->identificarFaltantes($productosEncontrados->pluck('id'), $productoIdsSolicitados);
+        }
+
+        return [];
     }
 
 
-    private function identificarFaltantes($productosEncontrados,   $productosOriginales)
+
+    private function estaElLoteCompleto(int $productoIdsSolicitados, int $productosEncontrados): bool
     {
-        return  $productosOriginales->diff($productosEncontrados);
+        return ($productosEncontrados === $productoIdsSolicitados);
+    }
+
+
+    private function identificarFaltantes(Collection  $productosEncontrados, Collection   $productoIdsSolicitados): array
+    {
+        return  $productoIdsSolicitados->diff($productosEncontrados)->values()->toArray();
+    }
+
+
+    private function tieneProductos(array $productos)
+    {
+        return count($productos) > 0;
     }
 }

@@ -8,6 +8,7 @@ class RegistrarVentaOut
 
     public const PRODUCTOS_FALTANTES = 1;
     public const VENTA_REGISTRADA_CON_EXITO = 2;
+    public const SIN_PRODUCTOS = 3;
 
 
     public function __construct(public string $tipoSalida, public string $mensaje, public array $data) {}
