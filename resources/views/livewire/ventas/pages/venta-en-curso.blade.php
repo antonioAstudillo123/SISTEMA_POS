@@ -108,7 +108,7 @@
                             <dl class="space-y-3 text-sm">
                                 <div class="flex items-center justify-between text-slate-600">
                                     <dt>Subtotal</dt>
-                                    <dd class="font-medium text-slate-800">$98.00</dd>
+                                    <dd class="font-medium text-slate-800">${{ format_money($this->subtotal) }}</dd>
                                 </div>
                                 <div class="flex items-center justify-between text-slate-600">
                                     <dt>Descuento</dt>
@@ -117,7 +117,7 @@
                                 <div
                                     class="flex items-center justify-between border-t border-dashed border-slate-200 pt-3 text-base font-semibold text-slate-900">
                                     <dt>Total</dt>
-                                    <dd>$98.00</dd>
+                                    <dd>${{ format_money($this->total) }}</dd>
                                 </div>
                             </dl>
                         </div>

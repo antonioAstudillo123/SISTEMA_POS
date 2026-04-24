@@ -31,10 +31,27 @@ class VentaEnCurso extends Component
         return view('livewire.ventas.pages.venta-en-curso');
     }
 
+    #[Computed]
+    public function subtotal(): float
+    {
+
+        return $this->calcularTotalItems();
+    }
+
+    #[Computed]
+    public function total(): float
+    {
+
+        return $this->calcularTotalItems();
+    }
+
+
+
 
     #[Computed]
     public function productosAgregados(): array
     {
+
         return  array_map(function ($item) {
 
             $importe = $item['cantidad'] * $item['precio'];
@@ -138,5 +155,12 @@ class VentaEnCurso extends Component
                 dump('El producto no existe');
                 break;
         }
+    }
+
+    private function calcularTotalItems(): float
+    {
+        return  array_reduce($this->items, function ($subtotal, $item) {
+            return $subtotal += ($item['cantidad'] * $item['precio']);
+        }, 0);
     }
 }
