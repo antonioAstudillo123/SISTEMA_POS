@@ -214,6 +214,8 @@ class VentaEnCurso extends Component
             case RegistrarVentaOut::PRODUCTOS_FALTANTES:
                 dump('Productos faltantes ', $resultado->data);
                 break;
+            case RegistrarVentaOut::PRODUCTOS_SIN_STOCK:
+                dump('Los siguientes productos no tienen stock suficiente', $resultado->data);
         }
     }
 }

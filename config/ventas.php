@@ -9,6 +9,8 @@ return [
         'stock_insuficiente'     => 'Solo quedan :cantidad unidades disponibles en inventario.',
         'productos_faltantes' => 'No se puede procesar la venta. Algunos productos ya no están disponibles o no existen.',
         'no_hay_productos_agregados' => 'No se puede registrar la venta porque aún no has agregado ningún producto al carrito. Por favor, selecciona al menos un artículo para continuar.',
+        'productos_carrito_invalidos' => 'Datos de productos incompletos o con formato incorrecto. Por favor, verifica las cantidades e identificadores.',
+        'productos_sin_stock_suficiente' => 'Stock insuficiente. Algunos de los productos seleccionados ya no cuentan con existencias disponibles para la cantidad solicitada.',
 
         // Acciones de Éxito
         'producto_agregado'      => 'Producto añadido correctamente al carrito.',

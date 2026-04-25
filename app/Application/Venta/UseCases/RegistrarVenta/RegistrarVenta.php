@@ -27,16 +27,36 @@ class RegistrarVenta
             return new RegistrarVentaOut(RegistrarVentaOut::SIN_PRODUCTOS, config('ventas.venta_en_curso.no_hay_productos_agregados'), []);
         }
 
-        $productoIdsSolicitados = collect($in->items)->pluck('producto_id');
 
-        //obtenemos los productos que se encuentren activos y esten dentro del conjunto de productos que el cliente nos manda.
+        if (!$this->validarEstructuraItems($in->items)) {
+
+            return new RegistrarVentaOut(RegistrarVentaOut::ESTRUCTURA_ITEMS_INVALIDA, config('ventas.venta_en_curso.productos_carrito_invalidos'), []);
+        }
+
+        //Unificamos por si nos llegan repetidos
+        $items = $this->unificarItems($in->items);
+
+
+        //Generamos un arreglo de ids de los productos que no envia el cliente, para obtener sus correspondientes productos y trabajar con ellos
+        $productoIdsSolicitados = collect($items)->pluck('producto_id');
+
+        //obtenemos los productos que se encuentren activos y esten dentro del conjunto de ids de productos que generamos a partir de los productos que el cliente envia.
         $productosEncontrados = app(ServicioCargaLoteProductos::class)->execute($productoIdsSolicitados->all())->activos()->get();
 
+        //Validamos si no hay algun producto faltante que haya sido borrado del sistema para que la venta tenga un estado consistente.
         $productosFaltantes = $this->obtenerProductosFaltantes($productoIdsSolicitados, $productosEncontrados);
-
 
         if (!empty($productosFaltantes)) {
             return new RegistrarVentaOut(RegistrarVentaOut::PRODUCTOS_FALTANTES, config('ventas.venta_en_curso.productos_faltantes'), ['productos' => $productosFaltantes]);
+        }
+
+
+        //Comprobamos si un producto no tiene stock 
+
+        $productoSinStock = $this->obtenerProductosSinStock($in->items, $productosEncontrados);
+
+        if (count($productoSinStock) > 0) {
+            return new RegistrarVentaOut(RegistrarVentaOut::PRODUCTOS_SIN_STOCK, config('ventas.venta_en_curso.productos_sin_stock_suficiente'), ['productos' => $productoSinStock]);
         }
     }
 
@@ -69,5 +89,54 @@ class RegistrarVenta
     private function tieneProductos(array $productos)
     {
         return count($productos) > 0;
+    }
+
+
+    private function validarEstructuraItems(array $items): bool
+    {
+        foreach ($items as $item) {
+
+
+            $tieneProducto = isset($item['producto_id']);
+            $tieneCantidad = isset($item['cantidad']);
+            $cantidadValida = $tieneCantidad && $item['cantidad'] > 0;
+
+            if (!$tieneProducto || !$cantidadValida) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+
+    private function obtenerProductosSinStock(array $items, Collection $productos): array
+    {
+        $productosSinStock = [];
+
+        foreach ($items as $item) {
+            $producto = $productos->find($item['producto_id']);
+
+            if (!$producto->tieneStockSuficiente($item['cantidad'])) {
+                $productosSinStock[] = $item;
+            }
+        }
+
+        return $productosSinStock;
+    }
+
+
+    private function unificarItems(array $items)
+    {
+        return collect($items)
+            ->groupBy('producto_id')
+            ->map(function ($itemsDelProducto, $productoId) {
+                return [
+                    'producto_id' => (int) $productoId,
+                    'cantidad' => $itemsDelProducto->sum('cantidad'),
+                ];
+            })
+            ->values()
+            ->toArray();
     }
 }
