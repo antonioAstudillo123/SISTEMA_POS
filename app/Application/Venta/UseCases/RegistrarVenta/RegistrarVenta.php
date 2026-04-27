@@ -14,11 +14,18 @@
 namespace App\Application\Venta\UseCases\RegistrarVenta;
 
 use App\Application\Producto\Services\BuscarProductosPorCriterio\ServicioCargaLoteProductos;
+use App\Application\Venta\Exceptions\PagoInsuficienteException;
+use App\Application\Venta\Services\ArmadorVenta;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 
 
 class RegistrarVenta
 {
+
+
+
+    public function __construct(private ArmadorVenta $armadorVenta) {}
 
     public function execute(RegistrarVentaIn $in)
     {
@@ -53,10 +60,23 @@ class RegistrarVenta
 
         //Comprobamos si un producto no tiene stock 
 
-        $productoSinStock = $this->obtenerProductosSinStock($in->items, $productosEncontrados);
+        $productoSinStock = $this->obtenerProductosSinStockSuficiente($in->items, $productosEncontrados);
 
         if (count($productoSinStock) > 0) {
-            return new RegistrarVentaOut(RegistrarVentaOut::PRODUCTOS_SIN_STOCK, config('ventas.venta_en_curso.productos_sin_stock_suficiente'), ['productos' => $productoSinStock]);
+            return new RegistrarVentaOut(RegistrarVentaOut::PRODUCTOS_SIN_STOCK_SUFICIENTE, config('ventas.venta_en_curso.productos_sin_stock_suficiente'), ['productos' => $productoSinStock]);
+        }
+
+
+
+        /** Armamos ya un conjunto de items validos, para que el armador de la venta pueda procesar con mayor facilidad */
+        $itemsPreparados = $this->prepararItemsParaVenta(collect($items), $productosEncontrados);
+
+
+        try {
+            $venta = $this->armadorVenta->preparar($itemsPreparados, $in->montoRecibido, Auth::id(), $in->tipoDePago);
+            dump($venta);
+        } catch (PagoInsuficienteException $th) {
+            dump('Hubo un problema estoy dentro del catch');
         }
     }
 
@@ -110,7 +130,7 @@ class RegistrarVenta
     }
 
 
-    private function obtenerProductosSinStock(array $items, Collection $productos): array
+    private function obtenerProductosSinStockSuficiente(array $items, Collection $productos): array
     {
         $productosSinStock = [];
 
@@ -138,5 +158,24 @@ class RegistrarVenta
             })
             ->values()
             ->toArray();
+    }
+
+
+    private function prepararItemsParaVenta(Collection $items, Collection $productosEncontrados): array
+    {
+
+        return $productosEncontrados->map(function ($producto) use ($items) {
+
+            $itemEncontrado = $items->firstWhere('producto_id', $producto->id);
+
+            return [
+                'producto_id' => $producto->id,
+                'cantidad' => $itemEncontrado['cantidad'],
+                'precio' => $producto->precio,
+                'importe' => $producto->precio * (int) $itemEncontrado['cantidad'],
+                'nombre_producto' => $producto->nombre,
+                'sku' => $producto->sku
+            ];
+        })->toArray();
     }
 }

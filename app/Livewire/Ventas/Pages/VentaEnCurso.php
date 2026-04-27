@@ -209,13 +209,15 @@ class VentaEnCurso extends Component
     {
         $resultado = app(RegistrarVenta::class)->execute(new RegistrarVentaIn($this->items, 'efectivo', 7000));
 
+        return $resultado;
 
-        switch ($resultado->tipoSalida) {
-            case RegistrarVentaOut::PRODUCTOS_FALTANTES:
-                dump('Productos faltantes ', $resultado->data);
-                break;
-            case RegistrarVentaOut::PRODUCTOS_SIN_STOCK:
-                dump('Los siguientes productos no tienen stock suficiente', $resultado->data);
-        }
+
+        // switch ($resultado->tipoSalida) {
+        //     case RegistrarVentaOut::PRODUCTOS_FALTANTES:
+        //         dump('Productos faltantes ', $resultado->data);
+        //         break;
+        //     case RegistrarVentaOut::PRODUCTOS_SIN_STOCK_SUFICIENTE:
+        //         dump('Los siguientes productos no tienen stock suficiente', $resultado->data);
+        // }
     }
 }

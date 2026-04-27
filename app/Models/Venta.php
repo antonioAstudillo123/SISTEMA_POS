@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Venta extends Model
 {
@@ -21,5 +22,15 @@ class Venta extends Model
     public function usuario()
     {
         return $this->belongsTo(User::class, 'usuario_id', 'id');
+    }
+
+
+    protected static function booted()
+    {
+        // El evento 'creating' recibe la instancia del modelo que se va a guardar
+        static::creating(function ($venta) {
+            // Generamos un folio único antes de que toque la BD
+            $venta->folio = 'VNT-' . strtoupper(Str::random(12));
+        });
     }
 }
