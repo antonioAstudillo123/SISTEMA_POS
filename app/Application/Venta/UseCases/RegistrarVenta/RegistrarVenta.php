@@ -14,8 +14,10 @@
 namespace App\Application\Venta\UseCases\RegistrarVenta;
 
 use App\Application\Producto\Services\BuscarProductosPorCriterio\ServicioCargaLoteProductos;
+use App\Application\Venta\Exceptions\NoSePudoPersistirVentaException;
 use App\Application\Venta\Exceptions\PagoInsuficienteException;
 use App\Application\Venta\Services\ArmadorVenta;
+use App\Application\Venta\Services\PersistirVentaCompleta;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 
@@ -25,7 +27,7 @@ class RegistrarVenta
 
 
 
-    public function __construct(private ArmadorVenta $armadorVenta) {}
+    public function __construct(private ArmadorVenta $armadorVenta, private PersistirVentaCompleta $persistidorVenta) {}
 
     public function execute(RegistrarVentaIn $in)
     {
@@ -74,9 +76,12 @@ class RegistrarVenta
 
         try {
             $venta = $this->armadorVenta->preparar($itemsPreparados, $in->montoRecibido, Auth::id(), $in->tipoDePago);
-            dump($venta);
-        } catch (PagoInsuficienteException $th) {
-            dump('Hubo un problema estoy dentro del catch');
+
+            $this->persistidorVenta->persistir($itemsPreparados, $venta);
+        } catch (PagoInsuficienteException $e) {
+            dump('Hubo un problema de pago insuficiente...');
+        } catch (NoSePudoPersistirVentaException $e) {
+            dump('Hubo un problema de venta no se puedo persistir');
         }
     }
 
