@@ -13,6 +13,7 @@ trait AlertasGlobales
         return LivewireAlert::title($mensaje)
             ->info()
             ->asToast()
+            ->timer(5000)
             ->show();
     }
 
@@ -38,6 +39,7 @@ trait AlertasGlobales
     {
         return LivewireAlert::title($mensaje)
             ->warning()
+            ->timer(5000)
             ->asToast()
             ->show();
     }
