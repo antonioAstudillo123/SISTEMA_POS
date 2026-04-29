@@ -26,7 +26,6 @@ class PersistirVentaCompleta
             DB::commit();
         } catch (\Throwable $th) {
             DB::rollBack();
-            dump($th->getMessage());
             throw new NoSePudoPersistirVentaException('La venta no pudo almacenarse');
         }
     }

@@ -30,6 +30,7 @@ trait AlertasGlobales
         return LivewireAlert::title($mensaje)
             ->error()
             ->asToast()
+            ->timer(5000)
             ->show();
     }
 

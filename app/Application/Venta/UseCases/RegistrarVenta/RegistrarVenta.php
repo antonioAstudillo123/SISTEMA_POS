@@ -79,10 +79,16 @@ class RegistrarVenta
 
             $this->persistidorVenta->persistir($itemsPreparados, $venta);
         } catch (PagoInsuficienteException $e) {
-            dump('Hubo un problema de pago insuficiente...');
+            return new RegistrarVentaOut(RegistrarVentaOut::PAGO_INSUFICIENTE, config('ventas.venta_en_curso.pago_insuficiente'), ['productos' => null]);
         } catch (NoSePudoPersistirVentaException $e) {
-            dump('Hubo un problema de venta no se puedo persistir');
+            return new RegistrarVentaOut(RegistrarVentaOut::NO_SE_PUDO_PERSISTIR_VENTA, config('ventas.venta_en_curso.venta_no_persistida'), ['productos' => null]);
         }
+
+        return new RegistrarVentaOut(
+            RegistrarVentaOut::VENTA_REGISTRA_CON_EXITO,
+            config('ventas.venta_en_curso.venta_registrada_con_exito'),
+            ['productos' => $itemsPreparados]
+        );
     }
 
 
