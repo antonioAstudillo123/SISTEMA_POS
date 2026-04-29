@@ -207,7 +207,7 @@ class VentaEnCurso extends Component
 
     public function registrarVenta()
     {
-        $resultado = app(RegistrarVenta::class)->execute(new RegistrarVentaIn($this->items, 'efectivo', 7000));
+        $resultado = app(RegistrarVenta::class)->execute(new RegistrarVentaIn($this->items, 'efectivo', $this->montoRecibido));
 
         return $resultado;
 

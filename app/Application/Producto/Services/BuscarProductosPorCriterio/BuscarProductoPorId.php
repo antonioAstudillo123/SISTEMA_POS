@@ -1,20 +1,19 @@
 <?php
 
 
-namespace App\Application\Producto\Services\BuscarProductosPorCriterio;
+namespace App\Application\Producto\Services\BuscarProductosPorCriterio;;
 
-use App\Models\Producto;
+use App\Application\Producto\Repositories\ProductoRepository;
 use Illuminate\Database\Eloquent\Builder;
 
 
 class BuscarProductoPorId
 {
-    public function __construct(private Producto $modelo) {}
+    public function __construct(private ProductoRepository $repository) {}
 
 
     public function execute(int $producto_id): Builder
     {
-
-        return $this->modelo->query()->where('id', $producto_id);
+        return $this->repository->queryPorId($producto_id);
     }
 }
