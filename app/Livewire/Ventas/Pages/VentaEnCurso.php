@@ -207,6 +207,13 @@ class VentaEnCurso extends Component
 
     public function registrarVenta()
     {
+
+        if (!$this->hayItems()) {
+            $this->toastInfo('Debe agregar productos a la venta');
+            return;
+        }
+
+
         $resultado = app(RegistrarVenta::class)->execute(new RegistrarVentaIn($this->items, 'efectivo', $this->montoRecibido));
 
 
@@ -226,8 +233,26 @@ class VentaEnCurso extends Component
                 break;
             case RegistrarVentaOut::VENTA_REGISTRA_CON_EXITO:
                 $this->toastSucces($resultado->mensaje);
-                $this->items = [];
+                $this->limpiarAtributos();
                 break;
         }
+    }
+
+
+    public function cancelarVenta()
+    {
+        $this->limpiarAtributos();
+    }
+
+    private function limpiarAtributos()
+    {
+        $this->items = [];
+        $this->montoRecibido = 0.0;
+    }
+
+
+    private function hayItems(): bool
+    {
+        return count($this->items) > 0;
     }
 }

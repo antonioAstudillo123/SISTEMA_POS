@@ -8,12 +8,12 @@
                 </div>
 
                 <div class="flex items-center gap-3">
-                    <button type="button"
+                    <button type="button" wire:click='cancelarVenta'
                         class="inline-flex items-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50">
                         Cancelar venta
                     </button>
 
-                    <button type="button"
+                    <button type="button" wire:click="registrarVenta"
                         class="inline-flex items-center rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800">
                         Confirmar venta
                     </button>
@@ -88,7 +88,26 @@
                                             </td>
                                         </tr>
                                     @empty
-                                        <p>No hay productos</p>
+                                        <tr>
+                                            <td colspan="6" class="px-5 py-12 text-center">
+                                                <div
+                                                    class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-6 py-10">
+                                                    <div
+                                                        class="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-slate-400 shadow-sm">
+                                                        <span class="text-2xl">🛒</span>
+                                                    </div>
+
+                                                    <h3 class="text-base font-semibold text-slate-800">
+                                                        Aún no hay productos agregados
+                                                    </h3>
+
+                                                    <p class="mt-1 max-w-md text-sm text-slate-500">
+                                                        Busca un producto por nombre o SKU para comenzar a registrar la
+                                                        venta.
+                                                    </p>
+                                                </div>
+                                            </td>
+                                        </tr>
                                     @endforelse
                                 </tbody>
                             </table>
@@ -168,7 +187,7 @@
                                     Confirmar venta
                                 </button>
 
-                                <button type="button"
+                                <button type="button" wire:click='cancelarVenta'
                                     class="w-full rounded-xl border border-slate-700 px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-slate-800">
                                     Limpiar venta
                                 </button>
