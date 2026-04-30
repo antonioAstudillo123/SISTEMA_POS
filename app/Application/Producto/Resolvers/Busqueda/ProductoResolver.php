@@ -16,7 +16,7 @@ class ProductoResolver
 
         return match ($tipoResolucion) {
             TipoResolucionProducto::POR_TERMINO =>  $this->prepararConsulta(app(BuscarProductosPorCriterio::class)->execute($valor)),
-            TipoResolucionProducto::POR_ID => $this->prepararConsulta(app(BuscarProductoPorId::class)->execute($valor)),
+            TipoResolucionProducto::POR_ID => (ctype_digit((string) $valor)) ? $this->prepararConsulta(app(BuscarProductoPorId::class)->execute($valor)) : NULL,
         };
     }
 
