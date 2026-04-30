@@ -7,6 +7,7 @@ use App\Application\Producto\Resolvers\Busqueda\TipoResolucionProducto;
 use App\Models\Categoria;
 use App\Models\Marca;
 use App\Models\Producto;
+use App\Support\Traits\CrearProductos;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 use Tests\TestCase;
@@ -14,6 +15,7 @@ use Tests\TestCase;
 class ProductoResolverTest extends TestCase
 {
     use RefreshDatabase;
+    use CrearProductos;
 
     public function test_retorna_null_cuando_resuelve_por_id_con_valor_tipo_sku(): void
     {
@@ -70,29 +72,5 @@ class ProductoResolverTest extends TestCase
 
         $this->assertNotNull($resultado);
         $this->assertEquals($producto->id, $resultado->id);
-    }
-
-
-
-    private function obtenerProducto(): Producto
-    {
-        $marca = Marca::factory()->create();
-        $categoria = Categoria::factory()->create();
-
-        $producto = Producto::factory()->create([
-            'marca_id' => $marca->id,
-            'categoria_id' => $categoria->id,
-        ]);
-
-
-        return $producto;
-    }
-
-
-    private function crearProductos()
-    {
-        Marca::factory(6)->create();
-        Categoria::factory(6)->create();
-        Producto::factory(10)->create();
     }
 }
