@@ -33,6 +33,7 @@ class AgregarProductoVentaEnCurso
         //Si el producto existe, entonces buscamos dentro del array de items, si el modelo obtenido ya se encuentra almacenado en items 
         $indiceItem = app(BuscarProductoEnItems::class)->buscarIndiceItemPorProductoId($producto->id, $in->items);
 
+
         //Modificamos la cantidad que se pretende añadir
         $cantidad = is_null($indiceItem) ? $in->cantidad : $in->cantidad + (int) $in->items[$indiceItem]['cantidad'];
 

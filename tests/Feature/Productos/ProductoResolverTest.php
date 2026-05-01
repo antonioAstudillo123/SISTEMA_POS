@@ -30,7 +30,18 @@ class ProductoResolverTest extends TestCase
     {
 
         //Preparamos datos
-        $producto = $this->obtenerProducto();
+        $marca = Marca::factory()->create();
+        $categoria = Categoria::factory()->create();
+
+        $producto = Producto::factory()->create([
+            'marca_id' => $marca->id,
+            'categoria_id' => $categoria->id,
+            'activo' => true,
+        ]);
+
+        $this->assertDatabaseHas('productos', [
+            'id' => $producto->id,
+        ]);
 
         // Ejecutamos proceso que queremos validar
         $resultado = app(ProductoResolver::class)
@@ -46,8 +57,7 @@ class ProductoResolverTest extends TestCase
     public function test_retorna_null_cuando_termino_de_busqueda_no_existe(): void
     {
 
-        //Preparamos datos
-        $this->crearProductos();
+
         $terminoBusqueda = 'PRODUCTO_INEXISTENTE_999999';
 
         //Ejecutamos proceso que queremos validar
@@ -62,8 +72,14 @@ class ProductoResolverTest extends TestCase
     public function test_retorna_producto_cuando_termino_de_busqueda_existe(): void
     {
         //Preparamos datos 
-        $this->crearProductos();
-        $producto = Producto::inRandomOrder()->first();
+        $marca = Marca::factory()->create();
+        $categoria = Categoria::factory()->create();
+
+        $producto = Producto::factory()->create([
+            'marca_id' => $marca->id,
+            'categoria_id' => $categoria->id,
+            'activo' => true,
+        ]);
 
         //Ejecutamos proceso a validar
         $resultado = app(ProductoResolver::class)
