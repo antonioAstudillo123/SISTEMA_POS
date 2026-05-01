@@ -18,16 +18,21 @@ trait CrearProductos
     }
 
 
-    public function obtenerProducto(): Producto
+    public function obtenerProducto(array $atributos = []): Producto
     {
+
+        //Preparamos datos 
         $marca = Marca::factory()->create();
         $categoria = Categoria::factory()->create();
 
-        $producto = Producto::factory()->create([
+        $defaults = [
             'marca_id' => $marca->id,
             'categoria_id' => $categoria->id,
-        ]);
+            'activo' => true,
+        ];
 
+        $campos = array_merge($defaults, $atributos);
+        $producto = Producto::factory()->create($campos);
 
         return $producto;
     }

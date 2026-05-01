@@ -4,9 +4,6 @@ namespace Tests\Feature\Productos;
 
 use App\Application\Producto\Resolvers\Busqueda\ProductoResolver;
 use App\Application\Producto\Resolvers\Busqueda\TipoResolucionProducto;
-use App\Models\Categoria;
-use App\Models\Marca;
-use App\Models\Producto;
 use App\Support\Traits\CrearProductos;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
@@ -30,14 +27,7 @@ class ProductoResolverTest extends TestCase
     {
 
         //Preparamos datos
-        $marca = Marca::factory()->create();
-        $categoria = Categoria::factory()->create();
-
-        $producto = Producto::factory()->create([
-            'marca_id' => $marca->id,
-            'categoria_id' => $categoria->id,
-            'activo' => true,
-        ]);
+        $producto = $this->obtenerProducto();
 
         $this->assertDatabaseHas('productos', [
             'id' => $producto->id,
@@ -72,14 +62,7 @@ class ProductoResolverTest extends TestCase
     public function test_retorna_producto_cuando_termino_de_busqueda_existe(): void
     {
         //Preparamos datos 
-        $marca = Marca::factory()->create();
-        $categoria = Categoria::factory()->create();
-
-        $producto = Producto::factory()->create([
-            'marca_id' => $marca->id,
-            'categoria_id' => $categoria->id,
-            'activo' => true,
-        ]);
+        $producto = $this->obtenerProducto();
 
         //Ejecutamos proceso a validar
         $resultado = app(ProductoResolver::class)

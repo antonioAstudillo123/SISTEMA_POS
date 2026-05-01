@@ -3,7 +3,6 @@
 namespace Tests\Feature\Productos;
 
 
-use App\Models\Producto;
 use App\Support\Traits\CrearProductos;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
@@ -13,21 +12,15 @@ class ProductoTest extends TestCase
 {
 
     use CrearProductos;
+    use RefreshDatabase;
 
     public function test_retorna_false_si_el_producto_no_tiene_stock_suficiente(): void
     {
 
-        $this->crearProductos();
-        $producto = Producto::inRandomOrder()->first();
-
-        $producto->stock = 5;
-
-
+        $producto = $this->obtenerProducto(['stock' => 5]);
         $cantidad = 10;
 
-
         $resultado = $producto->tieneStockSuficiente($cantidad);
-
 
         $this->assertFalse($resultado);
     }
@@ -35,10 +28,7 @@ class ProductoTest extends TestCase
 
     public function test_retorna_true_si_el_producto_si_tiene_stock_suficiente(): void
     {
-        $this->crearProductos();
-        $producto = Producto::inRandomOrder()->first();
-
-        $producto->stock = 10;
+        $producto = $this->obtenerProducto(['stock' => 10]);
         $cantidad = 10;
 
         $resultado = $producto->tieneStockSuficiente($cantidad);
