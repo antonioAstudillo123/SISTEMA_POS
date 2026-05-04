@@ -29,7 +29,7 @@ class RegistrarVenta
 
     public function __construct(private ArmadorVenta $armadorVenta, private PersistirVentaCompleta $persistidorVenta) {}
 
-    public function execute(RegistrarVentaIn $in)
+    public function execute(RegistrarVentaIn $in): RegistrarVentaOut
     {
 
         if (!$this->tieneProductos($in->items)) {
