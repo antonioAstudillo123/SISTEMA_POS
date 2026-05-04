@@ -10,7 +10,6 @@ use App\Application\Venta\UseCases\RegistrarVenta\RegistrarVentaOut;
 use App\Models\User;
 use App\Support\Traits\CrearProductos;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
 
 class RegistrarVentaTest extends TestCase
