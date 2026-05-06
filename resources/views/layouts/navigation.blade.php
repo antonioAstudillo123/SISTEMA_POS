@@ -39,8 +39,8 @@
                                 <x-dropdown-link>
                                     Lista de productos
                                 </x-dropdown-link>
-                                <x-dropdown-link>
-                                    Crear producto
+                                <x-dropdown-link :href="route('productos.registrar')">
+                                    Registrar producto
                                 </x-dropdown-link>
                                 <x-dropdown-link>
                                     Categorías
