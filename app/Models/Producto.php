@@ -62,6 +62,15 @@ class Producto extends Model
         return $this->hasMany(DetalleVenta::class, 'producto_id', 'id');
     }
 
+
+    public function movimientosInventario()
+    {
+        return $this->hasMany(MovimientoInventario::class, 'producto_id', 'id');
+    }
+
+
+
+
     /**
      * BLOQUE DE REGLAS DE NEGOCIO
      */

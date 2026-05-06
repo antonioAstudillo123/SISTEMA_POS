@@ -25,6 +25,12 @@ class Venta extends Model
     }
 
 
+    public function movimientosInventario()
+    {
+        return $this->hasMany(MovimientoInventario::class, 'venta_id', 'id');
+    }
+
+
     protected static function booted()
     {
         // El evento 'creating' recibe la instancia del modelo que se va a guardar
