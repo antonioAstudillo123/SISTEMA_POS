@@ -13,7 +13,8 @@ return new class extends Migration
     {
         Schema::create('marcas', function (Blueprint $table) {
             $table->id();
-            $table->string('marca');
+            $table->string('marca')->unique();
+            $table->boolean('activo')->default(true);
 
             $table->timestamps();
         });

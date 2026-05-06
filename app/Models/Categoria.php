@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Database\Factories\CategoriaFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -12,7 +13,7 @@ class Categoria extends Model
 
     protected $table = "categorias";
 
-    protected $fillable = ['nombre'];
+    protected $fillable = ['categoria'];
 
 
     protected static function newFactory()
@@ -20,6 +21,10 @@ class Categoria extends Model
         return CategoriaFactory::new();
     }
 
+    public function scopeActivos(Builder $query)
+    {
+        return $query->where('activo', true);
+    }
 
 
     /**Una categoria puede tener muchos productos */

@@ -21,7 +21,7 @@ class CategoriaFactory extends Factory
     public function definition(): array
     {
         return [
-            'nombre' => $this->faker->unique()->randomElement([
+            'categoria' => $this->faker->unique()->randomElement([
                 'Electrónica',
                 'Lácteos',
                 'Panadería',
