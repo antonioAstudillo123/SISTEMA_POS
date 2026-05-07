@@ -44,20 +44,8 @@ class ProductoRepository
     }
 
 
-    public function crear(RegistrarProductoIn $in): ?Producto
+    public function crear(array $atributos): ?Producto
     {
-        $producto = new Producto();
-
-        $producto->marca_id = $in->marcaId;
-        $producto->categoria_id = $in->categoriaId;
-        $producto->nombre = $in->getNombre();
-        $producto->descripcion = $in->getDescripcion();
-        $producto->sku = $in->getSku();
-        $producto->precio = $in->precio;
-        $producto->stock = $in->stockInicial;
-        $producto->activo = $in->productoActivo;
-        $producto->presentacion = $in->getPresentacion();
-
-        return $producto->save() ? $producto : null;
+        return $this->modelo::create($atributos);
     }
 }

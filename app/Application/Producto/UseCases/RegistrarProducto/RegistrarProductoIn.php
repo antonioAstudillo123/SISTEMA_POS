@@ -39,4 +39,20 @@ class RegistrarProductoIn
     {
         return strtoupper(trim($this->presentacion));
     }
+
+
+    public function toArray(): array
+    {
+        return [
+            'nombre' => $this->getNombre(),
+            'sku' => $this->getSku(),
+            'descripcion' => $this->getDescripcion(),
+            'stock' => $this->stockInicial,
+            'precio' => $this->precio,
+            'presentacion' => $this->getPresentacion(),
+            'marca_id' => $this->marcaId,
+            'categoria_id' => $this->categoriaId,
+            'activo' => $this->productoActivo,
+        ];
+    }
 }

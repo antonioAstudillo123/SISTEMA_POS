@@ -44,7 +44,7 @@ class RegistrarProducto
             return new RegistrarProductoOut(RegistrarProductoOut::CATEGORIA_NO_EXISTE, config('productos.registrar_producto.categoria_invalida'));
         }
 
-        $producto =  $this->productoRepository->crear($in);
+        $producto =  $this->productoRepository->crear($in->toArray());
 
         if (is_null($producto)) {
             return new RegistrarProductoOut(RegistrarProductoOut::PRODUCTO_NO_PUDO_PERSISTIR, config('productos.registrar_producto.producto_no_persistido'));

@@ -22,7 +22,9 @@ class Producto extends Model
         'descripcion',
         'sku',
         'precio',
-        'presentacion'
+        'presentacion',
+        'stock',
+        'activo'
     ];
 
 
