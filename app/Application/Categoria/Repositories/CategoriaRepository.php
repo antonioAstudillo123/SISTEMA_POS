@@ -15,4 +15,9 @@ class CategoriaRepository
     {
         return $this->modelo->activos()->orderBy('categoria')->get();
     }
+
+    public function existeCampo(string $nombreCampo,   string $valor): bool
+    {
+        return $this->modelo->where($nombreCampo, $valor)->exists();
+    }
 }

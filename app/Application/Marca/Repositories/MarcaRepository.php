@@ -17,4 +17,9 @@ class MarcaRepository
     {
         return $this->modelo->activos()->orderBy('marca')->get();
     }
+
+    public function existeCampo(string $nombreCampo,   string $valor): bool
+    {
+        return $this->modelo->where($nombreCampo, $valor)->exists();
+    }
 }
