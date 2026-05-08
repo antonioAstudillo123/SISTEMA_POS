@@ -9,7 +9,6 @@ use App\Application\Producto\UseCases\RegistrarProducto\RegistrarProductoIn;
 use App\Application\Producto\UseCases\RegistrarProducto\RegistrarProductoOut;
 use App\Support\Traits\CrearProductos;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
 
 class RegistrarProductoTest extends TestCase
@@ -201,18 +200,3 @@ class RegistrarProductoTest extends TestCase
         $this->assertDatabaseCount('productos', 1);
     }
 }
-
-
-/**
- *   $in = new RegistrarProductoIn(
-            nombre: 'Coca Cola 600ml',
-            sku: 'COCA-600',
-            descripcion: 'Refresco sabor cola de 600ml',
-            stockInicial: 25,
-            precio: 18.50,
-            presentacion: 'Botella',
-            marcaId: 1,
-            categoriaId: 1,
-            productoActivo: true
-        );
- */
