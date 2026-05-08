@@ -2,8 +2,6 @@
 
 namespace App\Application\Producto\Repositories;
 
-use App\Application\Producto\UseCases\RegistrarProducto\RegistrarProductoIn;
-use App\Application\Producto\UseCases\RegistrarProducto\RegistrarProductoOut;
 use App\Application\Venta\Exceptions\ProductoStockInsuficiente;
 use App\Models\Producto;
 use Illuminate\Database\Eloquent\Builder;

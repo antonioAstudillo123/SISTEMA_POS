@@ -13,6 +13,6 @@ class CategoriaSeeder extends Seeder
      */
     public function run(): void
     {
-        Categoria::factory(6)->create();
+        Categoria::factory(20)->create();
     }
 }

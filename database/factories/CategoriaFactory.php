@@ -22,12 +22,26 @@ class CategoriaFactory extends Factory
     {
         return [
             'categoria' => $this->faker->unique()->randomElement([
-                'Electrónica',
+                'Abarrotes',
                 'Lácteos',
                 'Panadería',
+                'Botanas',
+                'Bebidas',
+                'Carnes Frías',
+                'Congelados',
+                'Frutas y Verduras',
                 'Limpieza',
+                'Cuidado Personal',
                 'Mascotas',
-                'Snacks'
+                'Dulcería',
+                'Higiene',
+                'Enlatados',
+                'Harinas y Cereales',
+                'Salsas y Aderezos',
+                'Desechables',
+                'Huevos',
+                'Refrescos',
+                'Agua Embotellada',
             ]),
         ];
     }

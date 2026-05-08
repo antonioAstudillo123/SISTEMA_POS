@@ -23,12 +23,26 @@ class MarcaFactory extends Factory
     {
         return [
             'marca' => $this->faker->unique()->randomElement([
-                'Sony',
-                'Nestlé',
-                'Logitech',
-                'Samsung',
                 'Bimbo',
-                'Coca-Cola'
+                'Coca-Cola',
+                'Pepsi',
+                'Sabritas',
+                'Lala',
+                'Nestlé',
+                'Gamesa',
+                'Marinela',
+                'Kellogg\'s',
+                'Herdez',
+                'La Costeña',
+                'FUD',
+                'Nescafé',
+                'Danone',
+                'Bonafont',
+                'Cloralex',
+                'Ariel',
+                'Colgate',
+                'Nutri',
+                'Pedigree',
             ]),
         ];
     }
