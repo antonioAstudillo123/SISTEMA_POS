@@ -36,4 +36,18 @@ trait CrearProductos
 
         return $producto;
     }
+
+
+    public function obtenerMarca(): Marca
+    {
+
+        return Marca::factory()->create();
+    }
+
+
+    public function obtenerCategoria(): Categoria
+    {
+
+        return Categoria::factory()->create();
+    }
 }
