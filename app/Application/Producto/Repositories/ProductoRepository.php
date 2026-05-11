@@ -46,4 +46,34 @@ class ProductoRepository
     {
         return $this->modelo::create($atributos);
     }
+
+
+
+    public function aplicarPaginacion(Builder $query, int $paginas)
+    {
+        return $query->paginate($paginas);
+    }
+
+
+
+    public function obtenerProductosPaginados(int $paginado)
+    {
+        $query = $this->crearQueryBase();
+
+        $query = $this->conCategoriaYMarca($query);
+
+        return $this->aplicarPaginacion($query, $paginado);
+    }
+
+
+    private function conCategoriaYMarca(Builder $query): Builder
+    {
+        return $query->with(['categoria', 'marca']);
+    }
+
+
+    private function crearQueryBase(): Builder
+    {
+        return $this->modelo->query();
+    }
 }

@@ -8,5 +8,6 @@ Route::middleware('auth')->prefix('productos')->name('productos.')->group(functi
 
     Route::controller(ProductoController::class)->group(function () {
         Route::get('/registrar', 'create')->name('registrar');
+        Route::get('/', 'index')->name('index');
     });
 });

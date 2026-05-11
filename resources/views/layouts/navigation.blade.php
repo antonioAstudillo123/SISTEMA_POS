@@ -36,7 +36,7 @@
                             </x-slot>
 
                             <x-slot name="content">
-                                <x-dropdown-link>
+                                <x-dropdown-link :href="route('productos.index')">
                                     Lista de productos
                                 </x-dropdown-link>
                                 <x-dropdown-link :href="route('productos.registrar')">
