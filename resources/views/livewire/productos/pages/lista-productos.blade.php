@@ -193,34 +193,10 @@
                 </div>
 
                 {{-- Pagination placeholder --}}
-                <div class="flex items-center justify-between border-t border-slate-200 px-8 py-5">
-                    {{-- <p class="text-sm text-slate-500">
-                        Mostrando 1-10 de 120 productos
-                    </p>
+                <div class="flex items-center justify-end border-t border-slate-200 px-8 py-5">
 
-                    <div class="flex gap-2">
-                        <button type="button"
-                            class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">
-                            Anterior
-                        </button>
+                    {{ $this->productos->links('vendor.livewire.paginador-pos') }}
 
-                        <button type="button"
-                            class="rounded-xl bg-slate-950 px-4 py-2 text-sm font-semibold text-white">
-                            1
-                        </button>
-
-                        <button type="button"
-                            class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">
-                            2
-                        </button>
-
-                        <button type="button"
-                            class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">
-                            Siguiente
-                        </button>
-                    </div> --}}
-
-                    {{ $this->productos->links() }}
                 </div>
             </div>
         </div>
