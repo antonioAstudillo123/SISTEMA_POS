@@ -14,7 +14,7 @@
                 </div>
 
                 <div class="flex items-center gap-3">
-                    <button type="button"
+                    <button type="button" wire:click='limpiarData'
                         class="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50">
                         Cancelar
                     </button>
@@ -165,7 +165,8 @@
                                         class="mt-2 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
 
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                            stroke-width="1.5" stroke="currentColor" class="mt-0.5 h-5 w-5 flex-shrink-0">
+                                            stroke-width="1.5" stroke="currentColor"
+                                            class="mt-0.5 h-5 w-5 flex-shrink-0">
                                             <path stroke-linecap="round" stroke-linejoin="round"
                                                 d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
                                         </svg>
@@ -417,7 +418,7 @@
                                 Registrar producto
                             </button>
 
-                            <button type="button"
+                            <button type="button" wire:click='limpiarData'
                                 class="w-full rounded-xl border border-white/20 px-4 py-3 text-sm font-medium text-white transition hover:bg-white/10">
                                 Cancelar
                             </button>

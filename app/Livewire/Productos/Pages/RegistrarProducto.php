@@ -131,7 +131,7 @@ class RegistrarProducto extends Component
     }
 
 
-    private function limpiarData(): void
+    public function limpiarData(): void
     {
 
         $atributos =   ['nombreProducto', 'sku', 'descripcion', 'stockInicial', 'precio', 'presentacion', 'marca', 'categoria', 'productoActivo'];
