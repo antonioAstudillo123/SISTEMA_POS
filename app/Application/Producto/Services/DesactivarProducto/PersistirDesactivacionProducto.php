@@ -39,8 +39,8 @@ class PersistirDesactivacionProducto
             'usuario_id' => $usuarioId,
             'tipo_evento' => 'Desactivar Producto',
             'descripcion' => 'Desactivando el producto del catalogo',
-            'estado_anterior' => 'True',
-            'estado_nuevo' => 'False'
+            'estado_anterior' => 'Activo',
+            'estado_nuevo' => 'Inactivo'
         ];
     }
 }

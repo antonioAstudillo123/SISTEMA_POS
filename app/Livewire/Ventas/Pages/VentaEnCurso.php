@@ -213,7 +213,6 @@ class VentaEnCurso extends Component
 
         switch ($resultado->tipoSalida) {
             case RegistrarVentaOut::PRODUCTOS_FALTANTES:
-                dump('Productos faltantes ', $resultado->data);
                 $this->toastError($resultado->mensaje);
                 break;
             case RegistrarVentaOut::PRODUCTOS_SIN_STOCK_SUFICIENTE:

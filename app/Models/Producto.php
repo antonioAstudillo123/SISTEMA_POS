@@ -106,7 +106,7 @@ class Producto extends Model
     public function scopeConCategoria(Builder $query): Builder
     {
         return $query->with(['categoria' => function ($query) {
-            $query->select('id', 'nombre');
+            $query->select('id', 'categoria');
         }]);
     }
 
