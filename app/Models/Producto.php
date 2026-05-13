@@ -71,6 +71,11 @@ class Producto extends Model
     }
 
 
+    public function productoEventos()
+    {
+        return $this->hasMany(ProductoEvento::class, 'producto_id', 'id');
+    }
+
 
 
     /**

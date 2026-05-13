@@ -55,6 +55,12 @@ class ProductoRepository
     }
 
 
+    public function desactivar(Producto $producto): bool
+    {
+        $producto->activo = false;
+        return $producto->save();
+    }
+
 
     public function obtenerProductosPaginados(int $paginado)
     {
@@ -63,6 +69,12 @@ class ProductoRepository
         $query = $this->conCategoriaYMarca($query);
 
         return $this->aplicarPaginacion($query, $paginado);
+    }
+
+
+    public function buscarPorID(int $id): ?Producto
+    {
+        return $this->modelo->find($id);
     }
 
 

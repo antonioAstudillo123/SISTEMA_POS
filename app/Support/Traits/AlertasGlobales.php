@@ -43,4 +43,12 @@ trait AlertasGlobales
             ->asToast()
             ->show();
     }
+
+
+
+    public function confirmarAlerta(string $titulo, string $textoConfirmacion)
+    {
+        return LivewireAlert::title($titulo)
+            ->text($textoConfirmacion);
+    }
 }

@@ -177,7 +177,7 @@
                                                 Editar
                                             </button>
 
-                                            <button type="button"
+                                            <button type="button" wire:click='desactivarProducto({{ $producto->id }})'
                                                 class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-sm font-semibold text-rose-700 transition hover:bg-rose-100">
                                                 Desactivar
                                             </button>

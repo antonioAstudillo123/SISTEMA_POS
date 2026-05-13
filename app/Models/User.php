@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Models\ProductoEvento;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -31,6 +32,10 @@ class User extends Authenticatable
     }
 
 
+    public function productoEventos()
+    {
+        return $this->hasMany(ProductoEvento::class, 'usuario_id', 'id');
+    }
 
     public function movimientosInventario()
     {
