@@ -2,16 +2,17 @@
 
 namespace App\Application\Producto\UseCases\DesactivarProducto;
 
+use App\Application\Producto\Exceptions\ProductoCambioActivoException;
 use App\Application\Producto\Repositories\ProductoRepository;
-use App\Application\Producto\Services\DesactivarProducto\PersistirDesactivacionProducto;
+use App\Application\Producto\Services\DesactivarProducto\PersistirCambioActivoProductoIn;
+use App\Application\Producto\Services\DesactivarProducto\PersistirCambioDeActivoProducto;
 use App\Application\Producto\UseCases\DesactivarProducto\DesactivarProductoOut;
-use App\Application\Producto\Exceptions\ProductoDesactivacionException;
 
 
 class DesactivarProducto
 {
 
-    public function __construct(private ProductoRepository $productoRepository, private PersistirDesactivacionProducto $persistidorDesactivacionProducto) {}
+    public function __construct(private ProductoRepository $productoRepository, private PersistirCambioDeActivoProducto $persistidorDesactivacionProducto) {}
 
 
 
@@ -33,8 +34,19 @@ class DesactivarProducto
 
 
         try {
-            $this->persistidorDesactivacionProducto->persistir($producto, $in->usuarioId);
-        } catch (ProductoDesactivacionException $th) {
+
+            $entradaPersistidor = new PersistirCambioActivoProductoIn(
+                $producto,
+                $in->usuarioId,
+                'Desactivar producto',
+                'Producto desactivado correctamente',
+                'Activo',
+                'Inactivo',
+                false
+            );
+
+            $this->persistidorDesactivacionProducto->persistir($entradaPersistidor);
+        } catch (ProductoCambioActivoException $th) {
             return new DesactivarProductoOut(DesactivarProductoOut::PRODUCTO_PERSISTIR_EXCEPTION, null, null);
         }
 

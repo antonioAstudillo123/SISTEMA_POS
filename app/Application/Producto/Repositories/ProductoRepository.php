@@ -55,9 +55,9 @@ class ProductoRepository
     }
 
 
-    public function desactivar(Producto $producto): bool
+    public function establecerActivo(Producto $producto, bool $estado)
     {
-        $producto->activo = false;
+        $producto->activo = $estado;
         return $producto->save();
     }
 
