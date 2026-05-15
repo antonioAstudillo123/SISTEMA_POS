@@ -13,6 +13,7 @@ use App\Application\Producto\UseCases\DesactivarProducto\DesactivarProductoOut;
 use App\Support\Traits\AlertasGlobales;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -20,6 +21,8 @@ class ListaProductos extends Component
 {
     use WithPagination;
     use AlertasGlobales;
+
+    public bool $modoEdicion = false;
 
 
 
@@ -74,6 +77,23 @@ class ListaProductos extends Component
             ->show();
     }
 
+
+    public function activarModoEdicion(int $productoId)
+    {
+        $this->modoEdicion = true;
+        $this->dispatch('recibir-id-producto', productoId: $productoId)->to(EditarProducto::class);
+    }
+
+    #[On('desactivar-modo-edicion')]
+    public function desactivarModoEdicion(?string $motivo)
+    {
+        $this->modoEdicion = false;
+
+
+        if ($motivo === 'producto no encontrado') {
+            unset($this->productos);
+        }
+    }
 
     private function gestionarSalidaDesactivarProducto(DesactivarProductoOut $out)
     {
