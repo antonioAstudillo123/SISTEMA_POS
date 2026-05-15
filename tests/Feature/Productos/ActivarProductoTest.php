@@ -67,6 +67,12 @@ class ActivarProductoTest extends TestCase
         $this->assertEquals(ActivarProductoOut::PRODUCTO_PERSISTIR_EXCEPTION, $out->tipoSalida);
         $this->assertNull($out->productoId);
         $this->assertNull($out->nombreProducto);
+
+
+        $this->assertDatabaseHas('productos', [
+            'id' => $producto->id,
+            'activo' => false,
+        ]);
     }
 
 
