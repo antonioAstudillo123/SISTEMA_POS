@@ -12,7 +12,7 @@ use App\Application\Producto\UseCases\ActivarProducto\ActivarProductoIn;
 class ActivarProducto
 {
 
-    public function __construct(private ProductoRepository $productoRepository, private PersistirCambioDeActivoProducto $persistidorDesactivacionProducto) {}
+    public function __construct(private ProductoRepository $productoRepository, private PersistirCambioDeActivoProducto $persistidorCambioActivoProducto) {}
 
 
     public function execute(ActivarProductoIn $in): ActivarProductoOut
@@ -37,13 +37,13 @@ class ActivarProducto
                 $producto,
                 $in->usuarioId,
                 'Activar producto',
-                'Producto actiado correctamente',
+                'Producto activado correctamente',
                 'Inactivo',
                 'Activo',
                 true
             );
 
-            $this->persistidorDesactivacionProducto->persistir($entradaPersistidor);
+            $this->persistidorCambioActivoProducto->persistir($entradaPersistidor);
         } catch (ProductoCambioActivoException $th) {
             return new ActivarProductoOut(ActivarProductoOut::PRODUCTO_PERSISTIR_EXCEPTION, null, null);
         }

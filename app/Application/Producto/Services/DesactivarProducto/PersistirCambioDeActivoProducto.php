@@ -14,7 +14,7 @@ class PersistirCambioDeActivoProducto
     public function __construct(private ProductoRepository $productoRepository,  private ProductoEventoRepository $productoEventoRepository) {}
 
 
-    public function persistir(PersistirCambioActivoProductoIn $in)
+    public function persistir(PersistirCambioActivoProductoIn $in): bool
     {
 
         try {
@@ -28,6 +28,8 @@ class PersistirCambioDeActivoProducto
             DB::rollBack();
             throw new ProductoCambioActivoException("No se pudo desactivar: " . $e->getMessage());
         }
+
+        return true;
     }
 
 
