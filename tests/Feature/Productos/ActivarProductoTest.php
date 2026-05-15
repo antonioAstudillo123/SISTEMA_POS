@@ -11,7 +11,6 @@ use App\Application\Producto\UseCases\ActivarProducto\ActivarProductoOut;
 use App\Models\User;
 use App\Support\Traits\CrearProductos;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
 
 class ActivarProductoTest extends TestCase
@@ -97,15 +96,3 @@ class ActivarProductoTest extends TestCase
         ]);
     }
 }
-
-/**
- *
-
-
-  return new ActivarProductoOut(ActivarProductoOut::PRODUCTO_ACTIVADO_CORRECTAMENTE, $producto->id, $producto->nombre);
-
-test_crea_salida_producto_activado_correctamente()
-
-
-propiedades del objeto out:   public function __construct(public int $tipoSalida, public ?int $productoId, public ?string $nombreProducto) {}
- */
