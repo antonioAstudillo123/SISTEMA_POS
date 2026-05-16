@@ -27,6 +27,10 @@ class Producto extends Model
         'activo'
     ];
 
+    protected $casts = [
+        'precio' => 'decimal:2',
+    ];
+
 
     /**
      * FACTORYS

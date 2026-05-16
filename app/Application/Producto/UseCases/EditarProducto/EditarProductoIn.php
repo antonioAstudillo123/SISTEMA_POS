@@ -28,7 +28,7 @@ class EditarProductoIn
             'nombre' => Str::title($this->nombre),
             'sku' => Str::upper($this->sku),
             'descripcion' => Str::ucfirst($this->descripcion),
-            'precio' => $this->precio,
+            'precio' => number_format((float) $this->precio, 2, '.', ''),
             'presentacion' => Str::upper($this->presentacion),
             'marca_id' => $this->marcaId,
             'categoria_id' => $this->categoriaId,

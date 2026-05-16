@@ -12,4 +12,6 @@ enum EditarProductoResultado: int
     case MARCA_NO_EXISTE = 5;
     case DATOS_INVALIDOS = 6;
     case ERROR_ACTUALIZANDO_PRODUCTO = 7;
+    case NOMBRE_PRODUCTO_REPETIDO = 8;
+    case SKU_DEL_PRODUCTO_REPETIDO = 9;
 }
