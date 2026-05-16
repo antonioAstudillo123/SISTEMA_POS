@@ -75,4 +75,10 @@ trait AlertasGlobales
     {
         return LivewireAlert::title($title)->text($text)->info()->show();
     }
+
+
+    public function alertWarning(string $title,  string $text)
+    {
+        return LivewireAlert::title($title)->text($text)->warning()->show();
+    }
 }

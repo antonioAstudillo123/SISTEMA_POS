@@ -88,4 +88,22 @@ class ProductoRepository
     {
         return $this->modelo->query();
     }
+
+
+    public function existeOtroConNombre(int $productoId, string $nombre): bool
+    {
+        return $this->modelo->query()
+            ->where('id', '!=', $productoId)
+            ->where('nombre', $nombre)
+            ->exists();
+    }
+
+
+    public function existeOtroConSku(int $productoId, string $sku): bool
+    {
+        return $this->modelo->query()
+            ->where('id', '!=', $productoId)
+            ->where('sku', $sku)
+            ->exists();
+    }
 }

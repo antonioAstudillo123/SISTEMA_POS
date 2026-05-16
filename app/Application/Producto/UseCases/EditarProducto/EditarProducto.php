@@ -33,7 +33,6 @@ class EditarProducto
             return new EditarProductoOut(EditarProductoResultado::DATOS_INVALIDOS, 'Verifica la información capturada antes de continuar.', null);
         }
 
-
         if (!$this->marcaRepository->existeCampo('id', $in->marcaId)) {
             return new EditarProductoOut(EditarProductoResultado::MARCA_NO_EXISTE, 'La marca seleccionada ya no existe', null);
         }
@@ -47,6 +46,21 @@ class EditarProducto
 
         if (is_null($producto)) {
             return new EditarProductoOut(EditarProductoResultado::PRODUCTO_NO_ENCONTRADO, 'No pudimos encontrar el producto seleccionado.', null);
+        }
+
+
+        if ($this->productoRepository->existeOtroConNombre($in->productoId, $in->nombre)) {
+            return new EditarProductoOut(
+                EditarProductoResultado::NOMBRE_PRODUCTO_REPETIDO,
+                'Ya existe un producto con ese nombre.'
+            );
+        }
+
+        if ($this->productoRepository->existeOtroConSku($in->productoId, $in->sku)) {
+            return new EditarProductoOut(
+                EditarProductoResultado::SKU_DEL_PRODUCTO_REPETIDO,
+                'Ya existe un producto con ese SKU.'
+            );
         }
 
 

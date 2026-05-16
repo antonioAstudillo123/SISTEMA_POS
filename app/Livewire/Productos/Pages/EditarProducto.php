@@ -105,6 +105,13 @@ class EditarProducto extends Component
             case EditarProductoResultado::PRODUCTO_NO_ENCONTRADO:
                 $this->alertError($result->mensaje);
                 break;
+            case EditarProductoResultado::NOMBRE_PRODUCTO_REPETIDO:
+                $this->alertWarning('Producto duplicado', $result->mensaje);
+                break;
+
+            case EditarProductoResultado::SKU_DEL_PRODUCTO_REPETIDO:
+                $this->alertWarning('SKU ya registrado', $result->mensaje);
+                break;
         }
     }
 
