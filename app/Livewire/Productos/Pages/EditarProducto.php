@@ -5,14 +5,23 @@ namespace App\Livewire\Productos\Pages;
 use App\Application\Categoria\Services\ListarCategoriasActivas;
 use App\Application\Marca\Services\ListarMarcasActivas;
 use App\Application\Producto\Services\BuscarProductosPorCriterio\BuscarProductoPorId;
+use App\Application\Producto\UseCases\EditarProducto\EditarProducto as EditarProductoService;
+use App\Application\Producto\UseCases\EditarProducto\EditarProductoIn;
+use App\Application\Producto\UseCases\EditarProducto\EditarProductoResultado;
 use App\Livewire\Productos\Pages\ListaProductos;
+use App\Support\Traits\AlertasGlobales;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
 class EditarProducto extends Component
 {
+
+    use AlertasGlobales;
+
+
     public bool $cargandoProducto = true;
     public string $nombreProductoEdit;
     public string $skuEdit;
@@ -29,7 +38,7 @@ class EditarProducto extends Component
 
 
     #[Locked]
-    public int $productoID;
+    public int $productoId;
 
 
     public function mount()
@@ -51,14 +60,12 @@ class EditarProducto extends Component
         $this->cargandoProducto = true;
         $producto = app(BuscarProductoPorId::class)->execute($productoId)->first();
 
-        $producto = null;
-
         if (is_null($producto)) {
             $this->dispatch('desactivar-modo-edicion', motivo: 'producto no encontrado')->to(ListaProductos::class);
             return;
         }
 
-        $this->productoID = $producto->id;
+        $this->productoId = $producto->id;
         $this->nombreProductoEdit = $producto->nombre;
         $this->skuEdit = $producto->sku;
         $this->precioEdit = $producto->precio;
@@ -67,6 +74,61 @@ class EditarProducto extends Component
         $this->marcaEdit = $producto->marca_id;
         $this->categoriaEdit = $producto->categoria_id;
         $this->activo = $producto->activo;
+
         $this->cargandoProducto = false;
+    }
+
+
+    public function guardarCambios()
+    {
+        $result = app(EditarProductoService::class)->execute($this->getData());
+
+        switch ($result->resultado) {
+            case EditarProductoResultado::DATOS_INVALIDOS:
+                $this->alertError($result->mensaje);
+                break;
+            case EditarProductoResultado::CATEGORIA_NO_EXISTE:
+                $this->alertError($result->mensaje);
+                break;
+            case EditarProductoResultado::ERROR_ACTUALIZANDO_PRODUCTO:
+                $this->alertError($result->mensaje);
+                break;
+            case EditarProductoResultado::MARCA_NO_EXISTE:
+                $this->alertError($result->mensaje);
+                break;
+            case EditarProductoResultado::PRODUCTO_ACTUALIZADO:
+                $this->alertSuccess('¡Buen trabajo!',  $result->mensaje);
+                break;
+            case EditarProductoResultado::SIN_CAMBIOS:
+                $this->alertInfo('¡Sin cambios detectados!',  $result->mensaje);
+                break;
+            case EditarProductoResultado::PRODUCTO_NO_ENCONTRADO:
+                $this->alertError($result->mensaje);
+                break;
+        }
+    }
+
+
+    public function accionConfirmada()
+    {
+        $this->dispatch('desactivar-modo-edicion', motivo: 'producto actualizado')->to(ListaProductos::class);
+    }
+
+
+
+
+    private function getData(): EditarProductoIn
+    {
+        return new EditarProductoIn(
+            $this->nombreProductoEdit,
+            $this->skuEdit,
+            $this->descripcionEdit,
+            $this->precioEdit,
+            $this->presentacionEdit,
+            $this->marcaEdit,
+            $this->categoriaEdit,
+            $this->productoId,
+            Auth::user()->id
+        );
     }
 }

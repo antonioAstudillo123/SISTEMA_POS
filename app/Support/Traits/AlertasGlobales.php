@@ -51,4 +51,28 @@ trait AlertasGlobales
         return LivewireAlert::title($titulo)
             ->text($textoConfirmacion);
     }
+
+
+    public function alertSuccess(string $title, string $text)
+    {
+        return LivewireAlert::title($title)
+            ->text($text)
+            ->success()
+            ->withConfirmButton('Ok')
+            ->onConfirm('accionConfirmada')
+            ->timer(null)
+            ->show();
+    }
+
+
+    public function alertError(string $text)
+    {
+        return LivewireAlert::title('Error')->text($text)->error()->show();
+    }
+
+
+    public function alertInfo(string $title,  string $text)
+    {
+        return LivewireAlert::title($title)->text($text)->info()->show();
+    }
 }

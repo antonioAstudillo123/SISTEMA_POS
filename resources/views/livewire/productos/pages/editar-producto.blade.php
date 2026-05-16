@@ -139,12 +139,12 @@
                     {{-- Acciones --}}
                     <div
                         class="flex flex-col-reverse gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:items-center sm:justify-between">
-                        <button type="button" wire:click="$parent.desactivarModoEdicion()"
+                        <button type="button" wire:click="$parent.desactivarModoEdicion(null)"
                             class="h-12 rounded-2xl border border-slate-300 bg-white px-6 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
                             Cancelar
                         </button>
 
-                        <button type="submit"
+                        <button type="button" wire:click='guardarCambios'
                             class="h-12 rounded-2xl bg-slate-900 px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800">
                             Guardar cambios
                         </button>
