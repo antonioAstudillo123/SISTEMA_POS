@@ -2,12 +2,17 @@
 
 namespace Tests\Feature\Productos;
 
+use App\Application\Producto\Exceptions\ProductoActualizacionException;
+use App\Application\Producto\Services\EditarProducto\PersistidorEdicionProducto;
 use App\Application\Producto\UseCases\EditarProducto\EditarProducto;
 use App\Application\Producto\UseCases\EditarProducto\EditarProductoIn;
 use App\Application\Producto\UseCases\EditarProducto\EditarProductoResultado;
+use App\Models\Producto;
+use App\Models\User;
 use App\Support\Traits\CrearProductos;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Mockery;
 use Tests\TestCase;
 
 class EditarProductoTest extends TestCase
@@ -221,11 +226,6 @@ class EditarProductoTest extends TestCase
             1
         );
 
-
-
-        // dump(['original' => $producto, 'input' => $in]);
-
-
         $out = app(EditarProducto::class)->execute($in);
 
 
@@ -247,5 +247,105 @@ class EditarProductoTest extends TestCase
             'categoria_id',
             'activo',
         ]));
+    }
+
+
+
+    public function test_deberia_retornar_error_de_persistencia_cuando_falla_la_actualizacion_del_producto(): void
+    {
+        $marca = $this->obtenerMarca();
+        $categoria = $this->obtenerCategoria();
+        $atributos = ['marca_id' => $marca->id, 'categoria_id' => $categoria->id, 'activo' => true];
+        $producto = $this->crearProducto($atributos);
+
+        $datosOriginales = $producto->only([
+            'nombre',
+            'sku',
+            'descripcion',
+            'precio',
+            'presentacion',
+            'marca_id',
+            'categoria_id',
+            'activo',
+        ]);
+
+        $in = new EditarProductoIn(
+            'Cambiando producto',
+            $producto->sku,
+            $producto->descripcion,
+            number_format((float) $producto->precio, 2, '.', ''),
+            $producto->presentacion,
+            $producto->marca_id,
+            $producto->categoria_id,
+            $producto->id,
+            1
+        );
+
+
+        //Creamos un mock el cual simule una exception para simular que el caso de uso se comporta
+        //correctamente cuando falla la pieza  de persistencia 
+        $this->mock(PersistidorEdicionProducto::class, function ($mock) {
+            $mock->shouldReceive('persistir')
+                ->with(
+                    Mockery::type(Producto::class),
+                    Mockery::type('array'),
+                    Mockery::type('int')
+                )
+                ->once()
+                ->andThrow(new ProductoActualizacionException());
+        });
+
+
+        $out = app(EditarProducto::class)->execute($in);
+
+        $this->assertEquals(EditarProductoResultado::ERROR_ACTUALIZANDO_PRODUCTO, $out->resultado);
+        $this->assertEquals('Ocurrió un error al actualizar el producto. Intenta nuevamente.', $out->mensaje);
+        $this->assertNull($out->data);
+        $this->assertDatabaseCount('producto_eventos', 0);
+        $this->assertDatabaseHas('productos', $datosOriginales);
+    }
+
+
+    public function test_deberia_actualizar_el_producto_correctamente(): void
+    {
+        $marca = $this->obtenerMarca();
+        $categoria = $this->obtenerCategoria();
+        $atributos = ['marca_id' => $marca->id, 'categoria_id' => $categoria->id, 'activo' => true];
+        $producto = $this->crearProducto($atributos);
+
+        $usuario = User::factory()->create(['id' => 5]);
+
+        // Autenticas al usuario en el sistema para este test
+        $this->actingAs($usuario);
+
+        $in = new EditarProductoIn(
+            'Nombre nuevo',
+            'SKU nuevo',
+            $producto->descripcion,
+            number_format((float) $producto->precio, 2, '.', ''),
+            $producto->presentacion,
+            $producto->marca_id,
+            $producto->categoria_id,
+            $producto->id,
+            $usuario->id,
+        );
+
+        $out = app(EditarProducto::class)->execute($in);
+
+
+        $this->assertEquals(EditarProductoResultado::PRODUCTO_ACTUALIZADO, $out->resultado);
+        $this->assertEquals('El producto se actualizó correctamente.', $out->mensaje);
+        $this->assertNotNull($out->data);
+        $this->assertDatabaseCount('producto_eventos', 2);
+        $this->assertDatabaseHas('productos', [
+            'nombre' => 'Nombre nuevo',
+            'id' => $producto->id,
+            'precio' => $producto->precio,
+            'marca_id' => $producto->marca_id,
+            'categoria_id' => $producto->categoria_id,
+            'presentacion' => $producto->presentacion,
+            'descripcion' => $producto->descripcion,
+            'sku' => 'Sku nuevo'
+        ]);
     }
 }
