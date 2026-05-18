@@ -2,7 +2,7 @@
 
 namespace App\Application\Producto\UseCases\EditarProducto;
 
-use Illuminate\Support\Str;
+
 
 
 class EditarProductoIn
@@ -25,11 +25,11 @@ class EditarProductoIn
     public function toArray(): array
     {
         return [
-            'nombre' => Str::title($this->nombre),
-            'sku' => Str::upper($this->sku),
-            'descripcion' => Str::ucfirst($this->descripcion),
+            'nombre' => ucfirst(trim($this->nombre)),
+            'sku' =>  strtoupper(trim($this->sku)),
+            'descripcion' => ucfirst(trim($this->descripcion)),
             'precio' => number_format((float) $this->precio, 2, '.', ''),
-            'presentacion' => Str::upper($this->presentacion),
+            'presentacion' => ucfirst(trim($this->presentacion)),
             'marca_id' => $this->marcaId,
             'categoria_id' => $this->categoriaId,
         ];

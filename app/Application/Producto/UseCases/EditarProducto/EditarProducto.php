@@ -33,19 +33,18 @@ class EditarProducto
             return new EditarProductoOut(EditarProductoResultado::DATOS_INVALIDOS, 'Verifica la información capturada antes de continuar.', null);
         }
 
+        $producto = $this->productoRepository->buscarPorID($in->productoId);
+
+        if (is_null($producto)) {
+            return new EditarProductoOut(EditarProductoResultado::PRODUCTO_NO_ENCONTRADO, 'No pudimos encontrar el producto seleccionado.', null);
+        }
+
         if (!$this->marcaRepository->existeCampo('id', $in->marcaId)) {
             return new EditarProductoOut(EditarProductoResultado::MARCA_NO_EXISTE, 'La marca seleccionada ya no existe', null);
         }
 
         if (!$this->categoriaRepository->existeCampo('id', $in->categoriaId)) {
             return new EditarProductoOut(EditarProductoResultado::CATEGORIA_NO_EXISTE, 'La categoría seleccionada ya no existe.', null);
-        }
-
-
-        $producto = $this->productoRepository->buscarPorID($in->productoId);
-
-        if (is_null($producto)) {
-            return new EditarProductoOut(EditarProductoResultado::PRODUCTO_NO_ENCONTRADO, 'No pudimos encontrar el producto seleccionado.', null);
         }
 
 
@@ -66,12 +65,14 @@ class EditarProducto
 
         $producto->fill($in->toArray());
 
+
         if (!$producto->isDirty()) {
             return new EditarProductoOut(
                 resultado: EditarProductoResultado::SIN_CAMBIOS,
                 mensaje: 'No se detectaron cambios en el producto.'
             );
         }
+
 
         $camposModificados = $producto->getDirty();
 

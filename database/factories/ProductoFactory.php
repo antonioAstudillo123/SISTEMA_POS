@@ -6,6 +6,7 @@ use App\Models\Categoria;
 use App\Models\Marca;
 use App\Models\Producto;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
 /**
  * @extends Factory<Producto>
@@ -139,7 +140,7 @@ class ProductoFactory extends Factory
             'categoria_id' =>  Categoria::inRandomOrder()->first()->id,
             'nombre' => $this->faker->unique->randomElement($nombresProductos),
             'descripcion' => $this->faker->sentence(10),
-            'sku' => $this->faker->unique()->bothify('PROD-####-????'),
+            'sku' => Str::upper($this->faker->unique()->bothify('PROD-####-????')),
             'precio' => $this->faker->randomFloat(2, 50, 500),
             'activo' => $this->faker->boolean(80), // 80% de probabilidad de ser true,
             'stock' => $this->faker->numberBetween(0, 20), // Genera un entero entre 0 y 100

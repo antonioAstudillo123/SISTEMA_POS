@@ -50,4 +50,17 @@ trait CrearProductos
 
         return Categoria::factory()->create();
     }
+
+
+    public function crearProducto(array $atributos = []): Producto
+    {
+        $defaults = [
+            'activo' => true,
+        ];
+
+        $campos = array_merge($defaults, $atributos);
+        $producto = Producto::factory()->create($campos);
+
+        return $producto;
+    }
 }

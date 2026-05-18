@@ -20,7 +20,7 @@ class RegistrarProductoIn
 
     public function getNombre(): string
     {
-        return ucwords(trim($this->nombre));
+        return ucfirst(trim($this->nombre));
     }
 
     public function getSku(): string
