@@ -157,9 +157,7 @@ class ProductoRepository
     private function filtrarPorEstado(Builder $query, string $estado): Builder
     {
         return $query->when($estado, function ($query) use ($estado) {
-
             $estado = (Str::lower($estado) === 'activos');
-
             $query->where('activo', $estado);
         });
     }
