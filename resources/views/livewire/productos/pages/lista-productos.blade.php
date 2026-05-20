@@ -35,9 +35,13 @@
                                             Categoría
                                         </label>
 
-                                        <select
+                                        <select wire:model.change.live='categoria'
                                             class="h-[58px] w-full rounded-2xl border border-slate-300 bg-white px-5 text-slate-900 outline-none transition focus:border-slate-900 focus:ring-2 focus:ring-slate-200">
-                                            <option>Todas</option>
+                                            <option value="">Todas</option>
+                                            @foreach ($categorias as $categoria)
+                                                <option value="{{ $categoria['id'] }}">{{ $categoria['categoria'] }}
+                                                </option>
+                                            @endforeach
                                         </select>
                                     </div>
 
@@ -47,9 +51,13 @@
                                             Marca
                                         </label>
 
-                                        <select
+                                        <select wire:model.change.live='marca'
                                             class="h-[58px] w-full rounded-2xl border border-slate-300 bg-white px-5 text-slate-900 outline-none transition focus:border-slate-900 focus:ring-2 focus:ring-slate-200">
-                                            <option>Todas</option>
+                                            <option value="">Todas</option>
+                                            @foreach ($marcas as $marca)
+                                                <option value="{{ $marca['id'] }}">{{ $marca['marca'] }}
+                                                </option>
+                                            @endforeach
                                         </select>
                                     </div>
 
@@ -59,17 +67,17 @@
                                             Estado
                                         </label>
 
-                                        <select
+                                        <select wire:model.change.live='estado'
                                             class="h-[58px] w-full rounded-2xl border border-slate-300 bg-white px-5 text-slate-900 outline-none transition focus:border-slate-900 focus:ring-2 focus:ring-slate-200">
-                                            <option>Todos</option>
-                                            <option>Activos</option>
-                                            <option>Inactivos</option>
+                                            <option value="">Todos</option>
+                                            <option value="activos">Activos</option>
+                                            <option value="inactivos">Inactivos</option>
                                         </select>
                                     </div>
 
                                     {{-- Refresh --}}
                                     <div class="flex items-end">
-                                        <button type="button" title="Actualizar filtros"
+                                        <button type="button" title="Actualizar filtros" wire:click='actualizarFiltros'
                                             class="flex h-[58px] w-[58px] items-center justify-center rounded-2xl border border-slate-300 bg-white text-slate-600 shadow-sm transition hover:bg-slate-50 hover:text-slate-900">
 
                                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"

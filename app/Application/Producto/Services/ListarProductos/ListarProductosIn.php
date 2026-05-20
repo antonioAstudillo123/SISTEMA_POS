@@ -7,8 +7,8 @@ class ListarProductosIn
 
     public function __construct(
         public ?string $criterioBusqueda,
-        public ?int $categoria_id,
-        public ?int $marca_id,
+        public int|string|null $categoria_id,
+        public int|string|null $marca_id,
         public ?bool $estado,
         public int $paginador = 10
 

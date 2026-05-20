@@ -2,9 +2,10 @@
 
 namespace App\Livewire\Productos\Pages;
 
+use App\Application\Categoria\Services\ListarCategoriasActivas;
+use App\Application\Marca\Services\ListarMarcasActivas;
 use App\Application\Producto\Services\ListarProductos\ListarProductos;
 use App\Application\Producto\Services\ListarProductos\ListarProductosIn;
-use App\Application\Producto\Services\ListarProductos\MetricasListaProductosDTO;
 use App\Application\Producto\Services\ListarProductos\ObtenerMetricasListaProductosService;
 use App\Application\Producto\UseCases\ActivarProducto\ActivarProducto;
 use App\Application\Producto\UseCases\ActivarProducto\ActivarProductoIn;
@@ -24,13 +25,22 @@ class ListaProductos extends Component
     use WithPagination;
     use AlertasGlobales;
 
+    public array  $marcas;
+    public array $categorias;
+
     public bool $modoEdicion = false;
+    public string $categoria = '';
+    public string $marca = '';
+    public string $criterioBusqueda = '';
+    public string $estado = '';
+
+
 
     #[Computed]
     public function productos()
     {
         return app(ListarProductos::class)->listarPaginado(
-            new ListarProductosIn(null, null, null, null)
+            new ListarProductosIn($this->criterioBusqueda, $this->categoria, $this->marca, $this->estado)
         );
     }
 
@@ -39,6 +49,14 @@ class ListaProductos extends Component
     public function metricas()
     {
         return app(ObtenerMetricasListaProductosService::class)->ejecutar();
+    }
+
+
+
+    public function mount()
+    {
+        $this->marcas = app(ListarMarcasActivas::class)->listarActivas()->toArray();
+        $this->categorias = app(ListarCategoriasActivas::class)->listarActivas()->toArray();
     }
 
     public function render()
@@ -140,5 +158,37 @@ class ListaProductos extends Component
                 $this->toastError("Error, no pudimos persistir la operacion. Intentelo de nuevo");
                 break;
         }
+    }
+
+
+
+    #[On('buscarProducto')]
+    public function establecerCriterioBusqueda(string $termino)
+    {
+        $this->resetPage();
+        $this->criterioBusqueda = $termino;
+    }
+
+
+    public function actualizarFiltros()
+    {
+        $this->reset(['categoria', 'marca', 'criterioBusqueda', 'estado']);
+    }
+
+
+    public function updatedMarca()
+    {
+        $this->resetPage();
+    }
+
+    public function updatedCategoria()
+    {
+        $this->resetPage();
+    }
+
+
+    public function updatedEstado()
+    {
+        $this->resetPage();
     }
 }

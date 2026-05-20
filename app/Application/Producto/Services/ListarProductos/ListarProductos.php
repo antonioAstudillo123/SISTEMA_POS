@@ -12,6 +12,7 @@ class ListarProductos
 
     public function listarPaginado(ListarProductosIn $in)
     {
-        return $this->productoRepository->obtenerProductosPaginados($in->paginador);
+
+        return $this->productoRepository->aplicarFiltros($in);
     }
 }

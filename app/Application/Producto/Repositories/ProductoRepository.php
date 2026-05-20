@@ -2,9 +2,11 @@
 
 namespace App\Application\Producto\Repositories;
 
+use App\Application\Producto\Services\ListarProductos\ListarProductosIn;
 use App\Application\Venta\Exceptions\ProductoStockInsuficiente;
 use App\Models\Producto;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Str;
 
 class ProductoRepository
 {
@@ -61,14 +63,20 @@ class ProductoRepository
         return $producto->save();
     }
 
-
-    public function obtenerProductosPaginados(int $paginado)
+    public function aplicarFiltros(ListarProductosIn $in)
     {
         $query = $this->crearQueryBase();
 
-        $query = $this->conCategoriaYMarca($query);
+        if ($in->criterioBusqueda !== '') {
+            $query = $this->aplicarBusquedaPorCriterio($query, $in->criterioBusqueda);
+        } else {
+            $query = $this->filtrarPorMarca($query, $in->marca_id);
+            $query = $this->filtrarPorCategoria($query, $in->categoria_id);
+            $query = $this->filtrarPorEstado($query, $in->estado);
+            $query = $this->conCategoriaYMarca($query);
+        }
 
-        return $this->aplicarPaginacion($query, $paginado);
+        return $this->aplicarPaginacion($query, $in->paginador);
     }
 
 
@@ -76,19 +84,6 @@ class ProductoRepository
     {
         return $this->modelo->find($id);
     }
-
-
-    private function conCategoriaYMarca(Builder $query): Builder
-    {
-        return $query->with(['categoria', 'marca']);
-    }
-
-
-    private function crearQueryBase(): Builder
-    {
-        return $this->modelo->query();
-    }
-
 
     public function existeOtroConNombre(int $productoId, string $nombre): bool
     {
@@ -107,8 +102,6 @@ class ProductoRepository
             ->exists();
     }
 
-
-
     public function obtenerMetricasListaProductos(): Producto
     {
         return $this->modelo->query()
@@ -117,5 +110,57 @@ class ProductoRepository
             ->selectRaw('SUM(CASE WHEN activo = 0 THEN 1 ELSE 0 END) as productos_inactivos')
             ->selectRaw('SUM(CASE WHEN stock <= 5 THEN 1 ELSE 0 END) as productos_stock_bajo')
             ->first();
+    }
+
+
+
+    private function conCategoriaYMarca(Builder $query): Builder
+    {
+        return $query->with(['categoria', 'marca']);
+    }
+
+
+    private function crearQueryBase(): Builder
+    {
+        return $this->modelo->query();
+    }
+
+
+    private function aplicarBusquedaPorCriterio(Builder $query, string $termino): Builder
+    {
+        $query->where(function ($q) use ($termino) {
+            $q->where('sku', 'like', "%$termino%")
+                ->orWhere('nombre', 'like', "%$termino%");
+        });
+
+        return $query;
+    }
+
+
+    private function filtrarPorMarca(Builder $query, string $marcaId): Builder
+    {
+        return $query->when($marcaId, function ($query) use ($marcaId) {
+            $query->where('marca_id', $marcaId);
+        });
+    }
+
+
+
+    private function filtrarPorCategoria(Builder $query, string $categoriaId): Builder
+    {
+        return $query->when($categoriaId, function ($query) use ($categoriaId) {
+            $query->where('categoria_id', $categoriaId);
+        });
+    }
+
+
+    private function filtrarPorEstado(Builder $query, string $estado): Builder
+    {
+        return $query->when($estado, function ($query) use ($estado) {
+
+            $estado = (Str::lower($estado) === 'activos');
+
+            $query->where('activo', $estado);
+        });
     }
 }
