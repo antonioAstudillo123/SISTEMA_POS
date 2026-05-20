@@ -89,26 +89,29 @@
                     {{-- FILTROS --}}
 
 
-                    {{-- Summary --}}
+                    {{-- Resumen --}}
                     <div class="grid grid-cols-1 gap-4 px-8 pb-7 md:grid-cols-4">
                         <div class="rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4">
                             <p class="text-sm text-slate-500">Total productos</p>
-                            <p class="mt-1 text-2xl font-bold text-slate-950">120</p>
+                            <p class="mt-1 text-2xl font-bold text-slate-950">{{ $this->metricas->totalProductos }}</p>
                         </div>
 
                         <div class="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4">
                             <p class="text-sm text-emerald-700">Activos</p>
-                            <p class="mt-1 text-2xl font-bold text-emerald-800">98</p>
+                            <p class="mt-1 text-2xl font-bold text-emerald-800">{{ $this->metricas->productosActivos }}
+                            </p>
                         </div>
 
                         <div class="rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4">
                             <p class="text-sm text-slate-500">Inactivos</p>
-                            <p class="mt-1 text-2xl font-bold text-slate-700">22</p>
+                            <p class="mt-1 text-2xl font-bold text-slate-700">{{ $this->metricas->productosInactivos }}
+                            </p>
                         </div>
 
                         <div class="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4">
                             <p class="text-sm text-amber-700">Stock bajo</p>
-                            <p class="mt-1 text-2xl font-bold text-amber-800">8</p>
+                            <p class="mt-1 text-2xl font-bold text-amber-800">{{ $this->metricas->productosStockBajo }}
+                            </p>
                         </div>
                     </div>
 

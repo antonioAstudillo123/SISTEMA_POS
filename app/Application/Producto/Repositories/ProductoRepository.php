@@ -106,4 +106,16 @@ class ProductoRepository
             ->where('sku', $sku)
             ->exists();
     }
+
+
+
+    public function obtenerMetricasListaProductos(): Producto
+    {
+        return $this->modelo->query()
+            ->selectRaw('COUNT(*) as total_productos')
+            ->selectRaw('SUM(CASE WHEN activo = 1 THEN 1 ELSE 0 END) as productos_activos')
+            ->selectRaw('SUM(CASE WHEN activo = 0 THEN 1 ELSE 0 END) as productos_inactivos')
+            ->selectRaw('SUM(CASE WHEN stock <= 5 THEN 1 ELSE 0 END) as productos_stock_bajo')
+            ->first();
+    }
 }

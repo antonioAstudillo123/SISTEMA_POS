@@ -4,6 +4,8 @@ namespace App\Livewire\Productos\Pages;
 
 use App\Application\Producto\Services\ListarProductos\ListarProductos;
 use App\Application\Producto\Services\ListarProductos\ListarProductosIn;
+use App\Application\Producto\Services\ListarProductos\MetricasListaProductosDTO;
+use App\Application\Producto\Services\ListarProductos\ObtenerMetricasListaProductosService;
 use App\Application\Producto\UseCases\ActivarProducto\ActivarProducto;
 use App\Application\Producto\UseCases\ActivarProducto\ActivarProductoIn;
 use App\Application\Producto\UseCases\ActivarProducto\ActivarProductoOut;
@@ -24,14 +26,19 @@ class ListaProductos extends Component
 
     public bool $modoEdicion = false;
 
-
-
     #[Computed]
     public function productos()
     {
         return app(ListarProductos::class)->listarPaginado(
             new ListarProductosIn(null, null, null, null)
         );
+    }
+
+
+    #[Computed]
+    public function metricas()
+    {
+        return app(ObtenerMetricasListaProductosService::class)->ejecutar();
     }
 
     public function render()
