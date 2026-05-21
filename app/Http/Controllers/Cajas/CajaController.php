@@ -20,7 +20,7 @@ class CajaController extends Controller
      */
     public function create()
     {
-        return 'Estoy en caja controller metodo create';
+        return view('cajas.pages.aperturar-caja');
     }
 
     /**
