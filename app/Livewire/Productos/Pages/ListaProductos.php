@@ -44,7 +44,6 @@ class ListaProductos extends Component
         );
     }
 
-
     #[Computed]
     public function metricas()
     {
