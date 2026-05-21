@@ -39,4 +39,15 @@ class Venta extends Model
             $venta->folio = 'VNT-' . strtoupper(Str::random(12));
         });
     }
+
+
+
+    /**
+     * Una venta pertenece a una caja 
+     */
+
+    public function caja()
+    {
+        return $this->belongsTo(Caja::class, 'caja_id', 'id');
+    }
 }
