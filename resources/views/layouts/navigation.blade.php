@@ -131,7 +131,7 @@
                             </x-slot>
 
                             <x-slot name="content">
-                                <x-dropdown-link>
+                                <x-dropdown-link :href="route('cajas.aperturar')">
                                     Apertura de caja
                                 </x-dropdown-link>
                                 <x-dropdown-link>
@@ -210,15 +210,15 @@
                 Dashboard
             </x-responsive-nav-link> --}}
 
-            <x-responsive-nav-link :active="request()->routeIs('ventas.en-curso')">
+            <x-responsive-nav-link :href="route('ventas.registrar')" :active="request()->routeIs('ventas.en-curso')">
                 Punto de venta
             </x-responsive-nav-link>
 
             <div class="px-4 pt-4 pb-1 text-xs font-semibold text-gray-400 uppercase">
                 Productos
             </div>
-            <x-responsive-nav-link>Lista de productos</x-responsive-nav-link>
-            <x-responsive-nav-link>Crear producto</x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('productos.index')">Lista de productos</x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('productos.registrar')">Crear producto</x-responsive-nav-link>
             <x-responsive-nav-link>Categorías</x-responsive-nav-link>
             <x-responsive-nav-link>Marcas</x-responsive-nav-link>
 
@@ -240,7 +240,7 @@
             <div class="px-4 pt-4 pb-1 text-xs font-semibold text-gray-400 uppercase">
                 Caja
             </div>
-            <x-responsive-nav-link>Apertura de caja</x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('cajas.aperturar')">Apertura de caja</x-responsive-nav-link>
             <x-responsive-nav-link>Corte de caja</x-responsive-nav-link>
             <x-responsive-nav-link>Historial de cortes</x-responsive-nav-link>
 
