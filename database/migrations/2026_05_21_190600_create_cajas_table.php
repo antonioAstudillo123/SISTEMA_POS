@@ -16,7 +16,7 @@ return new class extends Migration
             $table->decimal('monto_inicial', 10, 2);
             $table->dateTime('fecha_apertura');
             $table->dateTime('fecha_cierre')->nullable();
-            $table->enum('estatus', ['ABIERTA', 'CERRADA']);
+            $table->enum('estatus', ['ABIERTA', 'CERRADA'])->default('ABIERTA');
             $table->text('observaciones_apertura')->nullable();
             $table->text('observaciones_cierre')->nullable();
             $table->timestamps();

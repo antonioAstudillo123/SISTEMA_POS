@@ -8,5 +8,19 @@ use App\Models\Caja;
 class CajaRepository
 {
 
-    public function __construct(private Caja $cajaRepository) {}
+    public function __construct(private Caja $modelo) {}
+
+
+
+    public function obtenerCajaAbierta(): ?Caja
+    {
+        return  $this->modelo->where('estatus', 'ABIERTA')->first();
+    }
+
+
+
+    public function crear(array $data): Caja
+    {
+        return $this->modelo->create($data);
+    }
 }
