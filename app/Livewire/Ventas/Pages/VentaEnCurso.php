@@ -231,6 +231,9 @@ class VentaEnCurso extends Component
             case RegistrarVentaOut::SIN_PRODUCTOS:
                 $this->toastInfo($resultado->mensaje);
                 break;
+            case RegistrarVentaOut::NO_HAY_CAJAS_ABIERTAS:
+                $this->toastError($resultado->mensaje);
+                break;
         }
     }
 

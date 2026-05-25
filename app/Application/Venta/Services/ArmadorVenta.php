@@ -12,7 +12,7 @@ class ArmadorVenta
 {
 
 
-    public function preparar(array $items, float $montoRecibido, int $usuario_id, string $metodo_pago): Venta
+    public function preparar(array $items, float $montoRecibido, int $usuario_id, string $metodo_pago, int $caja_id): Venta
     {
 
         $venta = new Venta();
@@ -24,6 +24,7 @@ class ArmadorVenta
         $venta->monto_recibido = $montoRecibido;
         $venta->cambio = $this->calcularCambio($venta->total, $venta->monto_recibido);
         $venta->metodo_pago = $metodo_pago;
+        $venta->caja_id = $caja_id;
 
 
         return $venta;

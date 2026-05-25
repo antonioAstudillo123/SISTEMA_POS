@@ -14,6 +14,7 @@ class RegistrarVentaOut
     public const NO_SE_PUDO_PERSISTIR_VENTA = 6;
     public const PAGO_INSUFICIENTE = 7;
     public const VENTA_REGISTRA_CON_EXITO = 8;
+    public const NO_HAY_CAJAS_ABIERTAS = 9;
 
 
     public function __construct(public string $tipoSalida, public string $mensaje, public array $data) {}

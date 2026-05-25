@@ -13,6 +13,7 @@ return [
         'productos_sin_stock_suficiente' => 'Stock insuficiente. Algunos de los productos seleccionados ya no cuentan con existencias disponibles para la cantidad solicitada.',
         'pago_insuficiente' => 'El monto recibido no es suficiente para cubrir el total de la venta. Por favor, verifica el importe e inténtalo nuevamente.',
         'venta_no_persistida' => 'No se pudo registrar la venta en este momento. Por favor, inténtalo nuevamente.',
+        'no_hay_cajas_abiertas' => 'No se puede registrar una venta, porque no hay cajas abiertas.',
 
         // Acciones de Éxito
         'producto_agregado'      => 'Producto añadido correctamente al carrito.',

@@ -13,6 +13,7 @@
 
 namespace App\Application\Venta\UseCases\RegistrarVenta;
 
+use App\Application\Caja\Repositories\CajaRepository;
 use App\Application\Producto\Services\BuscarProductosPorCriterio\ServicioCargaLoteProductos;
 use App\Application\Venta\Exceptions\NoSePudoPersistirVentaException;
 use App\Application\Venta\Exceptions\PagoInsuficienteException;
@@ -27,10 +28,20 @@ class RegistrarVenta
 
 
 
-    public function __construct(private ArmadorVenta $armadorVenta, private PersistirVentaCompleta $persistidorVenta) {}
+    public function __construct(private ArmadorVenta $armadorVenta, private PersistirVentaCompleta $persistidorVenta, private CajaRepository $cajaRepository) {}
 
     public function execute(RegistrarVentaIn $in): RegistrarVentaOut
     {
+
+
+        $cajaAbierta  = $this->cajaRepository->obtenerCajaAbierta();
+
+
+        if (is_null($cajaAbierta)) {
+            return new RegistrarVentaOut(RegistrarVentaOut::NO_HAY_CAJAS_ABIERTAS, config('ventas.venta_en_curso.no_hay_cajas_abiertas'), []);
+        }
+
+
 
         if (!$this->tieneProductos($in->items)) {
             return new RegistrarVentaOut(RegistrarVentaOut::SIN_PRODUCTOS, config('ventas.venta_en_curso.no_hay_productos_agregados'), []);
@@ -61,22 +72,18 @@ class RegistrarVenta
 
 
         //Comprobamos si un producto no tiene stock 
-
         $productoSinStock = $this->obtenerProductosSinStockSuficiente($in->items, $productosEncontrados);
 
         if (count($productoSinStock) > 0) {
             return new RegistrarVentaOut(RegistrarVentaOut::PRODUCTOS_SIN_STOCK_SUFICIENTE, config('ventas.venta_en_curso.productos_sin_stock_suficiente'), ['productos' => $productoSinStock]);
         }
 
-
-
         /** Armamos ya un conjunto de items validos, para que el armador de la venta pueda procesar con mayor facilidad */
         $itemsPreparados = $this->prepararItemsParaVenta(collect($items), $productosEncontrados);
 
-
         try {
-            $venta = $this->armadorVenta->preparar($itemsPreparados, $in->montoRecibido, Auth::id(), $in->tipoDePago);
 
+            $venta = $this->armadorVenta->preparar($itemsPreparados, $in->montoRecibido, Auth::id(), $in->tipoDePago, $cajaAbierta->id);
             $this->persistidorVenta->persistir($itemsPreparados, $venta);
         } catch (PagoInsuficienteException $e) {
             return new RegistrarVentaOut(RegistrarVentaOut::PAGO_INSUFICIENTE, config('ventas.venta_en_curso.pago_insuficiente'), ['productos' => null]);
