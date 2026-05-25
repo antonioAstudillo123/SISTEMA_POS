@@ -34,7 +34,7 @@
                 Información de la caja activa
             </h3>
 
-            <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-4">
                 <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
                     <p class="text-sm font-medium text-slate-500">
                         Monto inicial
@@ -56,6 +56,22 @@
                         </span>
                     </p>
                 </div>
+
+
+                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                    <p class="text-sm font-medium text-slate-500">
+                        Usuario apertura
+                    </p>
+
+                    <span class="block font-semibold text-slate-900">
+                        Antonio Astudillo
+                    </span>
+                    <span class="text-sm text-slate-500">
+                        Cajero
+                    </span>
+                </div>
+
+
 
                 <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
                     <p class="text-sm font-medium text-slate-500">

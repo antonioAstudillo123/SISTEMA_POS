@@ -105,6 +105,8 @@
                             </span>
                         </div>
 
+
+
                         <div class="flex items-center justify-between">
                             <span class="text-slate-600">Fecha de apertura</span>
                             <span class="font-semibold text-slate-900">
