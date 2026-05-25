@@ -7,6 +7,7 @@ use App\Application\Venta\Services\PersistirVentaCompleta;
 use App\Application\Venta\UseCases\RegistrarVenta\RegistrarVenta;
 use App\Application\Venta\UseCases\RegistrarVenta\RegistrarVentaIn;
 use App\Application\Venta\UseCases\RegistrarVenta\RegistrarVentaOut;
+use App\Models\Caja;
 use App\Models\User;
 use App\Support\Traits\CrearProductos;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -17,6 +18,20 @@ class RegistrarVentaTest extends TestCase
 
     use CrearProductos;
     use RefreshDatabase;
+
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Caja::factory()->create([
+            'estatus' => 'ABIERTA',
+            'monto_inicial' => 500,
+            'fecha_apertura' => now(),
+        ]);
+    }
+
+
 
     public function test_no_permite_registrar_venta_sin_productos(): void
     {
