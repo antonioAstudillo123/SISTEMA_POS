@@ -3,10 +3,15 @@
 namespace App\Models;
 
 use App\Models\Venta;
+use Database\Factories\CajaFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Caja extends Model
 {
+
+    use HasFactory;
+
     protected $table = 'cajas';
 
     protected $fillable = [
@@ -17,6 +22,12 @@ class Caja extends Model
         'observaciones_apertura',
         'observaciones_cierre'
     ];
+
+
+    protected static function newFactory()
+    {
+        return CajaFactory::new();
+    }
 
 
 
