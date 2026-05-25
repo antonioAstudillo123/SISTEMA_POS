@@ -3,6 +3,7 @@
 namespace App\Livewire\Ventas\Pages;
 
 
+use App\Application\Caja\Repositories\CajaRepository;
 use App\Application\Producto\Resolvers\Busqueda\TipoResolucionProducto;
 use App\Application\Venta\UseCases\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCurso;
 use App\Application\Venta\UseCases\AgregarProductoVentaEnCurso\AgregarProductoVentaEnCursoIn;
@@ -16,6 +17,7 @@ use App\Application\Venta\UseCases\EliminarProductoVentaEnCurso\EliminarProducto
 use App\Application\Venta\UseCases\RegistrarVenta\RegistrarVenta;
 use App\Application\Venta\UseCases\RegistrarVenta\RegistrarVentaIn;
 use App\Application\Venta\UseCases\RegistrarVenta\RegistrarVentaOut;
+use App\Models\Caja;
 use App\Support\Traits\AlertasGlobales;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
@@ -29,10 +31,24 @@ class VentaEnCurso extends Component
 
     public array $items = [];
     public ?float $montoRecibido = 0;
+    public ?Caja $cajaAbierta = null;
+
+
+    public function mount()
+    {
+        $this->verificarCajaAbierta();
+    }
 
     public function render()
     {
-        return view('livewire.ventas.pages.venta-en-curso');
+
+
+
+        if (!is_null($this->cajaAbierta)) {
+            return view('livewire.ventas.pages.venta-en-curso');
+        } else {
+            return view('livewire.ventas.pages.no-hay-cajas-abiertas');
+        }
     }
 
 
@@ -107,7 +123,6 @@ class VentaEnCurso extends Component
     {
         $this->agregarProducto(TipoResolucionProducto::POR_ID, $producto_id);
     }
-
 
 
     private function manejarResultadoAgregarProducto(AgregarProductoVentaEnCursoOut $out)
@@ -238,10 +253,20 @@ class VentaEnCurso extends Component
     }
 
 
+
+    public function verificarCajaAbierta()
+    {
+        $this->cajaAbierta = app(CajaRepository::class)->obtenerCajaAbierta();
+    }
+
+
     public function cancelarVenta()
     {
         $this->limpiarAtributos();
     }
+
+
+
 
     private function limpiarAtributos()
     {
