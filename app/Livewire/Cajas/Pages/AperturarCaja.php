@@ -95,4 +95,10 @@ class AperturarCaja extends Component
     {
         $this->cajaAbierta = true;
     }
+
+
+    public function cancelar()
+    {
+        return $this->reset(['montoInicial', 'observacionesApertura']);
+    }
 }

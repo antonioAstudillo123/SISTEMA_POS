@@ -12,7 +12,7 @@
             </div>
 
             <div class="flex gap-3">
-                <button type="button"
+                <button type="button" wire:click="cancelar"
                     class="rounded-xl border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50">
                     Cancelar
                 </button>
