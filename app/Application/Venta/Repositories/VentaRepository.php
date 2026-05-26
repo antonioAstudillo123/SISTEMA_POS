@@ -14,4 +14,11 @@ class VentaRepository
         $venta->save();
         return $venta;
     }
+
+
+
+    public function obtenerTotalVentasEfectivoPorCajaId(int $cajaId): float
+    {
+        return $this->modelo->query()->where('caja_id', $cajaId)->sum('total');
+    }
 }

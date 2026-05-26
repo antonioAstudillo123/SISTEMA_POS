@@ -23,4 +23,28 @@ class CajaRepository
     {
         return $this->modelo->create($data);
     }
+
+
+    public function actualizar(array $data, int $cajaId): ?Caja
+    {
+        $caja = $this->buscarCaja($cajaId);
+
+        if (is_null($caja)) {
+            return null;
+        }
+
+
+        $caja->update(
+            $data
+        );
+
+        return $caja;
+    }
+
+
+
+    public function buscarCaja(int $id): ?Caja
+    {
+        return $this->modelo->find($id);
+    }
 }

@@ -8,7 +8,7 @@ use App\Application\Caja\UseCases\AperturarCaja\AperturarCajaIn;
 use App\Application\Caja\UseCases\AperturarCaja\AperturarCajaOut;
 use App\Application\Caja\UseCases\AperturarCaja\AperturarCajaResultado;
 use App\Support\Traits\AlertasGlobales;
-use Illuminate\Support\Carbon;
+use App\Support\Traits\FormateoFechas;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
@@ -16,6 +16,7 @@ use Livewire\Component;
 class AperturarCaja extends Component
 {
     use AlertasGlobales;
+    use FormateoFechas;
 
     private bool $cajaAbierta = false;
 
@@ -93,12 +94,5 @@ class AperturarCaja extends Component
     public function accionConfirmada()
     {
         $this->cajaAbierta = true;
-    }
-
-
-    private function formatearFecha($fecha)
-    {
-        $fecha = Carbon::parse($fecha);
-        return $fecha->format('d/m/Y h:i A');
     }
 }

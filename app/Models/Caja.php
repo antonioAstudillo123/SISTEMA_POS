@@ -16,11 +16,16 @@ class Caja extends Model
 
     protected $fillable = [
         'monto_inicial',
+        'monto_final_esperado',
+        'conteo_fisico',
+        'diferencia',
         'fecha_apertura',
         'fecha_cierre',
         'estatus',
         'observaciones_apertura',
-        'observaciones_cierre'
+        'observaciones_cierre',
+        'usuario_apertura_id',
+        'usuario_cierre_id',
     ];
 
 
