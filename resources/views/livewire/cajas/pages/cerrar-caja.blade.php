@@ -39,7 +39,7 @@
                 <div class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                     <div class="rounded-xl border border-slate-200 bg-slate-50 px-5 py-4">
                         <p class="text-sm font-medium text-slate-500">Monto inicial</p>
-                        <p class="mt-2 text-2xl font-bold text-slate-950">$500.00</p>
+                        <p class="mt-2 text-2xl font-bold text-slate-950">${{ format_money($this->montoInicial) }}</p>
                     </div>
 
                     <div class="rounded-xl border border-slate-200 bg-slate-50 px-5 py-4">

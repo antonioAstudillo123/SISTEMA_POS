@@ -24,11 +24,11 @@ class CerrarCaja extends Component
 
     public int $cajaId = 0;
     public float $montoInicial = 0;
-    public string $estatus;
-    public string $fechaApertura;
+    public string $estatus = '';
+    public string $fechaApertura = '';
     public bool $cajaAbierta = true;
     public float $montoFisico = 0.0;
-    public string $observacionesCierre;
+    public string $observacionesCierre = '';
 
 
     public function mount()
@@ -96,6 +96,15 @@ class CerrarCaja extends Component
         switch ($out->tipoSalida) {
             case CerrarCajaResultado::CAJA_CERRADA_EXITOSAMENTE:
                 $this->alertSuccess('Buen trabajo', $out->mensaje);
+                break;
+            case CerrarCajaResultado::CONTEO_FISICO_INVALIDO:
+                $this->alertError($out->mensaje);
+                break;
+            case CerrarCajaResultado::NO_HAY_CAJA_ABIERTA:
+                $this->alertError($out->mensaje);
+                break;
+            case CerrarCajaResultado::CONTEO_FISICO_INVALIDO:
+                $this->alertError($out->mensaje);
                 break;
         }
     }
