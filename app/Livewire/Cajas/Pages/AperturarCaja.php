@@ -35,13 +35,15 @@ class AperturarCaja extends Component
     {
         $result = app(CajaRepository::class)->obtenerCajaAbierta();
 
+
+
         if (is_null($result)) {
             $this->cajaAbierta = false;
         } else {
             $this->cajaAbierta = true;
             $this->montoInicial = $result->monto_inicial;
             $this->estado = Str::ucfirst($result->estado);
-            $this->fechaApertura = $this->formatearFecha($result->fechaApertura);
+            $this->fechaApertura = $this->formatearFecha($result->fecha_apertura);
             $this->observacionesApertura = $result->observaciones_apertura;
         }
     }
