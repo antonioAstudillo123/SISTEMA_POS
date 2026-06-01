@@ -36,10 +36,10 @@ class CerrarCaja
 
 
 
-        $result = $this->cajaRepository->actualizar($data, $cajaAbierta->id);
+        $cajaCerrada  = $this->cajaRepository->actualizar($data, $cajaAbierta->id);
 
 
-        if (is_null($result)) {
+        if (is_null($cajaCerrada)) {
             return new CerrarCajaOut(CerrarCajaResultado::ERROR, config('cajas.error_cerrando_caja'), null);
         }
 
@@ -48,15 +48,15 @@ class CerrarCaja
             config('cajas.caja_cerrada_correctamente'),
 
             [
-                'caja_id' => $result->id,
-                'monto_inicial' => $result->monto_inicial,
-                'monto_final_esperado' => $result->monto_final_esperado,
-                'conteo_fisico' => $result->conteo_fisico,
-                'diferencia' => $result->diferencia,
-                'fecha_cierre' => $result->fecha_cierre,
-                'estatus' => $result->estatus,
-                'observaciones_cierre' => $result->observaciones_cierre,
-                'usuario_cierre_id' => $result->usuario_cierre_id
+                'caja_id' => $cajaCerrada->id,
+                'monto_inicial' => $cajaCerrada->monto_inicial,
+                'monto_final_esperado' => $cajaCerrada->monto_final_esperado,
+                'conteo_fisico' => $cajaCerrada->conteo_fisico,
+                'diferencia' => $cajaCerrada->diferencia,
+                'fecha_cierre' => $cajaCerrada->fecha_cierre,
+                'estatus' => $cajaCerrada->estatus,
+                'observaciones_cierre' => $cajaCerrada->observaciones_cierre,
+                'usuario_cierre_id' => $cajaCerrada->usuario_cierre_id
             ]
         );
     }

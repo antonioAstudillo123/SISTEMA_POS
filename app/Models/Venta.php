@@ -2,16 +2,26 @@
 
 namespace App\Models;
 
+use Database\Factories\VentaFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 class Venta extends Model
 {
+
+    use HasFactory;
+
+
     protected $table = 'ventas';
 
     protected $fillable = ['usuario_id', 'folio', 'subtotal', 'descuento', 'total', 'monto_recibido', 'cambio', 'metodo_pago'];
 
 
+    protected static function newFactory()
+    {
+        return VentaFactory::new();
+    }
 
     public function detallesVenta()
     {
