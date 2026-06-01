@@ -34,11 +34,11 @@ class CajaRepository
         }
 
 
-        $caja->update(
+        $result =  $caja->update(
             $data
         );
 
-        return $caja;
+        return $result ? $caja : null;
     }
 
 
