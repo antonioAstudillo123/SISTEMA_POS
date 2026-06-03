@@ -137,7 +137,7 @@
                                 <x-dropdown-link :href="route('cajas.cerrar')">
                                     Corte de caja
                                 </x-dropdown-link>
-                                <x-dropdown-link>
+                                <x-dropdown-link :href="route('cajas.historial.cortes')">
                                     Historial de cortes
                                 </x-dropdown-link>
                             </x-slot>
@@ -242,7 +242,7 @@
             </div>
             <x-responsive-nav-link :href="route('cajas.aperturar')">Apertura de caja</x-responsive-nav-link>
             <x-responsive-nav-link :href="route('cajas.cerrar')">Corte de caja</x-responsive-nav-link>
-            <x-responsive-nav-link>Historial de cortes</x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('cajas.historial.cortes')">Historial de cortes</x-responsive-nav-link>
 
             <x-responsive-nav-link :active="request()->routeIs('reportes.*')">
                 Reportes
