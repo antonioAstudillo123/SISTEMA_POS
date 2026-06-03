@@ -3,6 +3,7 @@
 namespace App\Livewire\Cajas\Pages;
 
 use App\Application\Caja\Queries\HistorialCortes\ConsultarHistorialCortes;
+use App\Application\Caja\Queries\HistorialCortes\ConsultarInformeCortes;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -29,10 +30,11 @@ class HistorialCortes extends Component
     }
 
 
-
-
-    public function filtrarCajas() {}
-
+    #[Computed]
+    public function informeCajasCerras()
+    {
+        return app(ConsultarInformeCortes::class)->ejecutar($this->fechaInicio, $this->fechaFin);
+    }
 
     public function limpiarFiltros()
     {

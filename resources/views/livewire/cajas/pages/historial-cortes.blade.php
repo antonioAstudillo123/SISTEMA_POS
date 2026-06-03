@@ -26,7 +26,7 @@
                 </div>
 
                 <div class="flex items-end">
-                    <button type="button" wire:click='filtrarCajas'
+                    <button type="button" wire:click="$refresh"
                         class="w-full rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800">
                         Filtrar
                     </button>
@@ -45,22 +45,34 @@
         <div class="grid grid-cols-1 gap-4 md:grid-cols-4">
             <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
                 <p class="text-sm text-gray-500">Cortes cerrados</p>
-                <p class="mt-2 text-2xl font-semibold text-gray-900">12</p>
+                <p class="mt-2 text-2xl font-semibold text-gray-900">{{ $this->informeCajasCerras->cortes_cerrados }}
+                </p>
             </div>
 
             <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
                 <p class="text-sm text-gray-500">Total esperado</p>
-                <p class="mt-2 text-2xl font-semibold text-gray-900">$18,450.00</p>
+                <p class="mt-2 text-2xl font-semibold text-gray-900">
+                    ${{ format_money($this->informeCajasCerras->total_esperado) }}</p>
             </div>
 
             <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
                 <p class="text-sm text-gray-500">Total contado</p>
-                <p class="mt-2 text-2xl font-semibold text-gray-900">$18,320.00</p>
+                <p class="mt-2 text-2xl font-semibold text-gray-900">
+                    ${{ format_money($this->informeCajasCerras->total_contado) }}</p>
             </div>
 
             <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
                 <p class="text-sm text-gray-500">Diferencia acumulada</p>
-                <p class="mt-2 text-2xl font-semibold text-red-600">-$130.00</p>
+                @if ($this->informeCajasCerras->diferencia_acumulada < 0.0)
+                    <p class="mt-2 text-2xl font-semibold text-red-600">
+                        -${{ format_money($this->informeCajasCerras->diferencia_acumulada) }}</p>
+                @else
+                    <p class="mt-2 text-2xl font-semibold text-green-600">
+                        ${{ format_money($this->informeCajasCerras->diferencia_acumulada) }}</p>
+                @endif
+
+
+
             </div>
         </div>
 
@@ -143,7 +155,7 @@
                                     </td>
                                 @endif
 
-                                @if ($caja->diferencia = 0)
+                                @if ($caja->diferencia == 0.0)
                                     <td class="px-4 py-4 text-right text-sm  text-blue-600">
                                         ${{ format_money($caja->diferencia) }}
                                     </td>
