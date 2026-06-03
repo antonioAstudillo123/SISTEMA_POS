@@ -33,4 +33,6 @@ return [
 
     'error_cerrando_caja' => 'Ocurrió un error al cerrar la caja.',
 
+    'monto_fisico_en_cero_pero_habia_ventas' => 'El conteo físico es cero, pero existe un monto esperado en caja. Agregue una observación para continuar.'
+
 ];

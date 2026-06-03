@@ -106,6 +106,9 @@ class CerrarCaja extends Component
             case CerrarCajaResultado::CONTEO_FISICO_INVALIDO:
                 $this->alertError($out->mensaje);
                 break;
+            case CerrarCajaResultado::MONTO_FISICO_EN_CERO_PERO_HABIA_VENTAS:
+                $this->alertError($out->mensaje);
+                break;
         }
     }
 

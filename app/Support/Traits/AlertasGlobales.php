@@ -67,18 +67,18 @@ trait AlertasGlobales
 
     public function alertError(string $text)
     {
-        return LivewireAlert::title('Error')->text($text)->error()->show();
+        return LivewireAlert::title('Error')->text($text)->error()->timer(5000)->show();
     }
 
 
     public function alertInfo(string $title,  string $text)
     {
-        return LivewireAlert::title($title)->text($text)->info()->show();
+        return LivewireAlert::title($title)->text($text)->info()->timer(5000)->show();
     }
 
 
     public function alertWarning(string $title,  string $text)
     {
-        return LivewireAlert::title($title)->text($text)->warning()->show();
+        return LivewireAlert::title($title)->text($text)->warning()->timer(5000)->show();
     }
 }

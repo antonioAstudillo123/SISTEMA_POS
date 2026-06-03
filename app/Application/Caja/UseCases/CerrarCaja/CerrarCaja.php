@@ -6,6 +6,7 @@ use App\Application\Caja\Repositories\CajaRepository;
 use App\Application\Caja\Services\CalculadorCierreCaja;
 use App\Application\Caja\UseCases\CerrarCaja\CerrarCajaOut;
 use App\Application\Venta\Repositories\VentaRepository;
+use Fruitcake\LaravelDebugbar\Twig\Extension\Dump;
 use Illuminate\Support\Carbon;
 
 class CerrarCaja
@@ -32,9 +33,13 @@ class CerrarCaja
         $totalEsperado = $this->calculadorCierreCaja->calcularMontoEsperado($cajaAbierta->monto_inicial, $totalVentasPorCaja);
         $diferencia = $this->calculadorCierreCaja->calcularDiferencia($totalEsperado, $in->conteoFisico);
 
+
+        if ($in->conteoFisico === 0.0 && $totalEsperado !== 0 && $in->observacionesCierre === "") {
+            return new CerrarCajaOut(CerrarCajaResultado::MONTO_FISICO_EN_CERO_PERO_HABIA_VENTAS, config('cajas.monto_fisico_en_cero_pero_habia_ventas'), null);
+        }
+
+
         $data = $this->formatearDataPersistencia($totalEsperado, $in->conteoFisico, $diferencia, $in->observacionesCierre, $in->usuario__cierre_id);
-
-
 
         $cajaCerrada  = $this->cajaRepository->actualizar($data, $cajaAbierta->id);
 

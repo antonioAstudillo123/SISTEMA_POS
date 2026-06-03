@@ -27,6 +27,7 @@ class CajaRepository
 
     public function actualizar(array $data, int $cajaId): ?Caja
     {
+
         $caja = $this->buscarCaja($cajaId);
 
         if (is_null($caja)) {
