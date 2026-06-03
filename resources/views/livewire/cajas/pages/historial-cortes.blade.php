@@ -15,25 +15,25 @@
             <div class="grid grid-cols-1 gap-4 md:grid-cols-4">
                 <div>
                     <label class="block text-sm font-medium text-gray-700">Fecha desde</label>
-                    <input type="date"
+                    <input type="date" wire:model='fechaInicio'
                         class="mt-1 w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                 </div>
 
                 <div>
                     <label class="block text-sm font-medium text-gray-700">Fecha hasta</label>
-                    <input type="date"
+                    <input type="date" wire:model='fechaFin'
                         class="mt-1 w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                 </div>
 
                 <div class="flex items-end">
-                    <button type="button"
+                    <button type="button" wire:click='filtrarCajas'
                         class="w-full rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800">
                         Filtrar
                     </button>
                 </div>
 
                 <div class="flex items-end">
-                    <button type="button"
+                    <button type="button" wire:click='limpiarFiltros'
                         class="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">
                         Limpiar
                     </button>
@@ -110,95 +110,98 @@
                     </thead>
 
                     <tbody class="divide-y divide-gray-100 bg-white">
-                        <tr class="hover:bg-gray-50">
-                            <td class="px-4 py-4 text-sm text-gray-700">
-                                03/06/2026 08:15
-                            </td>
-                            <td class="px-4 py-4 text-sm text-gray-700">
-                                03/06/2026 18:42
-                            </td>
-                            <td class="px-4 py-4 text-right text-sm text-gray-700">
-                                $500.00
-                            </td>
-                            <td class="px-4 py-4 text-right text-sm text-gray-700">
-                                $2,150.00
-                            </td>
-                            <td class="px-4 py-4 text-right text-sm font-medium text-gray-900">
-                                $2,650.00
-                            </td>
-                            <td class="px-4 py-4 text-right text-sm text-gray-700">
-                                $2,600.00
-                            </td>
-                            <td class="px-4 py-4 text-right text-sm font-semibold text-red-600">
-                                -$50.00
-                            </td>
-                            <td class="px-4 py-4 text-center">
-                                <span
-                                    class="inline-flex rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700">
-                                    Cerrada
-                                </span>
-                            </td>
-                            <td class="px-4 py-4 text-right">
-                                <button type="button"
-                                    class="text-sm font-medium text-indigo-600 hover:text-indigo-800">
-                                    Ver detalle
-                                </button>
-                            </td>
-                        </tr>
+                        @forelse ($this->cajasCerradas as $caja)
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-4 text-sm text-gray-700">
+                                    {{ date('d/m/Y h:i:s A', strtotime($caja->fecha_apertura)) }}
+                                </td>
+                                <td class="px-4 py-4 text-sm text-gray-700">
+                                    {{ date('d/m/Y h:i:s A', strtotime($caja->fecha_cierre)) }}
+                                </td>
+                                <td class="px-4 py-4 text-right text-sm text-gray-700">
+                                    ${{ format_money($caja->monto_inicial) }}
+                                </td>
+                                <td class="px-4 py-4 text-right text-sm text-gray-700">
+                                    ${{ format_money($caja->monto_final_esperado - $caja->monto_inicial) }}
+                                </td>
+                                <td class="px-4 py-4 text-right text-sm font-medium text-gray-900">
+                                    ${{ format_money($caja->monto_final_esperado) }}
+                                </td>
+                                <td class="px-4 py-4 text-right text-sm text-gray-700">
+                                    ${{ format_money($caja->conteo_fisico) }}
+                                </td>
+                                @if ($caja->diferencia < 0)
+                                    <td class="px-4 py-4 text-right text-sm text-red-600">
+                                        ${{ format_money($caja->diferencia) }}
+                                    </td>
+                                @endif
 
-                        <tr class="hover:bg-gray-50">
-                            <td class="px-4 py-4 text-sm text-gray-700">
-                                02/06/2026 08:10
-                            </td>
-                            <td class="px-4 py-4 text-sm text-gray-700">
-                                02/06/2026 18:30
-                            </td>
-                            <td class="px-4 py-4 text-right text-sm text-gray-700">
-                                $500.00
-                            </td>
-                            <td class="px-4 py-4 text-right text-sm text-gray-700">
-                                $1,780.00
-                            </td>
-                            <td class="px-4 py-4 text-right text-sm font-medium text-gray-900">
-                                $2,280.00
-                            </td>
-                            <td class="px-4 py-4 text-right text-sm text-gray-700">
-                                $2,280.00
-                            </td>
-                            <td class="px-4 py-4 text-right text-sm font-semibold text-green-600">
-                                $0.00
-                            </td>
-                            <td class="px-4 py-4 text-center">
-                                <span
-                                    class="inline-flex rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700">
-                                    Cerrada
-                                </span>
-                            </td>
-                            <td class="px-4 py-4 text-right">
-                                <button type="button"
-                                    class="text-sm font-medium text-indigo-600 hover:text-indigo-800">
-                                    Ver detalle
-                                </button>
-                            </td>
-                        </tr>
+
+                                @if ($caja->diferencia > 0)
+                                    <td class="px-4 py-4 text-right text-sm  text-green-600">
+                                        ${{ format_money($caja->diferencia) }}
+                                    </td>
+                                @endif
+
+                                @if ($caja->diferencia = 0)
+                                    <td class="px-4 py-4 text-right text-sm  text-blue-600">
+                                        ${{ format_money($caja->diferencia) }}
+                                    </td>
+                                @endif
+
+
+
+
+                                <td class="px-4 py-4 text-center">
+                                    <span
+                                        class="inline-flex rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700">
+                                        Cerrada
+                                    </span>
+                                </td>
+                                <td class="px-4 py-4 text-right">
+                                    <button type="button"
+                                        class="text-sm font-medium text-indigo-600 hover:text-indigo-800">
+                                        Ver detalle
+                                    </button>
+                                </td>
+                            </tr>
+                        @empty
+                            <!-- Estado vacío -->
+                            <div class="rounded-xl border border-dashed border-gray-300 bg-white p-10 shadow-sm">
+                                <div class="flex flex-col items-center justify-center text-center">
+                                    <div class="flex h-16 w-16 items-center justify-center rounded-full bg-gray-100">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-400"
+                                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M3 7.5A2.5 2.5 0 015.5 5h13A2.5 2.5 0 0121 7.5v9A2.5 2.5 0 0118.5 19h-13A2.5 2.5 0 013 16.5v-9z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 9h10M7 13h6" />
+                                        </svg>
+                                    </div>
+
+                                    <h2 class="mt-4 text-lg font-semibold text-gray-900">
+                                        No hay cortes de caja registrados
+                                    </h2>
+
+                                    <p class="mt-2 max-w-md text-sm text-gray-500">
+                                        Aún no existen cortes de caja cerrados para mostrar en el historial.
+                                        Cuando se realicen cierres de caja aparecerán aquí.
+                                    </p>
+                                </div>
+                            </div>
+                        @endforelse
+
+
+
+
+
+
                     </tbody>
                 </table>
             </div>
 
             <!-- Paginador fake -->
             <div class="flex items-center justify-between border-t border-gray-200 px-4 py-3">
-                <p class="text-sm text-gray-500">
-                    Mostrando 1 a 10 de 12 cortes
-                </p>
-
-                <div class="flex gap-2">
-                    <button class="rounded-lg border border-gray-300 px-3 py-1 text-sm text-gray-600 hover:bg-gray-50">
-                        Anterior
-                    </button>
-                    <button class="rounded-lg border border-gray-300 px-3 py-1 text-sm text-gray-600 hover:bg-gray-50">
-                        Siguiente
-                    </button>
-                </div>
+                {{ $this->cajasCerradas->links('vendor.livewire.paginador-pos') }}
             </div>
         </div>
     </div>

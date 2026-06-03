@@ -2,12 +2,41 @@
 
 namespace App\Livewire\Cajas\Pages;
 
+use App\Application\Caja\Queries\HistorialCortes\ConsultarHistorialCortes;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class HistorialCortes extends Component
 {
+    use WithPagination;
+
+    public string $fechaInicio = '';
+    public string $fechaFin = '';
+
+
+
     public function render()
     {
         return view('livewire.cajas.pages.historial-cortes');
+    }
+
+
+    #[Computed]
+    public function cajasCerradas()
+    {
+        return app(ConsultarHistorialCortes::class)->ejecutar($this->fechaInicio, $this->fechaFin);
+    }
+
+
+
+
+    public function filtrarCajas() {}
+
+
+    public function limpiarFiltros()
+    {
+        $this->fechaFin = '';
+        $this->fechaInicio = '';
     }
 }

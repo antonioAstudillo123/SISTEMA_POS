@@ -48,4 +48,28 @@ class CajaRepository
     {
         return $this->modelo->find($id);
     }
+
+
+    public function obtenerCortesCerradosPaginados(?string $fechaInicio, ?string $fechaFin, int $porPagina = 10)
+    {
+
+
+        $query = $this->modelo->query();
+
+
+        $query->when($fechaInicio, function ($query) use ($fechaInicio) {
+            $query->whereDate('fecha_apertura', '>=', $fechaInicio);
+        });
+
+
+        $query->when($fechaFin, function ($query) use ($fechaFin) {
+            $query->whereDate('fecha_cierre', '<=', $fechaFin);
+        });
+
+
+        $query->where('estatus', 'CERRADA');
+
+
+        return $query->paginate($porPagina);
+    }
 }
