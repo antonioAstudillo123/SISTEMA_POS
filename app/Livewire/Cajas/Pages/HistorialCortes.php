@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Cajas\Pages;
 
+use App\Application\Caja\Queries\HistorialCortes\ConsultarCortePorId;
 use App\Application\Caja\Queries\HistorialCortes\ConsultarHistorialCortes;
 use App\Application\Caja\Queries\HistorialCortes\ConsultarInformeCortes;
 use Livewire\Attributes\Computed;
@@ -40,5 +41,10 @@ class HistorialCortes extends Component
     {
         $this->fechaFin = '';
         $this->fechaInicio = '';
+    }
+
+    public function establecerDataCajaDetalle(int $idCaja)
+    {
+        return app(ConsultarCortePorId::class)->ejecutar($idCaja);
     }
 }

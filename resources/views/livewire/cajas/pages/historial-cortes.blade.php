@@ -1,4 +1,4 @@
-<div>
+<div x-data="main">
     <div class="p-6 space-y-6">
         <!-- Encabezado -->
         <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -171,7 +171,7 @@
                                     </span>
                                 </td>
                                 <td class="px-4 py-4 text-right">
-                                    <button type="button"
+                                    <button type="button" x-on:click="abrirDetalleCorte({{ $caja->id }})"
                                         class="text-sm font-medium text-indigo-600 hover:text-indigo-800">
                                         Ver detalle
                                     </button>
@@ -217,4 +217,105 @@
             </div>
         </div>
     </div>
+
+
+
+    @include('cajas.modals.detalle-corte-caja')
 </div>
+
+
+@script
+    <script>
+        Alpine.data('main', () => ({
+            abrirDetalleCorte(corteId) {
+
+                this.$dispatch('abrir-modal-detalle', {
+                    id: corteId
+                });
+            }
+        }));
+
+
+
+        Alpine.data('modal_detalle', () => ({
+            open: false,
+            spinner: true,
+            corteSeleccionadoId: 0,
+            fechaApertura: '',
+            fechaCierre: '',
+            usuarioApertura: '',
+            usuarioCierre: '',
+            montoInicial: '',
+            ventas: '',
+            totalEsperado: '',
+            conteoFisico: '',
+            diferencia: '',
+            comentariosApertura: '',
+            comentariosCierre: '',
+            diferenciaValor: '',
+
+            async configurarYMostrar(event) {
+                this.spinner = true;
+                //Cachamos los datos que vienen desde Main usando event.detail
+                this.corteSeleccionadoId = event.detail.id;
+                this.open = true;
+                resultado = await $wire.establecerDataCajaDetalle(this.corteSeleccionadoId);
+
+                this.diferenciaValor = Number(resultado.diferencia);
+
+                this.fechaApertura = new Date(resultado.fecha_apertura).toLocaleString('es-MX', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                });
+
+                this.fechaCierre = new Date(resultado.fecha_cierre).toLocaleString('es-MX', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                });
+
+                this.usuarioApertura = 'Antonio';
+                this.usuarioCierre = 'Antonio';
+
+                this.montoInicial = Number(resultado.monto_inicial).toLocaleString('es-MX', {
+                    style: 'currency',
+                    currency: 'MXN',
+                });
+
+                this.ventas = Number(resultado.monto_final_esperado - resultado.monto_inicial)
+                    .toLocaleString('es-MX', {
+                        style: 'currency',
+                        currency: 'MXN',
+                    });
+
+                this.totalEsperado = Number(resultado.monto_final_esperado).toLocaleString('es-MX', {
+                    style: 'currency',
+                    currency: 'MXN',
+                });
+
+                this.conteoFisico = Number(resultado.conteo_fisico).toLocaleString('es-MX', {
+                    style: 'currency',
+                    currency: 'MXN',
+                });
+
+                this.diferencia = Number(resultado.diferencia).toLocaleString('es-MX', {
+                    style: 'currency',
+                    currency: 'MXN',
+                });
+
+                this.comentariosApertura = resultado.observaciones_apertura ?? 'Sin observaciones';
+                this.comentariosCierre = resultado.observaciones_cierre ?? 'Sin observaciones';
+
+                this.spinner = false;
+            },
+            cerrarModal() {
+                this.open = false;
+            }
+        }))
+    </script>
+@endscript
