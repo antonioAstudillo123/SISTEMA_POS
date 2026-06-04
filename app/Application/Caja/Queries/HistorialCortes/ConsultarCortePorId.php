@@ -13,6 +13,6 @@ class ConsultarCortePorId
     public function ejecutar(int $id)
     {
 
-        return $this->cajaRepository->buscarCaja($id);
+        return $this->cajaRepository->obtenerCajaConUsuario($id);
     }
 }

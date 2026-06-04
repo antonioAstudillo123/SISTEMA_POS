@@ -3,11 +3,13 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Models\Caja;
 use App\Models\ProductoEvento;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -40,5 +42,16 @@ class User extends Authenticatable
     public function movimientosInventario()
     {
         return $this->hasMany(MovimientoInventario::class, 'usuario_id', 'id');
+    }
+
+
+    public function cajasAperturadas(): HasMany
+    {
+        return $this->hasMany(Caja::class, 'usuario_apertura_id');
+    }
+
+    public function cajasCerradas(): HasMany
+    {
+        return $this->hasMany(Caja::class, 'usuario_cierre_id');
     }
 }

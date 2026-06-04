@@ -261,6 +261,14 @@
                 this.open = true;
                 resultado = await $wire.establecerDataCajaDetalle(this.corteSeleccionadoId);
 
+
+
+                this.usuarioApertura = (resultado.usuario_apertura !== null) ? resultado.usuario_apertura
+                    .name : 'N/D';
+                this.usuarioCierre = (resultado.usuario_cierre !== null) ? resultado.usuario_cierre.name :
+                    'N/D';
+
+
                 this.diferenciaValor = Number(resultado.diferencia);
 
                 this.fechaApertura = new Date(resultado.fecha_apertura).toLocaleString('es-MX', {
@@ -279,8 +287,6 @@
                     minute: '2-digit',
                 });
 
-                this.usuarioApertura = 'Antonio';
-                this.usuarioCierre = 'Antonio';
 
                 this.montoInicial = Number(resultado.monto_inicial).toLocaleString('es-MX', {
                     style: 'currency',

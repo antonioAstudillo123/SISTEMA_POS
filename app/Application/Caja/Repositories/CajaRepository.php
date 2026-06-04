@@ -92,4 +92,16 @@ class CajaRepository
 
         return $query;
     }
+
+
+
+    public function obtenerCajaConUsuario(int $id)
+    {
+        return $this->modelo
+            ->with([
+                'usuarioApertura:id,name',
+                'usuarioCierre:id,name'
+            ])
+            ->find($id);
+    }
 }
