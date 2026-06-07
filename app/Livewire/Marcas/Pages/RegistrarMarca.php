@@ -3,12 +3,18 @@
 namespace App\Livewire\Marcas\Pages;
 
 use App\Application\Marca\Services\ListarTodasLasMarcas;
+use App\Application\Marca\Services\ObtenerMarcaPorId;
+use App\Application\Marca\UseCases\EditarMarca\EditarMarca;
+use App\Application\Marca\UseCases\EditarMarca\EditarMarcaIn;
+use App\Application\Marca\UseCases\EditarMarca\EditarMarcaOut;
+use App\Application\Marca\UseCases\EditarMarca\ResultadoEditarMarca;
 use App\Application\Marca\UseCases\RegistrarMarca\RegistrarMarca as UseCasesRegistrarMarca;
 use App\Application\Marca\UseCases\RegistrarMarca\RegistrarMarcaIn;
 use App\Application\Marca\UseCases\RegistrarMarca\RegistrarMarcaOut;
 use App\Application\Marca\UseCases\RegistrarMarca\ResultadoRegistrarMarca;
 use App\Support\Traits\AlertasGlobales;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -18,8 +24,13 @@ class RegistrarMarca extends Component
     use WithPagination;
 
     public bool $vistaRegistrarMarca = false;
+    public bool $vistaEditarMarca = false;
     public string $marca = '';
     public string $buscador = '';
+
+
+    #[Locked]
+    public int $marcaId;
 
 
 
@@ -27,7 +38,11 @@ class RegistrarMarca extends Component
     {
         if ($this->vistaRegistrarMarca) {
             return view('livewire.marcas.pages.crear-marca');
+        } elseif ($this->vistaEditarMarca) {
+            return view('livewire.marcas.pages.editar-marca');
         }
+
+
 
 
         return view('livewire.marcas.pages.registrar-marca');
@@ -48,6 +63,18 @@ class RegistrarMarca extends Component
         $this->vistaRegistrarMarca = $valor;
     }
 
+    public function establecerVistaEditarMarca(bool $valor = true, int $id)
+    {
+        $this->vistaEditarMarca = $valor;
+        $this->establecerAtributos($id);
+    }
+
+    public function resetearVistas()
+    {
+        $this->vistaRegistrarMarca = false;
+        $this->vistaEditarMarca = false;
+        $this->resetearAtributos();
+    }
 
 
     public function guardarMarca()
@@ -59,6 +86,54 @@ class RegistrarMarca extends Component
         $this->administrarOutRegistrarMarca($out);
     }
 
+
+
+    public function actualizarMarca()
+    {
+
+
+        $in = new EditarMarcaIn($this->marca, $this->marcaId);
+
+
+        $out = app(EditarMarca::class)->ejecutar($in);
+
+        $this->administrarOutEditarMarca($out);
+    }
+
+
+    public function accionConfirmada()
+    {
+        $this->resetearVistas();
+    }
+
+
+    public function updatedBuscador()
+    {
+        $this->resetPage();
+    }
+
+
+    private function administrarOutEditarMarca(EditarMarcaOut $out)
+    {
+
+        switch ($out->resultado) {
+            case ResultadoEditarMarca::MARCA_ACTUALIZADA:
+                $this->alertSuccess('Buen trabajo', $out->mensaje);
+                break;
+            case ResultadoEditarMarca::ERROR_AL_REGISTRAR:
+                $this->alertError($out->mensaje);
+                break;
+            case ResultadoEditarMarca::MARCA_YA_EXISTE:
+                $this->alertInfo('Marca ya existe', $out->mensaje);
+                break;
+            case ResultadoEditarMarca::NOMBRE_DEMASIADO_LARGO:
+                $this->alertError($out->mensaje);
+                break;
+            case ResultadoEditarMarca::NOMBRE_REQUERIDO:
+                $this->alertError($out->mensaje);
+                break;
+        }
+    }
 
     private function administrarOutRegistrarMarca(RegistrarMarcaOut $out)
     {
@@ -83,15 +158,18 @@ class RegistrarMarca extends Component
     }
 
 
-    public function accionConfirmada()
+
+    private function establecerAtributos(int $id)
     {
-        $this->establecerVistaMarca(false);
-        $this->marca = '';
+        $marca = app(ObtenerMarcaPorId::class)->obtenerMarca($id);
+
+        $this->marcaId = $marca->id;
+        $this->marca = $marca->marca;
     }
 
 
-    public function updatedBuscador()
+    private function resetearAtributos()
     {
-        $this->resetPage();
+        $this->reset(['marca', 'marcaId']);
     }
 }

@@ -48,4 +48,36 @@ class MarcaRepository
 
         return $query->orderBy('marca')->paginate($paginador);
     }
+
+
+    public function existeMarcaConNombreDistintoId(string $nombre, int $marcaId): bool
+    {
+
+        return  $this->modelo->query()->where('marca', $nombre)->where('id', '<>', $marcaId)->exists();
+    }
+
+    public function obtenerMarca(int $id): ?Marca
+    {
+        return $this->modelo->find($id);
+    }
+
+
+    public function actualizarMarca(array $data, int $id): ?Marca
+    {
+        $marca = $this->obtenerMarca($id);
+
+        if (is_null($marca)) {
+            return null;
+        }
+
+
+        $result = $marca->update($data);
+
+
+        if (!$result) {
+            return null;
+        }
+
+        return $marca;
+    }
 }

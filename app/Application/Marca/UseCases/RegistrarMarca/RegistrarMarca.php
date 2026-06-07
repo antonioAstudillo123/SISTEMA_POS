@@ -6,6 +6,7 @@ use App\Application\Marca\Repositories\MarcaRepository;
 use App\Application\Marca\UseCases\RegistrarMarca\RegistrarMarcaIn;
 use App\Application\Marca\UseCases\RegistrarMarca\RegistrarMarcaOut;
 use App\Application\Marca\Validators\NombreMarcaValidator;
+use App\Application\Marca\Validators\ResultadoValidacionNombreMarca;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Str;
 
@@ -21,6 +22,11 @@ class RegistrarMarca
         $validandoNombre = $this->validadorNombre->validar($in->getMarca());
 
         if (!is_null($validandoNombre)) {
+
+
+            $validandoNombre = ($validandoNombre ===  ResultadoValidacionNombreMarca::NOMBRE_REQUERIDO) ? ResultadoRegistrarMarca::NOMBRE_REQUERIDO : ResultadoRegistrarMarca::NOMBRE_DEMASIADO_LARGO;
+
+
             return new RegistrarMarcaOut($validandoNombre, null, (ResultadoRegistrarMarca::NOMBRE_REQUERIDO === $validandoNombre) ? config('marcas.mensajes.NOMBRE_REQUERIDO') : config('marcas.mensajes.NOMBRE_DEMASIADO_LARGO'));
         }
 
