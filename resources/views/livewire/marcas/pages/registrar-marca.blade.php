@@ -30,12 +30,12 @@
                             </svg>
                         </div>
 
-                        <input type="text" placeholder="Buscar por nombre de marca..."
+                        <input type="text" wire:model='buscador' placeholder="Buscar por nombre de marca..."
                             class="block w-full rounded-lg border border-gray-300 py-2.5 pl-10 pr-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900">
                     </div>
                 </div>
 
-                <button type="button"
+                <button type="button" wire:click='$refresh'
                     class="inline-flex justify-center rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50">
                     Buscar
                 </button>
@@ -109,9 +109,13 @@
                             </tr>
 
                         @empty
-                            <div class="px-6 py-12 text-center">
-                                <p class="text-sm text-gray-500">No se encontraron marcas registradas.</p>
-                            </div>
+                            <tr>
+                                <td colspan="4" class="px-6 py-12 text-center">
+                                    <p class="text-sm text-gray-500">
+                                        No se encontraron marcas registradas.
+                                    </p>
+                                </td>
+                            </tr>
                         @endforelse
                     </tbody>
                 </table>

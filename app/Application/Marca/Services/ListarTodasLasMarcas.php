@@ -3,7 +3,7 @@
 namespace App\Application\Marca\Services;
 
 use App\Application\Marca\Repositories\MarcaRepository;
-use App\Models\Marca;
+
 
 
 
@@ -16,8 +16,8 @@ class ListarTodasLasMarcas
 
 
 
-    public function listarMarcas()
+    public function listarMarcas(string $buscador = '', int $paginador = 10)
     {
-        return $this->repository->listarMarcas();
+        return $this->repository->listarMarcas($buscador, $paginador);
     }
 }

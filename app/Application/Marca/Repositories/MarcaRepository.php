@@ -36,8 +36,16 @@ class MarcaRepository
     }
 
 
-    public function listarMarcas(int $paginador = 10)
+    public function listarMarcas(string $buscador = '', int $paginador = 10)
     {
-        return $this->modelo->query()->orderBy('marca')->paginate($paginador);
+
+        $query = $this->modelo->query();
+
+
+        $query->when($buscador, function ($query) use ($buscador) {
+            $query->where('marca', 'like', '%' . $buscador . '%');
+        });
+
+        return $query->orderBy('marca')->paginate($paginador);
     }
 }

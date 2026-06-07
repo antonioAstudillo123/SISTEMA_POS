@@ -19,6 +19,7 @@ class RegistrarMarca extends Component
 
     public bool $vistaRegistrarMarca = false;
     public string $marca = '';
+    public string $buscador = '';
 
 
 
@@ -36,7 +37,7 @@ class RegistrarMarca extends Component
     #[Computed]
     public function marcas()
     {
-        return app(ListarTodasLasMarcas::class)->listarMarcas();
+        return app(ListarTodasLasMarcas::class)->listarMarcas($this->buscador, 10);
     }
 
 
@@ -86,5 +87,11 @@ class RegistrarMarca extends Component
     {
         $this->establecerVistaMarca(false);
         $this->marca = '';
+    }
+
+
+    public function updatedBuscador()
+    {
+        $this->resetPage();
     }
 }

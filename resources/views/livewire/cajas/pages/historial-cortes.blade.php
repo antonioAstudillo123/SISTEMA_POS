@@ -211,7 +211,6 @@
                 </table>
             </div>
 
-            <!-- Paginador fake -->
             <div class="flex items-center justify-between border-t border-gray-200 px-4 py-3">
                 {{ $this->cajasCerradas->links('vendor.livewire.paginador-pos') }}
             </div>
