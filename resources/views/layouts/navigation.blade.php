@@ -45,7 +45,7 @@
                                 <x-dropdown-link>
                                     Categorías
                                 </x-dropdown-link>
-                                <x-dropdown-link>
+                                <x-dropdown-link :href="route('marcas.index')">
                                     Marcas
                                 </x-dropdown-link>
                             </x-slot>
@@ -220,7 +220,7 @@
             <x-responsive-nav-link :href="route('productos.index')">Lista de productos</x-responsive-nav-link>
             <x-responsive-nav-link :href="route('productos.registrar')">Crear producto</x-responsive-nav-link>
             <x-responsive-nav-link>Categorías</x-responsive-nav-link>
-            <x-responsive-nav-link>Marcas</x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('marcas.index')">Marcas</x-responsive-nav-link>
 
             <div class="px-4 pt-4 pb-1 text-xs font-semibold text-gray-400 uppercase">
                 Almacén
