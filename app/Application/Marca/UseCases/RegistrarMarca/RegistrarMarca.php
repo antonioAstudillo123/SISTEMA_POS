@@ -3,8 +3,10 @@
 namespace App\Application\Marca\UseCases\RegistrarMarca;
 
 use App\Application\Marca\Repositories\MarcaRepository;
+use App\Application\Marca\UseCases\RegistrarMarca\RegistrarMarcaIn;
 use App\Application\Marca\UseCases\RegistrarMarca\RegistrarMarcaOut;
 use App\Application\Marca\Validators\NombreMarcaValidator;
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Str;
 
 
@@ -26,11 +28,13 @@ class RegistrarMarca
             return new RegistrarMarcaOut(ResultadoRegistrarMarca::MARCA_YA_EXISTE, null, config('marcas.mensajes.MARCA_YA_EXISTE'));
         }
 
+        try {
+            $marcaCreada = $this->marcaRepository->crearMarca($this->formatearData($in->getMarca()));
 
-        $marcaCreada = $this->marcaRepository->crearMarca($this->formatearData($in->getMarca()));
-
-
-        if (is_null($marcaCreada)) {
+            if (is_null($marcaCreada)) {
+                return new RegistrarMarcaOut(ResultadoRegistrarMarca::ERROR_AL_REGISTRAR, null, config('marcas.mensajes.ERROR_AL_REGISTRAR'));
+            }
+        } catch (QueryException $th) {
             return new RegistrarMarcaOut(ResultadoRegistrarMarca::ERROR_AL_REGISTRAR, null, config('marcas.mensajes.ERROR_AL_REGISTRAR'));
         }
 

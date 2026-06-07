@@ -2,11 +2,19 @@
 
 namespace App\Livewire\Marcas\Pages;
 
+use App\Application\Marca\UseCases\RegistrarMarca\RegistrarMarca as UseCasesRegistrarMarca;
+use App\Application\Marca\UseCases\RegistrarMarca\RegistrarMarcaIn;
+use App\Application\Marca\UseCases\RegistrarMarca\RegistrarMarcaOut;
+use App\Application\Marca\UseCases\RegistrarMarca\ResultadoRegistrarMarca;
+use App\Support\Traits\AlertasGlobales;
 use Livewire\Component;
 
 class RegistrarMarca extends Component
 {
+    use AlertasGlobales;
+
     public bool $vistaRegistrarMarca = false;
+    public string $marca = '';
 
 
 
@@ -31,6 +39,40 @@ class RegistrarMarca extends Component
 
     public function guardarMarca()
     {
-        dump('Estoy dentro de guardar marca');
+        $in = new RegistrarMarcaIn($this->marca);
+
+        $out = app(UseCasesRegistrarMarca::class)->ejecutar($in);
+
+        $this->administrarOutRegistrarMarca($out);
+    }
+
+
+    private function administrarOutRegistrarMarca(RegistrarMarcaOut $out)
+    {
+
+        switch ($out->resultado) {
+            case ResultadoRegistrarMarca::MARCA_REGISTRADA:
+
+                $this->alertSuccess('Buen trabajo', $out->mensaje);
+                break;
+            case ResultadoRegistrarMarca::ERROR_AL_REGISTRAR:
+                $this->alertError($out->mensaje);
+                break;
+            case ResultadoRegistrarMarca::MARCA_YA_EXISTE:
+                $this->alertInfo('Marca ya existe', $out->mensaje);
+                break;
+            case ResultadoRegistrarMarca::NOMBRE_DEMASIADO_LARGO:
+                $this->alertError($out->mensaje);
+                break;
+            case ResultadoRegistrarMarca::NOMBRE_REQUERIDO:
+                $this->alertError($out->mensaje);
+                break;
+        }
+    }
+
+
+    public function accionConfirmada()
+    {
+        $this->establecerVistaMarca(false);
     }
 }

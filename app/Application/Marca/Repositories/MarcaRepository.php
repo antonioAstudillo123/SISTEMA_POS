@@ -35,6 +35,6 @@ class MarcaRepository
     public function crearMarca(array $data): ?Marca
     {
 
-        return $this->modelo->create([$data]);
+        return $this->modelo->create($data);
     }
 }

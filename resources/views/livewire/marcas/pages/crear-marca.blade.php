@@ -19,7 +19,7 @@
                         Nombre de la marca
                     </label>
 
-                    <input type="text" placeholder="Ej. Coca-Cola, Sabritas, Bimbo..."
+                    <input type="text" wire:model='marca' placeholder="Ej. Coca-Cola, Sabritas, Bimbo..."
                         class="block w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900">
 
                     <p class="mt-2 text-xs text-gray-500">
