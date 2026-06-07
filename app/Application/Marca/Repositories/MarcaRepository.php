@@ -22,4 +22,19 @@ class MarcaRepository
     {
         return $this->modelo->where($nombreCampo, $valor)->exists();
     }
+
+
+    public function existeMarcaConNombre(string $marca): bool
+    {
+        return $this->modelo->query()->whereRaw('LOWER(marca) = ?', [$marca])
+            ->exists();
+    }
+
+
+
+    public function crearMarca(array $data): ?Marca
+    {
+
+        return $this->modelo->create([$data]);
+    }
 }
