@@ -68,77 +68,58 @@
                     </thead>
 
                     <tbody class="divide-y divide-gray-200 bg-white">
-                        <tr class="hover:bg-gray-50">
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <div class="text-sm font-medium text-gray-900">Coca-Cola</div>
-                            </td>
+                        @forelse ($this->marcas as $marca)
+                            <tr class="hover:bg-gray-50">
+                                <td class="whitespace-nowrap px-6 py-4">
+                                    <div class="text-sm font-medium text-gray-900">{{ $marca->marca }}</div>
+                                </td>
 
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <span
-                                    class="inline-flex rounded-full bg-green-100 px-2.5 py-1 text-xs font-medium text-green-700">
-                                    Activa
-                                </span>
-                            </td>
+                                <td class="whitespace-nowrap px-6 py-4">
+                                    @if ($marca->activo)
+                                        <span
+                                            class="inline-flex rounded-full bg-green-100 px-2.5 py-1 text-xs font-medium text-green-700">
+                                            Activa
+                                        </span>
+                                    @else
+                                        <span
+                                            class="inline-flex rounded-full bg-red-100 px-2.5 py-1 text-xs font-medium text-red-700">
+                                            Inactiva
+                                        </span>
+                                    @endif
 
-                            <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-500">
-                                25/05/2026
-                            </td>
+                                </td>
 
-                            <td class="whitespace-nowrap px-6 py-4 text-right text-sm font-medium">
-                                <div class="flex justify-end gap-2">
-                                    <button type="button"
-                                        class="rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50">
-                                        Editar
-                                    </button>
+                                <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-500">
+                                    {{ $marca->created_at->format('d/m/Y') }}
+                                </td>
 
-                                    <button type="button"
-                                        class="rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-sm text-red-700 hover:bg-red-100">
-                                        Desactivar
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
+                                <td class="whitespace-nowrap px-6 py-4 text-right text-sm font-medium">
+                                    <div class="flex justify-end gap-2">
+                                        <button type="button"
+                                            class="rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50">
+                                            Editar
+                                        </button>
 
-                        <tr class="hover:bg-gray-50">
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <div class="text-sm font-medium text-gray-900">Sabritas</div>
-                            </td>
+                                        <button type="button"
+                                            class="rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-sm text-red-700 hover:bg-red-100">
+                                            Desactivar
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
 
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <span
-                                    class="inline-flex rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700">
-                                    Inactiva
-                                </span>
-                            </td>
-
-                            <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-500">
-                                25/05/2026
-                            </td>
-
-                            <td class="whitespace-nowrap px-6 py-4 text-right text-sm font-medium">
-                                <div class="flex justify-end gap-2">
-                                    <button type="button"
-                                        class="rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50">
-                                        Editar
-                                    </button>
-
-                                    <button type="button"
-                                        class="rounded-lg border border-green-200 bg-green-50 px-3 py-1.5 text-sm text-green-700 hover:bg-green-100">
-                                        Activar
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
+                        @empty
+                            <div class="px-6 py-12 text-center">
+                                <p class="text-sm text-gray-500">No se encontraron marcas registradas.</p>
+                            </div>
+                        @endforelse
                     </tbody>
                 </table>
-            </div>
 
-            <!-- Empty state opcional -->
-            <!--
-        <div class="px-6 py-12 text-center">
-            <p class="text-sm text-gray-500">No se encontraron marcas registradas.</p>
-        </div>
-        -->
+                <div class="flex items-center justify-between border-t border-gray-200 px-4 py-3">
+                    {{ $this->marcas->links('vendor.livewire.paginador-pos') }}
+                </div>
+            </div>
         </div>
 
     </div>

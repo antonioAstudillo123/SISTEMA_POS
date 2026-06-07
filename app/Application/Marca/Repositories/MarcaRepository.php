@@ -30,11 +30,14 @@ class MarcaRepository
             ->exists();
     }
 
-
-
     public function crearMarca(array $data): ?Marca
     {
-
         return $this->modelo->create($data);
+    }
+
+
+    public function listarMarcas(int $paginador = 10)
+    {
+        return $this->modelo->query()->orderBy('marca')->paginate($paginador);
     }
 }

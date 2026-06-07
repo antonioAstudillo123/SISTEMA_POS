@@ -2,20 +2,23 @@
 
 namespace App\Livewire\Marcas\Pages;
 
+use App\Application\Marca\Services\ListarTodasLasMarcas;
 use App\Application\Marca\UseCases\RegistrarMarca\RegistrarMarca as UseCasesRegistrarMarca;
 use App\Application\Marca\UseCases\RegistrarMarca\RegistrarMarcaIn;
 use App\Application\Marca\UseCases\RegistrarMarca\RegistrarMarcaOut;
 use App\Application\Marca\UseCases\RegistrarMarca\ResultadoRegistrarMarca;
 use App\Support\Traits\AlertasGlobales;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class RegistrarMarca extends Component
 {
     use AlertasGlobales;
+    use WithPagination;
 
     public bool $vistaRegistrarMarca = false;
     public string $marca = '';
-
 
 
 
@@ -28,6 +31,15 @@ class RegistrarMarca extends Component
 
         return view('livewire.marcas.pages.registrar-marca');
     }
+
+
+    #[Computed]
+    public function marcas()
+    {
+        return app(ListarTodasLasMarcas::class)->listarMarcas();
+    }
+
+
 
 
     public function establecerVistaMarca(bool $valor = true)
@@ -52,7 +64,6 @@ class RegistrarMarca extends Component
 
         switch ($out->resultado) {
             case ResultadoRegistrarMarca::MARCA_REGISTRADA:
-
                 $this->alertSuccess('Buen trabajo', $out->mensaje);
                 break;
             case ResultadoRegistrarMarca::ERROR_AL_REGISTRAR:
@@ -74,5 +85,6 @@ class RegistrarMarca extends Component
     public function accionConfirmada()
     {
         $this->establecerVistaMarca(false);
+        $this->marca = '';
     }
 }
