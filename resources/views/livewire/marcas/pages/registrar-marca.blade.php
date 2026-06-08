@@ -100,11 +100,18 @@
                                             class="rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50">
                                             Editar
                                         </button>
+                                        @if ($marca->activo)
+                                            <button type="button" wire:click="desactivarMarca({{ $marca->id }})"
+                                                class="rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-sm text-red-700 hover:bg-red-100">
+                                                Desactivar
+                                            </button>
+                                        @else
+                                            <button type="button" wire:click="activarMarca({{ $marca->id }})"
+                                                class="rounded-lg border border-green-200 bg-green-50 px-3 py-1.5 text-sm text-green-700 hover:bg-green-100">
+                                                Activar
+                                            </button>
+                                        @endif
 
-                                        <button type="button"
-                                            class="rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-sm text-red-700 hover:bg-red-100">
-                                            Desactivar
-                                        </button>
                                     </div>
                                 </td>
                             </tr>

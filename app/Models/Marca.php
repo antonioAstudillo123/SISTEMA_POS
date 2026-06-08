@@ -14,7 +14,7 @@ class Marca extends Model
 
     protected $table = 'marcas';
 
-    protected $fillable = ['marca'];
+    protected $fillable = ['marca', 'activo'];
 
 
 

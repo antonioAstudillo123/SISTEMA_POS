@@ -30,6 +30,7 @@ class MarcaRepository
             ->exists();
     }
 
+
     public function crearMarca(array $data): ?Marca
     {
         return $this->modelo->create($data);

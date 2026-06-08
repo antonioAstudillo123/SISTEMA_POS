@@ -4,6 +4,9 @@ namespace App\Livewire\Marcas\Pages;
 
 use App\Application\Marca\Services\ListarTodasLasMarcas;
 use App\Application\Marca\Services\ObtenerMarcaPorId;
+use App\Application\Marca\UseCases\CambiarEstadoMarca\CambiarEstadoMarca;
+use App\Application\Marca\UseCases\CambiarEstadoMarca\CambiarEstadoMarcaIn;
+use App\Application\Marca\UseCases\CambiarEstadoMarca\CambiarEstadoMarcaOut;
 use App\Application\Marca\UseCases\EditarMarca\EditarMarca;
 use App\Application\Marca\UseCases\EditarMarca\EditarMarcaIn;
 use App\Application\Marca\UseCases\EditarMarca\EditarMarcaOut;
@@ -111,6 +114,43 @@ class RegistrarMarca extends Component
     {
         $this->resetPage();
     }
+
+
+    public function activarMarca(int $marcaId)
+    {
+        $in = new CambiarEstadoMarcaIn($marcaId, true);
+
+        $out = app(CambiarEstadoMarca::class)->ejecutar($in);
+
+
+        switch ($out->tipoSalida) {
+            case CambiarEstadoMarcaOut::MARCA_ACTUALIZADA:
+                $this->alertSuccess('Buen trabajo', 'La marca se actualizo correctamente');
+                break;
+            case CambiarEstadoMarcaOut::ERROR_ACTUALIZAR_MARCA:
+                $this->alertError('No pudimos actualizar la marca, intente de nuevo');
+                break;
+        }
+    }
+
+
+    public function desactivarMarca(int $marcaId)
+    {
+        $in = new CambiarEstadoMarcaIn($marcaId, false);
+
+        $out = app(CambiarEstadoMarca::class)->ejecutar($in);
+
+
+        switch ($out->tipoSalida) {
+            case CambiarEstadoMarcaOut::MARCA_ACTUALIZADA:
+                $this->alertSuccess('Buen trabajo', 'La marca se actualizo correctamente');
+                break;
+            case CambiarEstadoMarcaOut::ERROR_ACTUALIZAR_MARCA:
+                $this->alertError('No pudimos actualizar la marca, intente de nuevo');
+                break;
+        }
+    }
+
 
 
     private function administrarOutEditarMarca(EditarMarcaOut $out)
