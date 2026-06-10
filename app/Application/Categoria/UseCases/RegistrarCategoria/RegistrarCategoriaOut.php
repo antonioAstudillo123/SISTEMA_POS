@@ -11,5 +11,5 @@ final class RegistrarCategoriaOut
 {
 
 
-    public function __construct(public ResultadoRegistrarCategoria $tipoSalida, ?int $categoriaId, ?string $mensaje) {}
+    public function __construct(public ResultadoRegistrarCategoria $tipoSalida, public ?int $categoriaId, public ?string $mensaje) {}
 }
