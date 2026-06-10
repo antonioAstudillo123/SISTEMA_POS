@@ -49,4 +49,37 @@ class CategoriaRepository
 
         return $query->paginate($paginador);
     }
+
+
+    public function obtenerCategoriaPorId(int $categoriaId): ?Categoria
+    {
+        return $this->modelo->find($categoriaId);
+    }
+
+
+    public function existeCategoriaConNombreDistintoId(string $nombre, int $id): bool
+    {
+        return  $this->modelo->query()->where('categoria', $nombre)->where('id', '<>', $id)->exists();
+    }
+
+
+
+    public function actualizarCategoria(array $data, int $id): ?Categoria
+    {
+        $categoria = $this->modelo->find($id);
+
+        if (is_null($categoria)) {
+            return null;
+        }
+
+
+        $result = $categoria->update($data);
+
+
+        if (!$result) {
+            return null;
+        }
+
+        return $categoria;
+    }
 }

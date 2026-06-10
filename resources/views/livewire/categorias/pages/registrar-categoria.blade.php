@@ -96,7 +96,7 @@
                                 <td class="whitespace-nowrap px-6 py-4 text-right text-sm font-medium">
                                     <div class="flex justify-end gap-2">
                                         <button type="button"
-                                            wire:click='establecerVistaEditarCategoria(true , {{ $categoria->id }})'
+                                            wire:click='establecerVistaEditarCategoria({{ $categoria->id }})'
                                             class="rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50">
                                             Editar
                                         </button>
