@@ -104,14 +104,3 @@ class MarcaTest extends TestCase
         $this->assertDatabaseHas('marcas', ['id' => $marca->id, 'activo' => false]);
     }
 }
-
-
-
-
-/** 
- * 
- * 
-test_puede_desactivar_una_marca()
- * 
- * 
- */
