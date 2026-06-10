@@ -13,7 +13,7 @@ class Categoria extends Model
 
     protected $table = "categorias";
 
-    protected $fillable = ['categoria'];
+    protected $fillable = ['categoria', 'activo'];
 
 
     protected static function newFactory()
