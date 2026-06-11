@@ -4,6 +4,9 @@ namespace App\Livewire\Categorias\Pages;
 
 use App\Application\Categoria\Services\ListarTodasLasCategorias;
 use App\Application\Categoria\Services\ObtenerCategoriaPorId;
+use App\Application\Categoria\UseCases\CambiarEstadoCategoria\CambiarEstadoCategoria;
+use App\Application\Categoria\UseCases\CambiarEstadoCategoria\CambiarEstadoCategoriaIn;
+use App\Application\Categoria\UseCases\CambiarEstadoCategoria\CambiarEstadoCategoriaOut;
 use App\Application\Categoria\UseCases\EditarCategoria\EditarCategoria;
 use App\Application\Categoria\UseCases\EditarCategoria\EditarCategoriaIn;
 use App\Application\Categoria\UseCases\EditarCategoria\EditarCategoriaOut;
@@ -107,6 +110,41 @@ class RegistrarCategoria extends Component
         $out = app(EditarCategoria::class)->ejecutar($in);
 
         $this->administrarResultadoEditarCategoria($out);
+    }
+
+
+
+    public function activarCategoria(int $categoriaId)
+    {
+        $in = new CambiarEstadoCategoriaIn($categoriaId, true);
+
+        $out = app(CambiarEstadoCategoria::class)->ejecutar($in);
+
+        $this->administrarCambiarEstadoCategoria($out);
+    }
+
+
+    public function desactivarCategoria(int $categoriaId)
+    {
+        $in = new CambiarEstadoCategoriaIn($categoriaId, false);
+
+        $out = app(CambiarEstadoCategoria::class)->ejecutar($in);
+
+        $this->administrarCambiarEstadoCategoria($out);
+    }
+
+
+
+    private function administrarCambiarEstadoCategoria(CambiarEstadoCategoriaOut $out)
+    {
+        switch ($out->tipoSalida) {
+            case CambiarEstadoCategoriaOut::CATEGORIA_ACTUALIZADA:
+                $this->alertSuccess('Buen trabajo', config('categorias.mensajes.CATEGORIA_ACTUALIZADA'));
+                break;
+            case CambiarEstadoCategoriaOut::ERROR_ACTUALIZAR_CATEGORIA:
+                $this->alertError(config('categorias.mensajes.ERROR_AL_ACTUALIZAR'));
+                break;
+        }
     }
 
 
