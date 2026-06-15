@@ -36,18 +36,40 @@ class VentaRepository
         } else {
             $filtroFechas = $in->fechaInicio && $in->fechaFin;
 
-
             $query->when($filtroFechas, function ($query) use ($in) {
-                return  $query->whereBetween('created_at', [$in->fechaInicio, $in->fechaFin]);
+                $query->whereBetween('created_at', [$in->fechaInicio, $in->fechaFin]);
             });
         }
 
 
 
-
-
-
-
         return $query->paginate($in->paginador);
+    }
+
+
+
+    public function obtenerResumenVentas(string $fechaInicio, string $fechaFin, string $folio)
+    {
+        $query =  $this->modelo::selectRaw('
+            COUNT(*) as ventas_registradas,
+            SUM(total) as total_vendido,
+            SUM(total) / COUNT(*) as ticket_promedio,
+            SUM(descuento) as total_descuentos
+        ');
+
+        if ($folio) {
+
+            $query->where('folio', 'like', '%' . $folio . '%');
+        } else {
+            $filtroFechas = $fechaInicio && $fechaFin;
+
+
+            $query->when($filtroFechas, function ($query) use ($fechaInicio, $fechaFin) {
+                return  $query->whereBetween('created_at', [$fechaInicio, $fechaFin]);
+            });
+        }
+
+
+        return $query->first();
     }
 }

@@ -44,22 +44,25 @@
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
                 <p class="text-sm font-medium text-gray-500">Ventas registradas</p>
-                <p class="mt-2 text-2xl font-bold text-gray-900">128</p>
+                <p class="mt-2 text-2xl font-bold text-gray-900">{{ $this->metricas['ventas_registradas'] }} </p>
             </div>
 
             <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
                 <p class="text-sm font-medium text-gray-500">Total vendido</p>
-                <p class="mt-2 text-2xl font-bold text-gray-900">$84,250.00</p>
+                <p class="mt-2 text-2xl font-bold text-gray-900">${{ format_money($this->metricas['total_vendido']) }}
+                </p>
             </div>
 
             <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
                 <p class="text-sm font-medium text-gray-500">Ticket promedio</p>
-                <p class="mt-2 text-2xl font-bold text-gray-900">$658.20</p>
+                <p class="mt-2 text-2xl font-bold text-gray-900">${{ format_money($this->metricas['ticket_promedio']) }}
+                </p>
             </div>
 
             <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
                 <p class="text-sm font-medium text-gray-500">Total descuentos</p>
-                <p class="mt-2 text-2xl font-bold text-gray-900">$1,120.00</p>
+                <p class="mt-2 text-2xl font-bold text-gray-900">
+                    ${{ format_money($this->metricas['total_descuentos']) }}</p>
             </div>
         </div>
 
