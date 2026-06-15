@@ -104,7 +104,7 @@
                             </x-slot>
 
                             <x-slot name="content">
-                                <x-dropdown-link>
+                                <x-dropdown-link :href="route('ventas.historial')">
                                     Historial de ventas
                                 </x-dropdown-link>
                             </x-slot>
@@ -231,7 +231,7 @@
             <div class="px-4 pt-4 pb-1 text-xs font-semibold text-gray-400 uppercase">
                 Ventas
             </div>
-            <x-responsive-nav-link>Historial de ventas</x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('ventas.historial')">Historial de ventas</x-responsive-nav-link>
 
             <div class="px-4 pt-4 pb-1 text-xs font-semibold text-gray-400 uppercase">
                 Caja
