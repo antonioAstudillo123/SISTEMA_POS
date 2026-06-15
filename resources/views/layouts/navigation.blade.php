@@ -107,9 +107,6 @@
                                 <x-dropdown-link>
                                     Historial de ventas
                                 </x-dropdown-link>
-                                <x-dropdown-link>
-                                    Ventas canceladas
-                                </x-dropdown-link>
                             </x-slot>
                         </x-dropdown>
                     </div>
@@ -235,7 +232,6 @@
                 Ventas
             </div>
             <x-responsive-nav-link>Historial de ventas</x-responsive-nav-link>
-            <x-responsive-nav-link>Ventas canceladas</x-responsive-nav-link>
 
             <div class="px-4 pt-4 pb-1 text-xs font-semibold text-gray-400 uppercase">
                 Caja
