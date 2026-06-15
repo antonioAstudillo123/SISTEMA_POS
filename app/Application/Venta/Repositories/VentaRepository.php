@@ -30,16 +30,22 @@ class VentaRepository
         $query = $this->modelo->query();
 
 
-        $query->when($in->folio, function ($query) use ($in) {
-            return  $query->where('folio', 'like', '%' . $in->folio . '%');
-        });
+        if ($in->folio) {
 
-        $filtroFechas = $in->fechaInicio && $in->fechaFin;
+            $query->where('folio', 'like', '%' . $in->folio . '%');
+        } else {
+            $filtroFechas = $in->fechaInicio && $in->fechaFin;
 
 
-        $query->when($filtroFechas, function ($query) use ($in) {
-            return  $query->whereBetween('created_at', [$in->fechaInicio, $in->fechaFin]);
-        });
+            $query->when($filtroFechas, function ($query) use ($in) {
+                return  $query->whereBetween('created_at', [$in->fechaInicio, $in->fechaFin]);
+            });
+        }
+
+
+
+
+
 
 
         return $query->paginate($in->paginador);

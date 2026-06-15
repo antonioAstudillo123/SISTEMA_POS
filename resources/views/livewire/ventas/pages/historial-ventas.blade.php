@@ -11,30 +11,30 @@
             <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
                 <div>
                     <label class="block text-sm font-medium text-gray-700">Fecha inicio</label>
-                    <input type="date"
+                    <input type="date" wire:model='fechaInicio'
                         class="mt-1 w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                 </div>
 
                 <div>
                     <label class="block text-sm font-medium text-gray-700">Fecha fin</label>
-                    <input type="date"
+                    <input type="date" wire:model='fechaFin'
                         class="mt-1 w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                 </div>
 
                 <div>
                     <label class="block text-sm font-medium text-gray-700">Folio</label>
-                    <input type="text" placeholder="Ej. VNT-00025"
+                    <input type="text" placeholder="Ej. VNT-00025" wire:model='folio'
                         class="mt-1 w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                 </div>
             </div>
 
             <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:justify-end">
-                <button
+                <button wire:click='buscarVentas'
                     class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700">
                     Buscar
                 </button>
 
-                <button
+                <button wire:click='limpiarFiltros'
                     class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 shadow-sm hover:bg-gray-50">
                     Limpiar filtros
                 </button>
@@ -99,7 +99,7 @@
                                 <td class="px-5 py-4 text-sm font-medium text-gray-900">{{ $venta->folio }} </td>
                                 <td class="px-5 py-4 text-sm font-semibold text-gray-900">
                                     ${{ format_money($venta->total) }} </td>
-                                <td class="px-5 py-4 text-sm text-gray-700">{{ $venta->metodo_pago }}</td>
+                                <td class="px-5 py-4 text-sm text-gray-700">{{ Str::title($venta->metodo_pago) }}</td>
                                 <td class="px-5 py-4 text-sm text-gray-700">${{ format_money($venta->monto_recibido) }}
                                 </td>
                                 <td class="px-5 py-4 text-sm text-gray-700">${{ format_money($venta->cambio) }}</td>
@@ -110,27 +110,35 @@
                                 </td>
                             </tr>
                         @empty
-                            <div class="rounded-xl border border-dashed border-gray-300 bg-white p-10 shadow-sm">
-                                <div class="flex flex-col items-center justify-center text-center">
-                                    <div class="flex h-16 w-16 items-center justify-center rounded-full bg-gray-100">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-400"
-                                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
-                                        </svg>
+
+                            <tr>
+                                <td colspan="7" class="px-4 py-8">
+                                    <div
+                                        class="rounded-xl border border-dashed border-gray-300 bg-white p-10 shadow-sm">
+                                        <div class="flex flex-col items-center justify-center text-center">
+                                            <div
+                                                class="flex h-16 w-16 items-center justify-center rounded-full bg-gray-100">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-400"
+                                                    fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                                    stroke-width="1.5">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+                                                </svg>
+                                            </div>
+
+                                            <h2 class="mt-4 text-lg font-semibold text-gray-900">
+                                                No hay ventas registradas
+                                            </h2>
+
+                                            <p class="mt-2 max-w-md text-sm text-gray-500">
+                                                Aún no se han realizado transacciones en este período o bajo los filtros
+                                                seleccionados.
+                                                Las nuevas ventas aparecerán automáticamente en este listado.
+                                            </p>
+                                        </div>
                                     </div>
-
-                                    <h2 class="mt-4 text-lg font-semibold text-gray-900">
-                                        No hay ventas registradas
-                                    </h2>
-
-                                    <p class="mt-2 max-w-md text-sm text-gray-500">
-                                        Aún no se han realizado transacciones en este período o bajo los filtros
-                                        seleccionados.
-                                        Las nuevas ventas aparecerán automáticamente en este listado.
-                                    </p>
-                                </div>
-                            </div>
+                                </td>
+                            </tr>
                         @endforelse
 
                     </tbody>

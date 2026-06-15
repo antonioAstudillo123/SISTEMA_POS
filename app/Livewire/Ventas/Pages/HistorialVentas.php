@@ -27,7 +27,18 @@ class HistorialVentas extends Component
     public function ventas()
     {
         $in = new FiltroHistorialVentas($this->fechaInicio, $this->fechaFin, $this->folio, 10);
-
         return app(ConsultaVenta::class)->consultar($in);
+    }
+
+
+    public function limpiarFiltros()
+    {
+        $this->reset(['folio', 'fechaInicio', 'fechaFin']);
+    }
+
+
+    public function buscarVentas()
+    {
+        $this->resetPage();
     }
 }
