@@ -155,4 +155,11 @@
             </div>
         </div>
     </div>
+
+
+    @include('livewire.ventas.layouts.detalle-venta')
+
+
+
+
 </div>
