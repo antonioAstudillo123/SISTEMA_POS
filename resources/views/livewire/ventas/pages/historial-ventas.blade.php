@@ -92,55 +92,54 @@
                     </thead>
 
                     <tbody class="divide-y divide-gray-100 bg-white">
-                        <tr>
-                            <td class="px-5 py-4 text-sm text-gray-700">15/06/2026 09:42</td>
-                            <td class="px-5 py-4 text-sm font-medium text-gray-900">VNT-00025</td>
-                            <td class="px-5 py-4 text-sm font-semibold text-gray-900">$245.00</td>
-                            <td class="px-5 py-4 text-sm text-gray-700">Efectivo</td>
-                            <td class="px-5 py-4 text-sm text-gray-700">$300.00</td>
-                            <td class="px-5 py-4 text-sm text-gray-700">$55.00</td>
-                            <td class="px-5 py-4 text-right">
-                                <button class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">
-                                    Ver detalle
-                                </button>
-                            </td>
-                        </tr>
+                        @forelse ($this->ventas as $venta)
+                            <tr>
+                                <td class="px-5 py-4 text-sm text-gray-700">{{ $venta->created_at->format('d/m/Y') }}
+                                </td>
+                                <td class="px-5 py-4 text-sm font-medium text-gray-900">{{ $venta->folio }} </td>
+                                <td class="px-5 py-4 text-sm font-semibold text-gray-900">
+                                    ${{ format_money($venta->total) }} </td>
+                                <td class="px-5 py-4 text-sm text-gray-700">{{ $venta->metodo_pago }}</td>
+                                <td class="px-5 py-4 text-sm text-gray-700">${{ format_money($venta->monto_recibido) }}
+                                </td>
+                                <td class="px-5 py-4 text-sm text-gray-700">${{ format_money($venta->cambio) }}</td>
+                                <td class="px-5 py-4 text-right">
+                                    <button class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">
+                                        Ver detalle
+                                    </button>
+                                </td>
+                            </tr>
+                        @empty
+                            <div class="rounded-xl border border-dashed border-gray-300 bg-white p-10 shadow-sm">
+                                <div class="flex flex-col items-center justify-center text-center">
+                                    <div class="flex h-16 w-16 items-center justify-center rounded-full bg-gray-100">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-400"
+                                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+                                        </svg>
+                                    </div>
 
-                        <tr>
-                            <td class="px-5 py-4 text-sm text-gray-700">15/06/2026 10:18</td>
-                            <td class="px-5 py-4 text-sm font-medium text-gray-900">VNT-00026</td>
-                            <td class="px-5 py-4 text-sm font-semibold text-gray-900">$520.50</td>
-                            <td class="px-5 py-4 text-sm text-gray-700">Tarjeta</td>
-                            <td class="px-5 py-4 text-sm text-gray-700">$520.50</td>
-                            <td class="px-5 py-4 text-sm text-gray-700">$0.00</td>
-                            <td class="px-5 py-4 text-right">
-                                <button class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">
-                                    Ver detalle
-                                </button>
-                            </td>
-                        </tr>
+                                    <h2 class="mt-4 text-lg font-semibold text-gray-900">
+                                        No hay ventas registradas
+                                    </h2>
 
-                        <tr>
-                            <td class="px-5 py-4 text-sm text-gray-700">15/06/2026 11:05</td>
-                            <td class="px-5 py-4 text-sm font-medium text-gray-900">VNT-00027</td>
-                            <td class="px-5 py-4 text-sm font-semibold text-gray-900">$89.00</td>
-                            <td class="px-5 py-4 text-sm text-gray-700">Efectivo</td>
-                            <td class="px-5 py-4 text-sm text-gray-700">$100.00</td>
-                            <td class="px-5 py-4 text-sm text-gray-700">$11.00</td>
-                            <td class="px-5 py-4 text-right">
-                                <button class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">
-                                    Ver detalle
-                                </button>
-                            </td>
-                        </tr>
+                                    <p class="mt-2 max-w-md text-sm text-gray-500">
+                                        Aún no se han realizado transacciones en este período o bajo los filtros
+                                        seleccionados.
+                                        Las nuevas ventas aparecerán automáticamente en este listado.
+                                    </p>
+                                </div>
+                            </div>
+                        @endforelse
+
                     </tbody>
                 </table>
             </div>
 
             <div class="border-t border-gray-200 px-5 py-4">
                 <div class="flex items-center justify-between text-sm text-gray-500">
-                    <span>Mostrando 1 a 10 de 128 ventas</span>
-                    <span>Paginación</span>
+                    {{ $this->ventas->links('vendor.livewire.paginador-pos') }}
                 </div>
             </div>
         </div>
