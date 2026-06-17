@@ -5,6 +5,8 @@ namespace App\Livewire\Ventas\Pages;
 use App\Application\Venta\Services\ConsultaVenta;
 use App\Application\Venta\Services\FiltroHistorialVentas;
 use App\Application\Venta\Services\MetricaVenta;
+use App\Application\Venta\Services\ObtenerDetalleVenta;
+use App\Livewire\Forms\Ventas\DetalleVentaForm;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -15,7 +17,8 @@ class HistorialVentas extends Component
     public string $folio = '';
     public string $fechaInicio = '';
     public string $fechaFin = '';
-
+    public bool $mostrarVistaDetalle = false;
+    public DetalleVentaForm $form;
 
 
     public function render()
@@ -50,5 +53,31 @@ class HistorialVentas extends Component
     public function buscarVentas()
     {
         $this->resetPage();
+    }
+
+
+    public function verDetalle(int $id)
+    {
+        $this->mostrarVistaDetalle = true;
+
+        $detalle = app(ObtenerDetalleVenta::class)->ejecutar($id);
+
+        $this->form->folio = $detalle->folio;
+        $this->form->fecha = $detalle->created_at;
+        $this->form->metodoPago = $detalle->metodo_pago;
+        $this->form->caja = $detalle->caja->id;
+        $this->form->cajero = $detalle->usuario->name;
+        $this->form->productos = $detalle->detallesVenta->toArray();
+        $this->form->subtotal = $detalle->subtotal;
+        $this->form->descuento = $detalle->descuento;
+        $this->form->total = $detalle->total;
+        $this->form->montoRecibido = $detalle->monto_recibido;
+        $this->form->cambio = $detalle->cambio;
+    }
+
+
+    public function cerrarVerDetalle()
+    {
+        $this->mostrarVistaDetalle = false;
     }
 }

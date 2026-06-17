@@ -107,7 +107,8 @@
                                 </td>
                                 <td class="px-5 py-4 text-sm text-gray-700">${{ format_money($venta->cambio) }}</td>
                                 <td class="px-5 py-4 text-right">
-                                    <button class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">
+                                    <button wire:click="verDetalle({{ $venta->id }})"
+                                        class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">
                                         Ver detalle
                                     </button>
                                 </td>
@@ -157,7 +158,10 @@
     </div>
 
 
-    @include('livewire.ventas.layouts.detalle-venta')
+    @if ($mostrarVistaDetalle)
+        @include('livewire.ventas.layouts.detalle-venta')
+    @endif
+
 
 
 

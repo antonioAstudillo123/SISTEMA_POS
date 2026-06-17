@@ -72,4 +72,11 @@ class VentaRepository
 
         return $query->first();
     }
+
+
+
+    public function obtenerDetalleVentaPorId(int $ventaId)
+    {
+        return $this->modelo->with(['detallesVenta', 'usuario', 'caja'])->find($ventaId);
+    }
 }

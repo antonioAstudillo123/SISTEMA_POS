@@ -41,17 +41,6 @@ class Venta extends Model
     }
 
 
-    protected static function booted()
-    {
-        // El evento 'creating' recibe la instancia del modelo que se va a guardar
-        static::creating(function ($venta) {
-            // Generamos un folio único antes de que toque la BD
-            $venta->folio = 'VNT-' . strtoupper(Str::random(12));
-        });
-    }
-
-
-
     /**
      * Una venta pertenece a una caja 
      */
@@ -59,5 +48,15 @@ class Venta extends Model
     public function caja()
     {
         return $this->belongsTo(Caja::class, 'caja_id', 'id');
+    }
+
+
+    protected static function booted()
+    {
+        // El evento 'creating' recibe la instancia del modelo que se va a guardar
+        static::creating(function ($venta) {
+            // Generamos un folio único antes de que toque la BD
+            $venta->folio = 'VNT-' . strtoupper(Str::random(12));
+        });
     }
 }
