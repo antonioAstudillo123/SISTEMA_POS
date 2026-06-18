@@ -49,7 +49,7 @@
                     <label class="text-sm font-medium text-gray-700">
                         Nombre o SKU
                     </label>
-                    <input type="text" placeholder="Buscar producto..."
+                    <input type="text" placeholder="Buscar producto..." wire:model.change.live='criterio'
                         class="mt-1 w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                 </div>
 
@@ -57,13 +57,12 @@
                     <label class="text-sm font-medium text-gray-700">
                         Categoría
                     </label>
-                    <select
+                    <select wire:model.change.live='categoria'
                         class="mt-1 w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                        <option>Todas</option>
-                        <option>Bebidas</option>
-                        <option>Botanas</option>
-                        <option>Lácteos</option>
-                        <option>Limpieza</option>
+                        <option value=''>Todas</option>
+                        @foreach ($categorias as $categoria)
+                            <option value="{{ $categoria['id'] }}">{{ $categoria['categoria'] }}</option>
+                        @endforeach
                     </select>
                 </div>
 
@@ -71,13 +70,12 @@
                     <label class="text-sm font-medium text-gray-700">
                         Marca
                     </label>
-                    <select
+                    <select wire:model.change.live='marca'
                         class="mt-1 w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                        <option>Todas</option>
-                        <option>Coca-Cola</option>
-                        <option>Sabritas</option>
-                        <option>Bimbo</option>
-                        <option>Lala</option>
+                        <option value=''>Todas</option>
+                        @foreach ($marcas as $marca)
+                            <option value="{{ $marca['id'] }}">{{ $marca['marca'] }}</option>
+                        @endforeach
                     </select>
                 </div>
 
@@ -85,19 +83,21 @@
                     <label class="text-sm font-medium text-gray-700">
                         Estado inventario
                     </label>
-                    <select
+                    <select wire:model.change.live='estado'
                         class="mt-1 w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                        <option>Todos</option>
-                        <option>Disponibles</option>
-                        <option>Stock bajo</option>
-                        <option>Agotados</option>
+                        <option value="todos">Todos</option>
+                        <option value="disponibles">Disponibles</option>
+                        <option value="stock_bajo">Stock bajo</option>
+                        <option value="agotados">Agotados</option>
+                        <option value="inactivos">Inactivos</option>
                     </select>
                 </div>
 
             </div>
 
             <div class="mt-4 flex justify-end">
-                <button class="rounded-lg border px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">
+                <button wire:click='limpiarFiltros'
+                    class="rounded-lg border px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">
                     Limpiar filtros
                 </button>
             </div>
@@ -114,6 +114,7 @@
                             <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-gray-500">Producto</th>
                             <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-gray-500">SKU</th>
                             <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-gray-500">Categoría</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-gray-500">Marca</th>
                             <th class="px-4 py-3 text-right text-xs font-semibold uppercase text-gray-500">Stock actual
                             </th>
                             <th class="px-4 py-3 text-right text-xs font-semibold uppercase text-gray-500">Precio compra
@@ -124,55 +125,53 @@
 
                     <tbody class="divide-y divide-gray-100 bg-white">
 
-                        <tr class="hover:bg-gray-50">
-                            <td class="px-4 py-3">
-                                <div class="font-medium text-gray-800">Coca-Cola 600ml</div>
-                                <div class="text-xs text-gray-500">Coca-Cola</div>
-                            </td>
-                            <td class="px-4 py-3 text-sm text-gray-600">COCA-600</td>
-                            <td class="px-4 py-3 text-sm text-gray-600">Bebidas</td>
-                            <td class="px-4 py-3 text-right font-semibold text-gray-800">48</td>
-                            <td class="px-4 py-3 text-right text-gray-700">$12.50</td>
-                            <td class="px-4 py-3 text-center">
-                                <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
-                                    Disponible
-                                </span>
-                            </td>
-                        </tr>
+                        @forelse ($this->productos as $producto)
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3">
+                                    <div class="font-medium text-gray-800">{{ $producto->nombre }}</div>
+                                    <div class="text-xs text-gray-500">{{ $producto->nombre }}</div>
+                                </td>
+                                <td class="px-4 py-3 text-sm text-gray-600">{{ $producto->sku }}</td>
+                                <td class="px-4 py-3 text-sm text-gray-600">{{ $producto->categoria->categoria }}</td>
+                                <td class="px-4 py-3 text-sm text-gray-600">{{ $producto->marca->marca }}</td>
+                                <td class="px-4 py-3 text-right font-semibold text-gray-800">{{ $producto->stock }}</td>
+                                <td class="px-4 py-3 text-right text-gray-700">${{ format_money($producto->precio) }}
+                                </td>
+                                <td class="px-4 py-3 text-center">
+                                    @if ($producto->activo)
+                                        <span
+                                            class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+                                            Disponible
+                                        </span>
+                                    @else
+                                        <span
+                                            class="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700">
+                                            Inactivo
+                                        </span>
+                                    @endif
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="7" class="px-6 py-12">
+                                    <div class="flex flex-col items-center justify-center text-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14 text-gray-300"
+                                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                                d="M20 13V7a2 2 0 00-2-2h-3V3H9v2H6a2 2 0 00-2 2v6m16 0v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4m16 0H4" />
+                                        </svg>
 
-                        <tr class="hover:bg-gray-50">
-                            <td class="px-4 py-3">
-                                <div class="font-medium text-gray-800">Sabritas Original 45g</div>
-                                <div class="text-xs text-gray-500">Sabritas</div>
-                            </td>
-                            <td class="px-4 py-3 text-sm text-gray-600">SAB-ORG-45</td>
-                            <td class="px-4 py-3 text-sm text-gray-600">Botanas</td>
-                            <td class="px-4 py-3 text-right font-semibold text-gray-800">5</td>
-                            <td class="px-4 py-3 text-right text-gray-700">$10.00</td>
-                            <td class="px-4 py-3 text-center">
-                                <span
-                                    class="rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-700">
-                                    Stock bajo
-                                </span>
-                            </td>
-                        </tr>
+                                        <h3 class="mt-4 text-sm font-semibold text-gray-900">
+                                            Sin productos
+                                        </h3>
 
-                        <tr class="hover:bg-gray-50">
-                            <td class="px-4 py-3">
-                                <div class="font-medium text-gray-800">Leche Lala 1L</div>
-                                <div class="text-xs text-gray-500">Lala</div>
-                            </td>
-                            <td class="px-4 py-3 text-sm text-gray-600">LALA-1L</td>
-                            <td class="px-4 py-3 text-sm text-gray-600">Lácteos</td>
-                            <td class="px-4 py-3 text-right font-semibold text-gray-800">0</td>
-                            <td class="px-4 py-3 text-right text-gray-700">$19.80</td>
-                            <td class="px-4 py-3 text-center">
-                                <span class="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700">
-                                    Agotado
-                                </span>
-                            </td>
-                        </tr>
-
+                                        <p class="mt-1 text-sm text-gray-500">
+                                            No se encontraron productos que coincidan con los filtros seleccionados.
+                                        </p>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforelse
                     </tbody>
 
                 </table>
@@ -180,24 +179,7 @@
 
             <!-- Paginación fake -->
             <div class="flex items-center justify-between border-t px-4 py-3">
-                <p class="text-sm text-gray-500">
-                    Mostrando 1 a 3 de 124 productos
-                </p>
-
-                <div class="flex gap-2">
-                    <button class="rounded-lg border px-3 py-1 text-sm text-gray-600 hover:bg-gray-50">
-                        Anterior
-                    </button>
-                    <button class="rounded-lg border bg-gray-800 px-3 py-1 text-sm text-white">
-                        1
-                    </button>
-                    <button class="rounded-lg border px-3 py-1 text-sm text-gray-600 hover:bg-gray-50">
-                        2
-                    </button>
-                    <button class="rounded-lg border px-3 py-1 text-sm text-gray-600 hover:bg-gray-50">
-                        Siguiente
-                    </button>
-                </div>
+                {{ $this->productos->links('vendor.livewire.paginador-pos') }}
             </div>
 
         </div>

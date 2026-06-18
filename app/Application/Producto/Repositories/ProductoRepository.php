@@ -2,6 +2,7 @@
 
 namespace App\Application\Producto\Repositories;
 
+use App\Application\Producto\Services\ConsultarInventarioActual\ConsultarInventarioIn;
 use App\Application\Producto\Services\ListarProductos\ListarProductosIn;
 use App\Application\Venta\Exceptions\ProductoStockInsuficiente;
 use App\Models\Producto;
@@ -114,19 +115,19 @@ class ProductoRepository
 
 
 
-    private function conCategoriaYMarca(Builder $query): Builder
+    public function conCategoriaYMarca(Builder $query): Builder
     {
         return $query->with(['categoria', 'marca']);
     }
 
 
-    private function crearQueryBase(): Builder
+    public function crearQueryBase(): Builder
     {
         return $this->modelo->query();
     }
 
 
-    private function aplicarBusquedaPorCriterio(Builder $query, string $termino): Builder
+    public function aplicarBusquedaPorCriterio(Builder $query, string $termino): Builder
     {
         $query->where(function ($q) use ($termino) {
             $q->where('sku', 'like', "%$termino%")
@@ -137,7 +138,7 @@ class ProductoRepository
     }
 
 
-    private function filtrarPorMarca(Builder $query, string $marcaId): Builder
+    public function filtrarPorMarca(Builder $query, string $marcaId): Builder
     {
         return $query->when($marcaId, function ($query) use ($marcaId) {
             $query->where('marca_id', $marcaId);
@@ -146,7 +147,7 @@ class ProductoRepository
 
 
 
-    private function filtrarPorCategoria(Builder $query, string $categoriaId): Builder
+    public function filtrarPorCategoria(Builder $query, string $categoriaId): Builder
     {
         return $query->when($categoriaId, function ($query) use ($categoriaId) {
             $query->where('categoria_id', $categoriaId);
@@ -154,11 +155,30 @@ class ProductoRepository
     }
 
 
-    private function filtrarPorEstado(Builder $query, string $estado): Builder
+    public function filtrarPorEstado(Builder $query, string $estado): Builder
     {
         return $query->when($estado, function ($query) use ($estado) {
             $estado = (Str::lower($estado) === 'activos');
             $query->where('activo', $estado);
         });
+    }
+
+
+
+    public function filtrarPorEstadoInventario(Builder $query, ?string $estado): Builder
+    {
+        return $query->when(
+            $estado,
+            function (Builder $query) use ($estado) {
+                match (Str::lower($estado)) {
+                    'disponibles' => $query->where('stock', '>', 0)->where('activo', true),
+                    'inactivos' => $query->where('activo', false),
+                    'stock_bajo'  => $query->where('stock', '>', 0)
+                        ->where('stock', '<', 5)->where('activo', true),
+                    'agotados'    => $query->where('stock', 0)->where('activo', true),
+                    default       => null,
+                };
+            }
+        );
     }
 }
