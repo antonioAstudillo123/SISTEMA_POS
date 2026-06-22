@@ -6,6 +6,7 @@ use App\Application\Categoria\Services\ListarCategoriasActivas;
 use App\Application\Marca\Services\ListarMarcasActivas;
 use App\Application\Producto\Services\ConsultarInventarioActual\ConsultarInventarioActual;
 use App\Application\Producto\Services\ConsultarInventarioActual\ConsultarInventarioIn;
+use App\Application\Producto\Services\MetricasInventario\MetricasInventario;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -32,6 +33,14 @@ class InventarioActual extends Component
     public function render()
     {
         return view('livewire.almacen.pages.inventario-actual');
+    }
+
+    #[Computed]
+    public function metricas()
+    {
+        $in = new ConsultarInventarioIn($this->criterio, $this->categoria, $this->marca, $this->estado);
+
+        return app(MetricasInventario::class)->obtener($in);
     }
 
 

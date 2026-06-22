@@ -2,7 +2,6 @@
 
 namespace App\Application\Producto\Repositories;
 
-use App\Application\Producto\Services\ConsultarInventarioActual\ConsultarInventarioIn;
 use App\Application\Producto\Services\ListarProductos\ListarProductosIn;
 use App\Application\Venta\Exceptions\ProductoStockInsuficiente;
 use App\Models\Producto;
@@ -180,5 +179,19 @@ class ProductoRepository
                 };
             }
         );
+    }
+
+
+    public function obtenerMetricasInventario(Builder $query)
+    {
+        return $query
+            ->selectRaw('
+            SUM(CASE WHEN activo = true THEN 1 ELSE 0 END) AS productos_activos,
+            COALESCE(SUM(stock), 0) AS unidades_stock,
+            SUM(CASE WHEN stock > 0 AND stock < 5 THEN 1 ELSE 0 END) AS stock_bajo,
+            SUM(CASE WHEN stock <= 0 THEN 1 ELSE 0 END) AS agotados,
+            COALESCE(SUM(stock * precio), 0) AS valor_estimado
+        ')
+            ->first();
     }
 }

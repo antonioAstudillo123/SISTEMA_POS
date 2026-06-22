@@ -16,27 +16,28 @@
 
             <div class="rounded-xl border bg-white p-4 shadow-sm">
                 <p class="text-sm text-gray-500">Productos activos</p>
-                <p class="mt-2 text-2xl font-bold text-gray-800">124</p>
+                <p class="mt-2 text-2xl font-bold text-gray-800">{{ $this->metricas->productos_activos }}</p>
             </div>
 
             <div class="rounded-xl border bg-white p-4 shadow-sm">
                 <p class="text-sm text-gray-500">Unidades en stock</p>
-                <p class="mt-2 text-2xl font-bold text-gray-800">3,482</p>
+                <p class="mt-2 text-2xl font-bold text-gray-800">{{ $this->metricas->unidades_stock }}</p>
             </div>
 
             <div class="rounded-xl border bg-white p-4 shadow-sm">
                 <p class="text-sm text-gray-500">Stock bajo</p>
-                <p class="mt-2 text-2xl font-bold text-yellow-600">18</p>
+                <p class="mt-2 text-2xl font-bold text-yellow-600">{{ $this->metricas->stock_bajo }}</p>
             </div>
 
             <div class="rounded-xl border bg-white p-4 shadow-sm">
                 <p class="text-sm text-gray-500">Agotados</p>
-                <p class="mt-2 text-2xl font-bold text-red-600">7</p>
+                <p class="mt-2 text-2xl font-bold text-red-600">{{ $this->metricas->agotados }}</p>
             </div>
 
             <div class="rounded-xl border bg-white p-4 shadow-sm">
                 <p class="text-sm text-gray-500">Valor estimado</p>
-                <p class="mt-2 text-2xl font-bold text-green-600">$86,450.00</p>
+                <p class="mt-2 text-2xl font-bold text-green-600">${{ format_money($this->metricas->valor_estimado) }}
+                </p>
             </div>
 
         </div>
@@ -134,7 +135,8 @@
                                 <td class="px-4 py-3 text-sm text-gray-600">{{ $producto->sku }}</td>
                                 <td class="px-4 py-3 text-sm text-gray-600">{{ $producto->categoria->categoria }}</td>
                                 <td class="px-4 py-3 text-sm text-gray-600">{{ $producto->marca->marca }}</td>
-                                <td class="px-4 py-3 text-right font-semibold text-gray-800">{{ $producto->stock }}</td>
+                                <td class="px-4 py-3 text-right font-semibold text-gray-800">{{ $producto->stock }}
+                                </td>
                                 <td class="px-4 py-3 text-right text-gray-700">${{ format_money($producto->precio) }}
                                 </td>
                                 <td class="px-4 py-3 text-center">
