@@ -50,6 +50,13 @@ class ProductoRepository
     }
 
 
+    public function actualizar(array $data, int $productoId): bool
+    {
+        return $this->crearQueryBase()->where('id', $productoId)
+            ->update($data);
+    }
+
+
 
     public function aplicarPaginacion(Builder $query, int $paginas)
     {
