@@ -1,0 +1,249 @@
+<div>
+    <div class="space-y-6 p-5">
+
+        <!-- Header -->
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900">
+                    Entradas de Stock
+                </h1>
+                <p class="text-sm text-gray-500">
+                    Registra entradas de inventario por resurtimiento o devolución de cliente.
+                </p>
+            </div>
+
+            <div class="rounded-xl bg-emerald-50 px-4 py-2 text-sm font-medium text-emerald-700">
+                Movimiento: Entrada
+            </div>
+        </div>
+
+        <!-- Contenedor principal -->
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+
+            <!-- Formulario -->
+            <div class="lg:col-span-2">
+                <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+
+                    <div class="mb-6">
+                        <h2 class="text-lg font-semibold text-gray-900">
+                            Registrar entrada
+                        </h2>
+                        <p class="text-sm text-gray-500">
+                            Selecciona el producto, indica el motivo y captura las unidades que ingresan al almacén.
+                        </p>
+                    </div>
+
+                    <div class="space-y-5">
+
+                        <!-- Buscar producto -->
+                        <div>
+                            <label class="mb-1 block text-sm font-medium text-gray-700">
+                                Buscar producto
+                            </label>
+                            <input type="text" placeholder="Buscar por nombre o SKU..."
+                                class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100">
+                        </div>
+
+                        <!-- Producto seleccionado -->
+                        <div>
+                            <label class="mb-1 block text-sm font-medium text-gray-700">
+                                Producto seleccionado
+                            </label>
+                            <select
+                                class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm text-gray-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100">
+                                <option>Selecciona un producto</option>
+                                <option>Coca-Cola 600ml - SKU: COC600</option>
+                                <option>Galletas Marías - SKU: GALMAR</option>
+                                <option>Agua Natural 1L - SKU: AGU1L</option>
+                            </select>
+                        </div>
+
+                        <!-- Motivo de entrada -->
+                        <div>
+                            <label class="mb-1 block text-sm font-medium text-gray-700">
+                                Motivo de entrada
+                            </label>
+                            <select
+                                class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm text-gray-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100">
+                                <option>Selecciona un motivo</option>
+                                <option>Resurtimiento</option>
+                                <option>Devolución de cliente</option>
+                            </select>
+                        </div>
+
+                        <!-- Cantidad -->
+                        <div>
+                            <label class="mb-1 block text-sm font-medium text-gray-700">
+                                Unidades a ingresar
+                            </label>
+                            <input type="number" min="1" placeholder="Ejemplo: 12"
+                                class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100">
+                        </div>
+
+                        <!-- Observaciones -->
+                        <div>
+                            <label class="mb-1 block text-sm font-medium text-gray-700">
+                                Observaciones
+                                <span class="text-xs font-normal text-gray-400">(opcional)</span>
+                            </label>
+                            <textarea rows="4" placeholder="Ejemplo: Mercancía recibida por proveedor local..."
+                                class="w-full resize-none rounded-xl border border-gray-300 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100"></textarea>
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:justify-end">
+                            <button type="button"
+                                class="rounded-xl border border-gray-300 px-5 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50">
+                                Limpiar
+                            </button>
+
+                            <button type="button"
+                                class="rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-200">
+                                Registrar entrada
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel lateral -->
+            <div class="space-y-6">
+
+                <!-- Resumen del producto -->
+                <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+                    <h3 class="text-sm font-semibold text-gray-900">
+                        Resumen del producto
+                    </h3>
+                    <p class="mt-1 text-xs text-gray-500">
+                        Vista previa antes de registrar la entrada.
+                    </p>
+
+                    <div class="mt-5 space-y-4">
+                        <div class="rounded-xl bg-gray-50 p-4">
+                            <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
+                                Producto
+                            </p>
+                            <p class="mt-1 text-sm font-semibold text-gray-900">
+                                Coca-Cola 600ml
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="rounded-xl bg-gray-50 p-4">
+                                <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
+                                    Stock actual
+                                </p>
+                                <p class="mt-1 text-xl font-bold text-gray-900">
+                                    8
+                                </p>
+                            </div>
+
+                            <div class="rounded-xl bg-emerald-50 p-4">
+                                <p class="text-xs font-medium uppercase tracking-wide text-emerald-600">
+                                    Nuevo stock
+                                </p>
+                                <p class="mt-1 text-xl font-bold text-emerald-700">
+                                    20
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nota -->
+                <div class="rounded-2xl border border-amber-200 bg-amber-50 p-5">
+                    <h3 class="text-sm font-semibold text-amber-800">
+                        Regla del módulo
+                    </h3>
+                    <p class="mt-2 text-sm text-amber-700">
+                        Este submódulo solo registra entradas reales de inventario. Los ajustes manuales deben
+                        realizarse desde el módulo de ajustes.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Últimas entradas -->
+        <div class="rounded-2xl border border-gray-200 bg-white shadow-sm">
+            <div class="border-b border-gray-200 px-6 py-4">
+                <h2 class="text-lg font-semibold text-gray-900">
+                    Últimas entradas registradas
+                </h2>
+                <p class="text-sm text-gray-500">
+                    Historial reciente de movimientos de entrada.
+                </p>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                                Fecha
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                                Producto
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                                Motivo
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                                Cantidad
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                                Stock
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="divide-y divide-gray-100 bg-white">
+                        <tr>
+                            <td class="px-6 py-4 text-sm text-gray-500">
+                                22/06/2026
+                            </td>
+                            <td class="px-6 py-4 text-sm font-medium text-gray-900">
+                                Coca-Cola 600ml
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
+                                    Resurtimiento
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-sm font-semibold text-gray-900">
+                                +12
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-500">
+                                8 → 20
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="px-6 py-4 text-sm text-gray-500">
+                                22/06/2026
+                            </td>
+                            <td class="px-6 py-4 text-sm font-medium text-gray-900">
+                                Galletas Marías
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
+                                    Devolución de cliente
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-sm font-semibold text-gray-900">
+                                +1
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-500">
+                                4 → 5
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        ```
+
+    </div>
+
+</div>

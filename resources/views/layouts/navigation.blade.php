@@ -71,7 +71,7 @@
                                 <x-dropdown-link :href="route('almacen.inventarioActual')">
                                     Inventario actual
                                 </x-dropdown-link>
-                                <x-dropdown-link>
+                                <x-dropdown-link :href="route('almacen.entradasStock')">
                                     Entradas de stock
                                 </x-dropdown-link>
                                 <x-dropdown-link>
@@ -223,7 +223,7 @@
                 Almacén
             </div>
             <x-responsive-nav-link :href="route('almacen.inventarioActual')">Inventario actual</x-responsive-nav-link>
-            <x-responsive-nav-link>Entradas de stock</x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('almacen.entradasStock')">Entradas de stock</x-responsive-nav-link>
             <x-responsive-nav-link>Ajustes de inventario</x-responsive-nav-link>
             <x-responsive-nav-link>Historial de movimientos</x-responsive-nav-link>
             <x-responsive-nav-link>Stock bajo</x-responsive-nav-link>

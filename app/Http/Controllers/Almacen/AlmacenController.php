@@ -11,4 +11,10 @@ class AlmacenController extends Controller
     {
         return view('almacen.pages.inventario-actual');
     }
+
+
+    public function entradasStock()
+    {
+        return view('almacen.pages.entradas-stock');
+    }
 }
