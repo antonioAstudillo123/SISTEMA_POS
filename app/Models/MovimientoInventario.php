@@ -9,6 +9,9 @@ class MovimientoInventario extends Model
     protected $table = "movimientos_inventarios";
 
 
+    protected $fillable = ['tipo', 'motivo', 'cantidad', 'stock_anterior', 'stock_nuevo', 'observacion', 'producto_id', 'venta_id', 'usuario_id'];
+
+
     /**
      * Un movimiento pertenece a una venta. 
      * 

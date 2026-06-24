@@ -6,6 +6,7 @@ use App\Application\Almacen\DTOs\RegistrarMovimientoAlmacenDTO;
 use App\Application\Almacen\Services\MovimientoAlmacenTransactionService;
 use App\Application\Producto\Repositories\ProductoRepository;
 use App\Models\Producto;
+use Illuminate\Support\Str;
 use Throwable;
 
 class RegistrarEntradaStock
@@ -38,10 +39,8 @@ class RegistrarEntradaStock
             return new RegistrarEntradaStockOut(RegistrarEntradaStockStatus::PRODUCTO_NO_ENCONTRADO, config('almacen.entradas.producto_no_encontrado'), null);
         }
 
-
         //Estructuramos la data para que la fachada pueda almacenarla
         $stockNuevo = $producto->stock + $in->cantidad;
-
 
         try {
             $movimientoDTO  = $this->formatearDataMovimiento($in, $producto, $stockNuevo);
@@ -51,7 +50,7 @@ class RegistrarEntradaStock
         }
 
 
-        return new RegistrarEntradaStockOut(RegistrarEntradaStockStatus::ENTRADA_REGISTRADA, config('almacen.entradas.registrado'), $resultado);
+        return new RegistrarEntradaStockOut(RegistrarEntradaStockStatus::ENTRADA_REGISTRADA, config('almacen.entradas.registrada'), $resultado);
     }
 
 
@@ -63,7 +62,7 @@ class RegistrarEntradaStock
             $in->cantidad,
             $producto->stock,
             $stockNuevo,
-            $in->observaciones,
+            Str::ucfirst($in->observaciones),
             $producto->id,
             null,
             $in->usuarioId

@@ -37,11 +37,7 @@
 
                         <!-- Buscar producto -->
                         <div>
-                            <label class="mb-1 block text-sm font-medium text-gray-700">
-                                Buscar producto
-                            </label>
-                            <input type="text" placeholder="Buscar por nombre o SKU..."
-                                class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100">
+                            @include('almacen.layouts.buscador-producto')
                         </div>
 
                         <!-- Producto seleccionado -->
@@ -49,13 +45,17 @@
                             <label class="mb-1 block text-sm font-medium text-gray-700">
                                 Producto seleccionado
                             </label>
-                            <select
-                                class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm text-gray-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100">
-                                <option>Selecciona un producto</option>
-                                <option>Coca-Cola 600ml - SKU: COC600</option>
-                                <option>Galletas Marías - SKU: GALMAR</option>
-                                <option>Agua Natural 1L - SKU: AGU1L</option>
-                            </select>
+
+
+                            <input type="text" placeholder="Selecciona un producto" readonly
+                                wire:model.live='productoSeleccionado'
+                                class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100">
+
+                            <div>
+                                @error('productoSeleccionado')
+                                    <span class="text-red-500"> {{ $message }} </span>
+                                @enderror
+                            </div>
                         </div>
 
                         <!-- Motivo de entrada -->
@@ -63,12 +63,18 @@
                             <label class="mb-1 block text-sm font-medium text-gray-700">
                                 Motivo de entrada
                             </label>
-                            <select
+                            <select wire:model.live='motivoEntrada'
                                 class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm text-gray-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100">
-                                <option>Selecciona un motivo</option>
-                                <option>Resurtimiento</option>
-                                <option>Devolución de cliente</option>
+                                <option value='' disabled selected>Selecciona un motivo</option>
+                                <option value='RESURTIMIENTO_PRODUCTO'>Resurtimiento</option>
+                                <option value="DEVOLUCION_CLIENTE">Devolución de cliente</option>
                             </select>
+
+                            <div>
+                                @error('motivoEntrada')
+                                    <span class="text-red-500"> {{ $message }} </span>
+                                @enderror
+                            </div>
                         </div>
 
                         <!-- Cantidad -->
@@ -77,7 +83,13 @@
                                 Unidades a ingresar
                             </label>
                             <input type="number" min="1" placeholder="Ejemplo: 12"
+                                wire:model.live='unidadesIngresar'
                                 class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100">
+                            <div>
+                                @error('unidadesIngresar')
+                                    <span class="text-red-500"> {{ $message }} </span>
+                                @enderror
+                            </div>
                         </div>
 
                         <!-- Observaciones -->
@@ -86,18 +98,18 @@
                                 Observaciones
                                 <span class="text-xs font-normal text-gray-400">(opcional)</span>
                             </label>
-                            <textarea rows="4" placeholder="Ejemplo: Mercancía recibida por proveedor local..."
+                            <textarea wire:model='observaciones' rows="4" placeholder="Ejemplo: Mercancía recibida por proveedor local..."
                                 class="w-full resize-none rounded-xl border border-gray-300 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100"></textarea>
                         </div>
 
                         <!-- Botones -->
                         <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:justify-end">
-                            <button type="button"
+                            <button type="button" wire:click='limpiarData'
                                 class="rounded-xl border border-gray-300 px-5 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50">
                                 Limpiar
                             </button>
 
-                            <button type="button"
+                            <button type="button" wire:click='registrarMovimiento'
                                 class="rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-200">
                                 Registrar entrada
                             </button>
@@ -125,7 +137,7 @@
                                 Producto
                             </p>
                             <p class="mt-1 text-sm font-semibold text-gray-900">
-                                Coca-Cola 600ml
+                                {{ $nombreProducto ?? 'N/D' }}
                             </p>
                         </div>
 
@@ -135,7 +147,7 @@
                                     Stock actual
                                 </p>
                                 <p class="mt-1 text-xl font-bold text-gray-900">
-                                    8
+                                    {{ $stockActual ?? 'N/D' }}
                                 </p>
                             </div>
 
@@ -144,7 +156,7 @@
                                     Nuevo stock
                                 </p>
                                 <p class="mt-1 text-xl font-bold text-emerald-700">
-                                    20
+                                    {{ $stockNuevo ?? 'N/D' }}
                                 </p>
                             </div>
                         </div>
@@ -242,7 +254,7 @@
                 </table>
             </div>
         </div>
-        ```
+
 
     </div>
 
