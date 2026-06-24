@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Almacen\Pages;
 
+use App\Application\Almacen\Services\ObtenerUltimosMovimientosAlmacen;
 use App\Application\Almacen\UseCases\RegistrarEntradaStock\RegistrarEntradaStock as RegistrarEntradaStockUseCase;
 use App\Application\Almacen\UseCases\RegistrarEntradaStock\RegistrarEntradaStockDTO;
 use App\Application\Almacen\UseCases\RegistrarEntradaStock\RegistrarEntradaStockOut;
@@ -10,6 +11,7 @@ use App\Application\Producto\Services\BuscarProductosPorCriterio\BuscarProductoP
 use App\Application\Producto\Services\BuscarProductosPorCriterio\BuscarProductosPorCriterio;
 use App\Support\Traits\AlertasGlobales;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
@@ -41,6 +43,11 @@ class RegistrarEntradaStock extends Component
     public ?int $productoId;
 
 
+    #[Computed]
+    public function ultimosMovimientos()
+    {
+        return app(ObtenerUltimosMovimientosAlmacen::class)->ejecutar('entrada');
+    }
 
 
     public function render()
