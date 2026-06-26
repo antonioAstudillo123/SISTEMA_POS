@@ -6,6 +6,7 @@ use App\Application\Almacen\DTOs\RegistrarMovimientoAlmacenDTO;
 use App\Application\Almacen\Services\MovimientoAlmacenTransactionService;
 use App\Application\Producto\Repositories\ProductoRepository;
 use App\Models\Producto;
+use Exception;
 use Illuminate\Support\Str;
 use Throwable;
 
@@ -15,7 +16,7 @@ class RegistrarEntradaStock
 
     public function __construct(
         private ProductoRepository $productoRepository,
-        public MovimientoAlmacenTransactionService $registrarMovimientoAlmacenService
+        private MovimientoAlmacenTransactionService $registrarMovimientoAlmacenService
     ) {}
 
 
@@ -45,6 +46,10 @@ class RegistrarEntradaStock
         try {
             $movimientoDTO  = $this->formatearDataMovimiento($in, $producto, $stockNuevo);
             $resultado = $this->registrarMovimientoAlmacenService->ejecutar($movimientoDTO);
+
+            if (is_null($resultado)) {
+                throw new Exception('No se pudo registrar la entrada');
+            }
         } catch (Throwable  $e) {
             return new RegistrarEntradaStockOut(RegistrarEntradaStockStatus::ERROR_REGISTRAR_ENTRADA, config('almacen.entradas.error_registrar'), null);
         }

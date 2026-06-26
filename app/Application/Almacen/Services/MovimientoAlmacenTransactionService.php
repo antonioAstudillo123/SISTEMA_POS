@@ -16,7 +16,7 @@ class MovimientoAlmacenTransactionService
 
 
 
-    public function ejecutar(RegistrarMovimientoAlmacenDTO $in): array
+    public function ejecutar(RegistrarMovimientoAlmacenDTO $in): ?array
     {
         return DB::transaction(function () use ($in) {
             $dataProducto = ['stock' => $in->stock_nuevo];
@@ -37,7 +37,7 @@ class MovimientoAlmacenTransactionService
             $movimientoRegistrado = $this->movimientosRepository->registrarMovimiento($dataMovimiento);
 
 
-            return ['movimientoRegistrado' => $movimientoRegistrado];
+            return [$movimientoRegistrado];
         });
     }
 }
