@@ -9,7 +9,6 @@ use App\Application\Almacen\UseCases\RegistrarEntradaStock\RegistrarEntradaStock
 use App\Models\User;
 use App\Support\Traits\CrearProductos;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Mockery\MockInterface;
 use Tests\TestCase;
 
 class RegistrarEntradaStockTest extends TestCase
