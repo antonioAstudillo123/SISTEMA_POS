@@ -1,58 +1,190 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# POS - Sistema de Punto de Venta e Inventario
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistema de Punto de Venta (POS) desarrollado como proyecto de portafolio, enfocado en la gestión de inventario, ventas y procesos administrativos para pequeñas y medianas empresas (PyMEs).
 
-## About Laravel
+> ⚠️ Proyecto en desarrollo. La funcionalidad y documentación continúan evolucionando.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🚀 Características
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 📦 Gestión de Inventario
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+* Registro de entradas de inventario.
+* Registro de salidas de inventario.
+* Ajustes de inventario mediante conteos físicos.
+* Historial de movimientos.
+* Alertas de stock bajo.
+* Consulta de inventario actual.
 
-## Learning Laravel
+### 🛒 Gestión de Ventas
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+* Registro de ventas.
+* Gestión de pedidos.
+* Consulta de historial de ventas.
+* Actualización automática de inventario.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 👥 Administración
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+* Gestión de usuarios.
+* Gestión de roles y permisos.
+* Protección de rutas mediante permisos.
+* Bitácora de actividades administrativas.
 
-## Agentic Development
+### 📊 Reportes y Estadísticas
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+* Reportes de ventas.
+* Reportes de inventario.
+* Indicadores y métricas operativas.
+
+---
+
+## 🏗️ Arquitectura
+
+El proyecto sigue una arquitectura basada en:
+
+* Casos de Uso (Use Cases)
+* DTOs (Data Transfer Objects)
+* Servicios de Dominio
+* Repositorios
+* Principios SOLID
+* Responsabilidades separadas por capas
+
+---
+
+## 🛠️ Tecnologías Utilizadas
+
+### Backend
+
+* PHP 8.x
+* Laravel 12
+* MySQL
+
+### Frontend
+
+* Livewire
+* Alpine.js
+* Tailwind CSS
+* TallStackUI
+
+### Herramientas
+
+* PHPUnit / Pest
+* Git
+* Composer
+* NPM
+
+---
+
+## 📂 Módulos del Sistema
+
+| Módulo              | Estado           |
+| ------------------- | ---------------- |
+| Inventario          | 🚧 En desarrollo |
+| Ventas              | 🚧 En desarrollo |
+| Reportes            | 🚧 En desarrollo |
+| Usuarios y Permisos | 🚧 En desarrollo |
+
+---
+
+## ⚙️ Instalación
+
+Clonar el repositorio:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/tu-usuario/tu-repositorio.git
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Entrar al proyecto:
 
-## Contributing
+```bash
+cd nombre-del-proyecto
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Instalar dependencias:
 
-## Code of Conduct
+```bash
+composer install
+npm install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Crear el archivo de entorno:
 
-## Security Vulnerabilities
+```bash
+cp .env.example .env
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Generar la llave de la aplicación:
 
-## License
+```bash
+php artisan key:generate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Configurar las variables de entorno y ejecutar las migraciones:
+
+```bash
+php artisan migrate --seed
+```
+
+Compilar assets:
+
+```bash
+npm run dev
+```
+
+Levantar el servidor:
+
+```bash
+php artisan serve
+```
+
+---
+
+## 🧪 Ejecutar pruebas
+
+```bash
+php artisan test
+```
+
+o
+
+```bash
+php artisan test --filter NombreDelTest
+```
+
+---
+
+## 📸 Capturas
+
+> Próximamente.
+
+---
+
+## 🎯 Objetivos del Proyecto
+
+* Aplicar buenas prácticas de desarrollo.
+* Simular procesos reales de una PyME.
+* Fortalecer conocimientos en Laravel y arquitectura de software.
+* Construir un proyecto de portafolio orientado al desarrollo backend.
+
+---
+
+## 📌 Estado Actual
+
+Actualmente el proyecto se encuentra en su primera versión (v1) y continúa en desarrollo.
+
+Las próximas funcionalidades incluyen:
+
+* Finalización del módulo de reportes.
+* Mejoras en permisos y seguridad.
+* Optimización de la experiencia de usuario.
+* Despliegue en producción.
+
+---
+
+## 👨‍💻 Autor
+
+**Antonio Astudillo**
+
+Desarrollador Backend enfocado en PHP, Laravel y MySQL.
+
+LinkedIn: Próximamente
+Portafolio: Próximamente
