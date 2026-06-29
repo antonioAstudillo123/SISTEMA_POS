@@ -19,7 +19,7 @@ class AjusteInventario extends Component
     use AlertasGlobales;
 
     #[Locked]
-    public ?int $productoId;
+    public ?int $productoId = null;
 
     #[Validate('required', message: 'Debe seleccionar un producto.')]
     public ?string $productoSeleccionado;
@@ -87,7 +87,7 @@ class AjusteInventario extends Component
 
     public function limpiarData()
     {
-        $this->reset(['productoSeleccionado', 'motivoAjuste', 'stockFisico', 'nombreProducto', 'stockActual', 'stockFinal', 'diferencia', 'observaciones', 'tipoMovimiento']);
+        $this->reset(['productoSeleccionado', 'motivoAjuste', 'stockFisico', 'nombreProducto', 'stockActual', 'stockFinal', 'diferencia', 'observaciones', 'tipoMovimiento', 'productoId']);
     }
 
 
@@ -100,6 +100,9 @@ class AjusteInventario extends Component
             case AjusteInventarioStatus::SUCCESS:
                 $this->alertSuccess('Buen trabajo!', $out->mensaje);
                 $this->limpiarData();
+                break;
+            case AjusteInventarioStatus::AJUSTE_SIN_DIFERENCIAS:
+                $this->alertInfo('Sin cambios', $out->mensaje);
                 break;
             default:
                 $this->alertError($out->mensaje);

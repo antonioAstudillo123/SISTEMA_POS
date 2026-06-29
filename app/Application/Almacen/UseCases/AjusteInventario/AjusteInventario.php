@@ -5,7 +5,6 @@ namespace App\Application\Almacen\UseCases\AjusteInventario;
 use App\Application\Almacen\DTOs\RegistrarMovimientoAlmacenDTO;
 use App\Application\Almacen\Services\MovimientoAlmacenTransactionService;
 use App\Application\Producto\Repositories\ProductoRepository;
-use App\Models\Producto;
 use Exception;
 use Illuminate\Support\Str;
 use Throwable;
@@ -37,6 +36,11 @@ class AjusteInventario
         if (is_null($producto)) {
             return new AjusteInventarioOut(AjusteInventarioStatus::PRODUCTO_NO_ENCONTRADO, config('almacen.ajustes.producto_no_encontrado'), null);
         }
+
+        if ($in->conteoFisico === $producto->stock) {
+            return new AjusteInventarioOut(AjusteInventarioStatus::AJUSTE_SIN_DIFERENCIAS, config('almacen.ajustes.sin_diferencias'), null);
+        }
+
 
         try {
             $diferencia =  $in->conteoFisico -  $producto->stock;
