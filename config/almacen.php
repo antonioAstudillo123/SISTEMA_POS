@@ -41,7 +41,7 @@ return [
 
         'motivo_invalido' => 'El motivo de ajuste seleccionado no es válido.',
 
-        'stock_insuficiente' => 'El ajuste no puede realizarse porque el stock es insuficiente.',
+        'sin_diferencias' => 'El stock físico coincide con el stock registrado. No fue necesario realizar un ajuste.',
 
         'stock_negativo' => 'El ajuste generaría un stock negativo.',
 

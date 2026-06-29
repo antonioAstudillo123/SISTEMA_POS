@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::table('movimientos_inventarios', function (Blueprint $table) {
             $table->enum('tipo', ['ENTRADA', 'SALIDA', 'AJUSTE']);
             $table->string('motivo');
-            $table->unsignedInteger('cantidad');
+            $table->integer('cantidad');
             $table->unsignedBigInteger('stock_anterior');
             $table->unsignedBigInteger('stock_nuevo');
             $table->text('observacion')->nullable();

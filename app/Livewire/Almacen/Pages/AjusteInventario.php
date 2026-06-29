@@ -2,14 +2,21 @@
 
 namespace App\Livewire\Almacen\Pages;
 
+use App\Application\Almacen\UseCases\AjusteInventario\AjusteInventario as AjusteInventarioUseCase;
+use App\Application\Almacen\UseCases\AjusteInventario\AjusteInventarioIn;
+use App\Application\Almacen\UseCases\AjusteInventario\AjusteInventarioOut;
+use App\Application\Almacen\UseCases\AjusteInventario\AjusteInventarioStatus;
 use App\Application\Producto\Services\BuscarProductosPorCriterio\BuscarProductoPorId;
 use App\Application\Producto\Services\BuscarProductosPorCriterio\BuscarProductosPorCriterio;
+use App\Support\Traits\AlertasGlobales;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 
 class AjusteInventario extends Component
 {
+    use AlertasGlobales;
 
     #[Locked]
     public ?int $productoId;
@@ -70,7 +77,11 @@ class AjusteInventario extends Component
     {
         $this->validate();
 
-        dump('Si pasa');
+        $in = new AjusteInventarioIn($this->productoId, Auth::user()->id, $this->stockFisico, $this->motivoAjuste, $this->observaciones);
+
+        $out = app(AjusteInventarioUseCase::class)->ejecutar($in);
+
+        $this->gestionarSalidaAjusteInventario($out);
     }
 
 
@@ -80,6 +91,22 @@ class AjusteInventario extends Component
     }
 
 
+    public function accionConfirmada() {}
+
+
+    private function gestionarSalidaAjusteInventario(AjusteInventarioOut $out)
+    {
+        switch ($out->tipoSalida) {
+            case AjusteInventarioStatus::SUCCESS:
+                $this->alertSuccess('Buen trabajo!', $out->mensaje);
+                $this->limpiarData();
+                break;
+            default:
+                $this->alertError($out->mensaje);
+                break;
+        }
+    }
+
 
     private function calcularDiferencia()
     {
@@ -87,7 +114,7 @@ class AjusteInventario extends Component
             return;
         }
 
-        $this->diferencia = $this->stockActual - $this->stockFisico;
+        $this->diferencia =  $this->stockFisico - $this->stockActual;
         $this->stockFinal = $this->stockFisico;
 
         if ($this->stockFisico > $this->stockActual) {

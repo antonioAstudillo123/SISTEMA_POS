@@ -128,6 +128,7 @@
                                 Observaciones <span class="text-slate-400 font-normal">(opcional)</span>
                             </label>
                             <textarea rows="4" placeholder="Ejemplo: Diferencia detectada durante conteo físico del almacén..."
+                                wire:model='observaciones'
                                 class="w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100"></textarea>
                         </div>
 
