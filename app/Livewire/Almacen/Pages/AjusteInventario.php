@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Almacen\Pages;
 
+use App\Application\Almacen\Services\ObtenerUltimosMovimientosAlmacen;
 use App\Application\Almacen\UseCases\AjusteInventario\AjusteInventario as AjusteInventarioUseCase;
 use App\Application\Almacen\UseCases\AjusteInventario\AjusteInventarioIn;
 use App\Application\Almacen\UseCases\AjusteInventario\AjusteInventarioOut;
@@ -10,6 +11,7 @@ use App\Application\Producto\Services\BuscarProductosPorCriterio\BuscarProductoP
 use App\Application\Producto\Services\BuscarProductosPorCriterio\BuscarProductosPorCriterio;
 use App\Support\Traits\AlertasGlobales;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
@@ -41,6 +43,14 @@ class AjusteInventario extends Component
     public function render()
     {
         return view('livewire.almacen.pages.ajuste-inventario');
+    }
+
+
+
+    #[Computed]
+    public function ultimosMovimientos()
+    {
+        return app(ObtenerUltimosMovimientosAlmacen::class)->ejecutar('ajuste');
     }
 
 

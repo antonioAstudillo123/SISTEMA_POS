@@ -283,59 +283,34 @@
                     </thead>
 
                     <tbody class="divide-y divide-slate-200 bg-white">
-                        <tr>
-                            <td class="px-6 py-4 text-sm text-slate-500">
-                                4 seconds ago
-                            </td>
-                            <td class="px-6 py-4 text-sm font-medium text-slate-900">
-                                Pan para Hot Dog (8 piezas)
-                            </td>
-                            <td class="px-6 py-4">
-                                <span
-                                    class="inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
-                                    CONTEO_FISICO
-                                </span>
-                            </td>
-                            <td class="px-6 py-4 text-sm text-slate-700">
-                                15
-                            </td>
-                            <td class="px-6 py-4 text-sm text-slate-700">
-                                13
-                            </td>
-                            <td class="px-6 py-4 text-sm font-semibold text-red-600">
-                                -2
-                            </td>
-                            <td class="px-6 py-4 text-sm font-semibold text-slate-900">
-                                13
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td class="px-6 py-4 text-sm text-slate-500">
-                                1 day ago
-                            </td>
-                            <td class="px-6 py-4 text-sm font-medium text-slate-900">
-                                Zanahoria Baby (Bolsa)
-                            </td>
-                            <td class="px-6 py-4">
-                                <span
-                                    class="inline-flex rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-700">
-                                    ERROR_CAPTURA
-                                </span>
-                            </td>
-                            <td class="px-6 py-4 text-sm text-slate-700">
-                                7
-                            </td>
-                            <td class="px-6 py-4 text-sm text-slate-700">
-                                9
-                            </td>
-                            <td class="px-6 py-4 text-sm font-semibold text-emerald-600">
-                                +2
-                            </td>
-                            <td class="px-6 py-4 text-sm font-semibold text-slate-900">
-                                9
-                            </td>
-                        </tr>
+                        @foreach ($this->ultimosMovimientos as $movimiento)
+                            <tr>
+                                <td class="px-6 py-4 text-sm text-gray-500">
+                                    {{ $movimiento->created_at->diffForHumans() }}
+                                </td>
+                                <td class="px-6 py-4 text-sm font-medium text-gray-900">
+                                    {{ $movimiento->producto->nombre }}
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span
+                                        class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
+                                        {{ $movimiento->motivo }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-sm font-semibold text-gray-900">
+                                    {{ $movimiento->stock_anterior }}
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-500">
+                                    {{ $movimiento->stock_nuevo }}
+                                </td>
+                                <td class="px-6 py-4 text-sm font-semibold text-gray-900">
+                                    {{ $movimiento->cantidad }}
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-500">
+                                    {{ $movimiento->stock_nuevo }}
+                                </td>
+                            </tr>
+                        @endforeach
                     </tbody>
                 </table>
             </div>
