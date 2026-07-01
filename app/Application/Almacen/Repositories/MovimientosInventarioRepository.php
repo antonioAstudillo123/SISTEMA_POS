@@ -3,6 +3,7 @@
 namespace App\Application\Almacen\Repositories;
 
 use App\Models\MovimientoInventario;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Str;
 
@@ -17,14 +18,14 @@ class MovimientosInventarioRepository
     }
 
 
-    public function obtenerUltimosMovimientosPorTipo(string $tipo, int $cantidad): Collection
+    public function obtenerUltimosMovimientosPorTipo(string $tipo, int $cantidad = 5): Collection
     {
-        return $this->modelo->query()->latest()->take(10)->where('tipo', Str::upper($tipo))->with('producto')->get();
+        return $this->queryBase()->latest()->take($cantidad)->where('tipo', Str::upper($tipo))->with('producto')->get();
+    }
+
+
+    public function queryBase(): Builder
+    {
+        return $this->modelo->query();
     }
 }
-
-
-/**
- * 
- * Producto::latest()->take(10)->get();
- */

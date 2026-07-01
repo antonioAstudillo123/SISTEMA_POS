@@ -48,35 +48,48 @@
 
         <!-- Filters -->
         <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div class="grid gap-3 md:grid-cols-3">
-                <div>
-                    <label class="mb-1.5 block text-sm font-medium text-slate-700">
-                        Tipo
-                    </label>
-                    <select
-                        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-700 outline-none transition focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10">
-                        <option>Todos</option>
-                        <option>Entrada</option>
-                        <option>Salida</option>
-                        <option>Ajuste</option>
-                    </select>
+            <div class="flex flex-col gap-4 lg:flex-row lg:items-end">
+                <div class="grid flex-1 gap-3 md:grid-cols-3">
+                    <div>
+                        <label class="mb-1.5 block text-sm font-medium text-slate-700">
+                            Tipo
+                        </label>
+                        <select wire:model.live='tipoMovimiento'
+                            class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-700 outline-none transition focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10">
+                            <option value="todos">Todos</option>
+                            <option value="entrada">Entrada</option>
+                            <option value="salida">Salida</option>
+                            <option value="ajuste">Ajuste</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="mb-1.5 block text-sm font-medium text-slate-700">
+                            Desde
+                        </label>
+                        <input type="date" wire:model.live='fechaInicio'
+                            class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-700 outline-none transition focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10">
+                    </div>
+
+                    <div>
+                        <label class="mb-1.5 block text-sm font-medium text-slate-700">
+                            Hasta
+                        </label>
+                        <input type="date" wire:model.live='fechaFin'
+                            class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-700 outline-none transition focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10">
+                    </div>
                 </div>
 
-                <div>
-                    <label class="mb-1.5 block text-sm font-medium text-slate-700">
-                        Desde
-                    </label>
-                    <input type="date"
-                        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-700 outline-none transition focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10">
-                </div>
+                <button wire:click="limpiarFiltros" type="button"
+                    class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:border-slate-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
 
-                <div>
-                    <label class="mb-1.5 block text-sm font-medium text-slate-700">
-                        Hasta
-                    </label>
-                    <input type="date"
-                        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-700 outline-none transition focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10">
-                </div>
+                    Limpiar filtros
+                </button>
             </div>
         </div>
 
@@ -127,134 +140,96 @@
                     </thead>
 
                     <tbody class="divide-y divide-slate-100 bg-white">
-                        <tr class="transition hover:bg-slate-50">
-                            <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
-                                01 Jul 2026, 10:24 AM
-                            </td>
+                        @forelse ($this->movimientos as $movimiento)
+                            <tr class="transition hover:bg-slate-50">
+                                <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
+                                    {{ $movimiento->created_at->format('d M Y, h:i A') }}
+                                </td>
 
-                            <td class="px-6 py-4">
-                                <div>
-                                    <p class="text-sm font-semibold text-slate-900">
-                                        Coca-Cola 600ml
-                                    </p>
-                                    <p class="text-xs text-slate-500">
-                                        SKU: COC-600
-                                    </p>
-                                </div>
-                            </td>
+                                <td class="px-6 py-4">
+                                    <div>
+                                        <p class="text-sm font-semibold text-slate-900">
+                                            {{ $movimiento->producto->nombre }}
+                                        </p>
+                                        <p class="text-xs text-slate-500">
+                                            SKU: {{ $movimiento->producto->sku }}
+                                        </p>
+                                    </div>
+                                </td>
 
-                            <td class="px-6 py-4">
-                                <span
-                                    class="inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-                                    Entrada
-                                </span>
-                            </td>
+                                <td class="px-6 py-4">
+                                    @if ($movimiento->tipo === 'ENTRADA')
+                                        <span
+                                            class="inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+                                            Entrada
+                                        </span>
+                                    @elseif ($movimiento->tipo === 'SALIDA')
+                                        <span
+                                            class="inline-flex rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700">
+                                            Salida
+                                        </span>
+                                    @else
+                                        <span
+                                            class="inline-flex rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700">
+                                            Ajuste
+                                        </span>
+                                    @endif
+                                </td>
 
-                            <td class="whitespace-nowrap px-6 py-4 text-sm font-semibold text-emerald-600">
-                                +24
-                            </td>
+                                <td
+                                    class="whitespace-nowrap px-6 py-4 text-sm font-semibold
+                                    @if ($movimiento->tipo === 'ENTRADA') text-emerald-600
+                                    @elseif ($movimiento->tipo === 'SALIDA') text-rose-600
+                                    @else text-amber-600 @endif">
+                                    @if ($movimiento->tipo === 'ENTRADA')
+                                        +{{ $movimiento->cantidad }}
+                                    @elseif ($movimiento->tipo === 'SALIDA')
+                                        -{{ $movimiento->cantidad }}
+                                    @else
+                                        {{ $movimiento->cantidad }}
+                                    @endif
+                                </td>
 
-                            <td class="px-6 py-4 text-sm text-slate-600">
-                                Compra a proveedor
-                            </td>
+                                <td class="px-6 py-4 text-sm text-slate-600">
+                                    {{ $movimiento->motivo }}
+                                </td>
 
-                            <td class="px-6 py-4 text-sm text-slate-600">
-                                Antonio Astudillo
-                            </td>
+                                <td class="px-6 py-4 text-sm text-slate-600">
+                                    {{ $movimiento->usuario->name }}
+                                </td>
 
-                            <td class="px-6 py-4 text-right">
-                                <button
-                                    class="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100">
-                                    Ver detalle
-                                </button>
-                            </td>
-                        </tr>
+                                <td class="px-6 py-4 text-right">
+                                    <button
+                                        class="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100">
+                                        Ver detalle
+                                    </button>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="7" class="px-6 py-16">
+                                    <div class="flex flex-col items-center justify-center text-center">
+                                        <div
+                                            class="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-slate-100">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-slate-400"
+                                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                                    d="M9 17v-2m3 2v-4m3 4v-6m3 8H6a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2z" />
+                                            </svg>
+                                        </div>
 
-                        <tr class="transition hover:bg-slate-50">
-                            <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
-                                01 Jul 2026, 11:08 AM
-                            </td>
+                                        <h3 class="text-sm font-semibold text-slate-900">
+                                            No hay movimientos registrados
+                                        </h3>
 
-                            <td class="px-6 py-4">
-                                <div>
-                                    <p class="text-sm font-semibold text-slate-900">
-                                        Sabritas Original
-                                    </p>
-                                    <p class="text-xs text-slate-500">
-                                        SKU: SAB-ORI
-                                    </p>
-                                </div>
-                            </td>
-
-                            <td class="px-6 py-4">
-                                <span
-                                    class="inline-flex rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700">
-                                    Salida
-                                </span>
-                            </td>
-
-                            <td class="whitespace-nowrap px-6 py-4 text-sm font-semibold text-rose-600">
-                                -5
-                            </td>
-
-                            <td class="px-6 py-4 text-sm text-slate-600">
-                                Venta registrada
-                            </td>
-
-                            <td class="px-6 py-4 text-sm text-slate-600">
-                                Cajero principal
-                            </td>
-
-                            <td class="px-6 py-4 text-right">
-                                <button
-                                    class="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100">
-                                    Ver detalle
-                                </button>
-                            </td>
-                        </tr>
-
-                        <tr class="transition hover:bg-slate-50">
-                            <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
-                                01 Jul 2026, 12:16 PM
-                            </td>
-
-                            <td class="px-6 py-4">
-                                <div>
-                                    <p class="text-sm font-semibold text-slate-900">
-                                        Galletas Emperador
-                                    </p>
-                                    <p class="text-xs text-slate-500">
-                                        SKU: GAL-EMP
-                                    </p>
-                                </div>
-                            </td>
-
-                            <td class="px-6 py-4">
-                                <span
-                                    class="inline-flex rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700">
-                                    Ajuste
-                                </span>
-                            </td>
-
-                            <td class="whitespace-nowrap px-6 py-4 text-sm font-semibold text-amber-600">
-                                -2
-                            </td>
-
-                            <td class="px-6 py-4 text-sm text-slate-600">
-                                Diferencia por conteo físico
-                            </td>
-
-                            <td class="px-6 py-4 text-sm text-slate-600">
-                                Encargado almacén
-                            </td>
-
-                            <td class="px-6 py-4 text-right">
-                                <button
-                                    class="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100">
-                                    Ver detalle
-                                </button>
-                            </td>
-                        </tr>
+                                        <p class="mt-2 max-w-sm text-sm text-slate-500">
+                                            Los movimientos de inventario aparecerán aquí conforme se
+                                            registren entradas, salidas y ajustes.
+                                        </p>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforelse
                     </tbody>
                 </table>
             </div>
@@ -262,31 +237,9 @@
             <!-- Pagination -->
             <div
                 class="flex flex-col gap-3 border-t border-slate-200 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
-                <p class="text-sm text-slate-500">
-                    Mostrando 1-10 de 248 movimientos
-                </p>
 
-                <div class="flex items-center gap-2">
-                    <button
-                        class="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50">
-                        Anterior
-                    </button>
-                    <button class="rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white">
-                        1
-                    </button>
-                    <button
-                        class="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50">
-                        2
-                    </button>
-                    <button
-                        class="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50">
-                        3
-                    </button>
-                    <button
-                        class="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50">
-                        Siguiente
-                    </button>
-                </div>
+
+                {{ $this->movimientos->links('vendor.livewire.paginador-pos') }}
             </div>
         </div>
     </section>

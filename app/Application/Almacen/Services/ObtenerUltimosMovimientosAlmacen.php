@@ -9,7 +9,7 @@ class ObtenerUltimosMovimientosAlmacen
     public function __construct(private MovimientosInventarioRepository $movimientosRepository) {}
 
 
-    public function ejecutar(string $tipoMovimiento, int $registros = 10)
+    public function ejecutar(string $tipoMovimiento, int $registros = 5)
     {
         return $this->movimientosRepository->obtenerUltimosMovimientosPorTipo($tipoMovimiento, $registros);
     }

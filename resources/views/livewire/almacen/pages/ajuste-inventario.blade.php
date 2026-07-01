@@ -283,34 +283,65 @@
                     </thead>
 
                     <tbody class="divide-y divide-slate-200 bg-white">
-                        @foreach ($this->ultimosMovimientos as $movimiento)
+                        @forelse ($this->ultimosMovimientos as $movimiento)
                             <tr>
                                 <td class="px-6 py-4 text-sm text-gray-500">
                                     {{ $movimiento->created_at->diffForHumans() }}
                                 </td>
+
                                 <td class="px-6 py-4 text-sm font-medium text-gray-900">
                                     {{ $movimiento->producto->nombre }}
                                 </td>
+
                                 <td class="px-6 py-4">
                                     <span
                                         class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
                                         {{ $movimiento->motivo }}
                                     </span>
                                 </td>
+
                                 <td class="px-6 py-4 text-sm font-semibold text-gray-900">
                                     {{ $movimiento->stock_anterior }}
                                 </td>
+
                                 <td class="px-6 py-4 text-sm text-gray-500">
                                     {{ $movimiento->stock_nuevo }}
                                 </td>
+
                                 <td class="px-6 py-4 text-sm font-semibold text-gray-900">
                                     {{ $movimiento->cantidad }}
                                 </td>
+
                                 <td class="px-6 py-4 text-sm text-gray-500">
                                     {{ $movimiento->stock_nuevo }}
                                 </td>
                             </tr>
-                        @endforeach
+                        @empty
+                            <tr>
+                                <td colspan="7" class="px-6 py-16">
+                                    <div class="flex flex-col items-center justify-center text-center">
+                                        <div
+                                            class="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-slate-100">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-slate-400"
+                                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    stroke-width="1.5"
+                                                    d="M9 17v-2m3 2v-4m3 4v-6m3 8H6a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2z" />
+                                            </svg>
+                                        </div>
+
+                                        <h3 class="text-sm font-semibold text-slate-900">
+                                            No hay ajustes de inventario registrados
+                                        </h3>
+
+                                        <p class="mt-2 max-w-sm text-sm text-slate-500">
+                                            Los movimientos de ajuste que realices para corregir diferencias
+                                            de inventario aparecerán en esta sección.
+                                        </p>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforelse
                     </tbody>
                 </table>
             </div>
