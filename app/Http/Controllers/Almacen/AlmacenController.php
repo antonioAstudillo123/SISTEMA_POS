@@ -23,4 +23,10 @@ class AlmacenController extends Controller
     {
         return view('almacen.pages.ajuste-inventario');
     }
+
+
+    public function historialMovimientos()
+    {
+        return view('almacen.pages.historial-movimientos');
+    }
 }

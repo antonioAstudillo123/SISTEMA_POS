@@ -77,7 +77,7 @@
                                 <x-dropdown-link :href="route('almacen.ajusteInventario')">
                                     Ajustes de inventario
                                 </x-dropdown-link>
-                                <x-dropdown-link>
+                                <x-dropdown-link :href="route('almacen.historialMovimientos')">
                                     Historial de movimientos
                                 </x-dropdown-link>
                                 <x-dropdown-link>
@@ -225,7 +225,7 @@
             <x-responsive-nav-link :href="route('almacen.inventarioActual')">Inventario actual</x-responsive-nav-link>
             <x-responsive-nav-link :href="route('almacen.entradasStock')">Entradas de stock</x-responsive-nav-link>
             <x-responsive-nav-link :href="route('almacen.ajusteInventario')">Ajustes de inventario</x-responsive-nav-link>
-            <x-responsive-nav-link>Historial de movimientos</x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('almacen.historialMovimientos')">Historial de movimientos</x-responsive-nav-link>
             <x-responsive-nav-link>Stock bajo</x-responsive-nav-link>
 
             <div class="px-4 pt-4 pb-1 text-xs font-semibold text-gray-400 uppercase">
@@ -239,7 +239,6 @@
             <x-responsive-nav-link :href="route('cajas.aperturar')">Apertura de caja</x-responsive-nav-link>
             <x-responsive-nav-link :href="route('cajas.cerrar')">Corte de caja</x-responsive-nav-link>
             <x-responsive-nav-link :href="route('cajas.historial.cortes')">Historial de cortes</x-responsive-nav-link>
-
             <x-responsive-nav-link :active="request()->routeIs('reportes.*')">
                 Reportes
             </x-responsive-nav-link>
