@@ -18,7 +18,7 @@ class MovimientosInventarioRepository
     }
 
 
-    public function obtenerUltimosMovimientosPorTipo(string $tipo, int $cantidad = 5): Collection
+    public function obtenerUltimosMovimientosPorTipo(string $tipo, int $cantidad): Collection
     {
         return $this->queryBase()->latest()->take($cantidad)->where('tipo', Str::upper($tipo))->with('producto')->get();
     }

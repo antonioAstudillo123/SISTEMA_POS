@@ -3,10 +3,12 @@
 namespace App\Livewire\Almacen\Pages;
 
 use App\Application\Almacen\Services\ObtenerMetricaHistorialMovimientos;
-use App\Application\Almacen\Services\ObtenerMovimientosPaginadosService;
+use App\Application\Almacen\Services\ObtenerMovimientosService;
+use App\Exports\MovimientosInventarioExport;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 use Livewire\WithPagination;
+use Maatwebsite\Excel\Facades\Excel;
 
 class HistorialMovimientos extends Component
 {
@@ -25,7 +27,7 @@ class HistorialMovimientos extends Component
     #[Computed]
     public function movimientos()
     {
-        return app(ObtenerMovimientosPaginadosService::class)->ejecutar($this->fechaInicio, $this->fechaFin, $this->tipoMovimiento, 4);
+        return app(ObtenerMovimientosService::class)->ejecutar($this->fechaInicio, $this->fechaFin, $this->tipoMovimiento, 4)->paginate(10);
     }
 
 
@@ -58,5 +60,18 @@ class HistorialMovimientos extends Component
     public function updatedFechaFin()
     {
         $this->resetPage();
+    }
+
+
+    public function exportarHistorial()
+    {
+        return Excel::download(
+            new MovimientosInventarioExport(
+                $this->fechaInicio,
+                $this->fechaFin,
+                $this->tipoMovimiento
+            ),
+            'historial-movimientos.xlsx'
+        );
     }
 }

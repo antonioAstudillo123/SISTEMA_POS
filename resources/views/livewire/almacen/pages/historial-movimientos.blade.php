@@ -13,7 +13,7 @@
                 </p>
             </div>
 
-            <button
+            <button wire:click='exportarHistorial'
                 class="inline-flex items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800">
                 Exportar historial
             </button>
