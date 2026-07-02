@@ -1,4 +1,30 @@
 <div>
+    <div wire:loading.flex wire:click.="exportarHistorial"
+        class="fixed inset-0 z-50 items-center justify-center bg-slate-900/60 backdrop-blur-sm">
+        <div class="flex flex-col items-center rounded-2xl bg-white px-8 py-6 shadow-2xl">
+            <!-- Spinner -->
+            <svg class="h-12 w-12 animate-spin text-slate-900" xmlns="http://www.w3.org/2000/svg" fill="none"
+                viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                </circle>
+
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+
+            <h3 class="mt-4 text-lg font-semibold text-slate-900">
+                Generando reporte...
+            </h3>
+
+            <p class="mt-1 text-sm text-slate-500">
+                Estamos preparando el archivo de Excel.
+            </p>
+        </div>
+    </div>
+
+
+
+
+
     <section class="space-y-6 p-5">
         <!-- Header -->
         <div
@@ -213,7 +239,8 @@
                                             class="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-slate-100">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-slate-400"
                                                 fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    stroke-width="1.5"
                                                     d="M9 17v-2m3 2v-4m3 4v-6m3 8H6a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2z" />
                                             </svg>
                                         </div>
