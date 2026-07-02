@@ -3,6 +3,7 @@
 namespace App\Livewire\Almacen\Pages;
 
 use App\Application\Almacen\Services\ObtenerMetricaHistorialMovimientos;
+use App\Application\Almacen\Services\ObtenerMovimientoPorIdService;
 use App\Application\Almacen\Services\ObtenerMovimientosService;
 use App\Exports\MovimientosInventarioExport;
 use Livewire\Attributes\Computed;
@@ -18,8 +19,27 @@ class HistorialMovimientos extends Component
     public ?string $fechaFin = null;
     public ?string $tipoMovimiento = 'todos';
 
+
+
+    public bool $vistaDetalleModal = false;
+    public string $tipoMovimientoM = '';
+    public string $cantidadM = '';
+    public  $fechaM = null;
+    public string $productoNombreM = '';
+    public string $skuM = '';
+    public string $stockAnteriorM = '';
+    public string $stockPosteriorM = '';
+    public string $movimientoM = '';
+    public string $motivoM = '';
+    public string $usuarioM = '';
+    public ?string $referenciaM = null;
+    public ?string $observacionesM = null;
+    public ?string $movimientoIdM = null;
+
+
     public function render()
     {
+
         return view('livewire.almacen.pages.historial-movimientos');
     }
 
@@ -73,5 +93,34 @@ class HistorialMovimientos extends Component
             ),
             'historial-movimientos.xlsx'
         );
+    }
+
+
+    public function verDetalle(int $id)
+    {
+        $this->vistaDetalleModal = true;
+
+
+        $movimiento = app(ObtenerMovimientoPorIdService::class)->ejecutar($id);
+
+        $this->tipoMovimientoM = $movimiento->tipo;
+        $this->cantidadM = $movimiento->cantidad;
+        $this->fechaM = $movimiento->created_at;
+        $this->productoNombreM = $movimiento->producto->nombre;
+        $this->skuM = $movimiento->producto->sku;
+        $this->stockAnteriorM = $movimiento->stock_anterior;
+        $this->stockPosteriorM = $movimiento->stock_nuevo;
+        $this->movimientoM = $movimiento->cantidad;
+        $this->motivoM = $movimiento->motivo;
+        $this->usuarioM = $movimiento->usuario->name;
+        $this->referenciaM = $movimiento->venta->folio ?? 'N/D';
+        $this->observacionesM = $movimiento->observacion;
+        $this->movimientoIdM = $movimiento->id;
+    }
+
+
+    public function cerrarVerDetalle()
+    {
+        $this->vistaDetalleModal = false;
     }
 }

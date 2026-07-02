@@ -21,10 +21,6 @@
         </div>
     </div>
 
-
-
-
-
     <section class="space-y-6 p-5">
         <!-- Header -->
         <div
@@ -225,7 +221,7 @@
                                 </td>
 
                                 <td class="px-6 py-4 text-right">
-                                    <button
+                                    <button wire:click="verDetalle({{ $movimiento->id }})"
                                         class="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100">
                                         Ver detalle
                                     </button>
@@ -270,4 +266,9 @@
             </div>
         </div>
     </section>
+
+    @if ($vistaDetalleModal)
+        @include('livewire.almacen.modals.ver-detalle-movimiento')
+    @endif
+
 </div>
