@@ -23,25 +23,25 @@
         <div class="grid gap-4 md:grid-cols-4">
             <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <p class="text-sm font-medium text-slate-500">Movimientos totales</p>
-                <p class="mt-3 text-3xl font-bold text-slate-900">248</p>
+                <p class="mt-3 text-3xl font-bold text-slate-900">{{ $this->metricas->movimientos_totales }} </p>
                 <p class="mt-2 text-xs text-slate-400">Registrados históricamente</p>
             </div>
 
             <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <p class="text-sm font-medium text-slate-500">Entradas</p>
-                <p class="mt-3 text-3xl font-bold text-emerald-600">126</p>
+                <p class="mt-3 text-3xl font-bold text-emerald-600">{{ $this->metricas->total_entradas }}</p>
                 <p class="mt-2 text-xs text-slate-400">Compras, devoluciones y ajustes</p>
             </div>
 
             <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <p class="text-sm font-medium text-slate-500">Salidas</p>
-                <p class="mt-3 text-3xl font-bold text-rose-600">98</p>
+                <p class="mt-3 text-3xl font-bold text-rose-600">{{ $this->metricas->total_salidas }}</p>
                 <p class="mt-2 text-xs text-slate-400">Ventas y retiros de stock</p>
             </div>
 
             <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <p class="text-sm font-medium text-slate-500">Ajustes</p>
-                <p class="mt-3 text-3xl font-bold text-amber-600">24</p>
+                <p class="mt-3 text-3xl font-bold text-amber-600">{{ $this->metricas->total_ajustes }}</p>
                 <p class="mt-2 text-xs text-slate-400">Correcciones de inventario</p>
             </div>
         </div>

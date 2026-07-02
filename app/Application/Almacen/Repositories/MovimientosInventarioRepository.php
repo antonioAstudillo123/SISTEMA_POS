@@ -28,4 +28,17 @@ class MovimientosInventarioRepository
     {
         return $this->modelo->query();
     }
+
+
+    public function obtenerResumenMovimientos(Builder $query)
+    {
+        return $query
+            ->selectRaw("
+        COUNT(*) AS movimientos_totales,
+        SUM(CASE WHEN tipo = 'AJUSTE' THEN 1 ELSE 0 END) AS total_ajustes,
+        SUM(CASE WHEN tipo = 'ENTRADA' THEN 1 ELSE 0 END) AS total_entradas,
+        SUM(CASE WHEN tipo = 'SALIDA' THEN 1 ELSE 0 END) AS total_salidas
+    ")
+            ->first();
+    }
 }
