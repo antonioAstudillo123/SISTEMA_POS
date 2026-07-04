@@ -2,6 +2,8 @@
 
 namespace App\Livewire\Reportes\Pages;
 
+use App\Application\Caja\Services\Reportes\ObtenerDiferenciaCaja;
+use App\Application\Caja\Services\Reportes\ObtenerVentasCajaActual;
 use App\Application\Venta\Services\Reportes\CalcularProductosVendidos;
 use App\Application\Venta\Services\Reportes\CalcularTicketPromedio;
 use App\Application\Venta\Services\Reportes\CalcularTotalVendido;
@@ -46,6 +48,21 @@ class Dashboard extends Component
     public function productosVendidos()
     {
         return app(CalcularProductosVendidos::class)->ejecutar($this->fechaInicio, $this->fechaFin);
+    }
+
+
+    #[Computed]
+    public function ventaCajaActual()
+    {
+        return app(ObtenerVentasCajaActual::class)->ejecutar();
+    }
+
+
+
+    #[Computed]
+    public function diferenciaCajas()
+    {
+        return app(ObtenerDiferenciaCaja::class)->ejecutar();
     }
 
 

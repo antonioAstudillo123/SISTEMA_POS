@@ -12,10 +12,22 @@ class CajaRepository
     public function __construct(private Caja $modelo) {}
 
 
+    public function queryBase()
+    {
+        return $this->modelo->query();
+    }
+
+
 
     public function obtenerCajaAbierta(): ?Caja
     {
         return  $this->modelo->where('estatus', 'ABIERTA')->first();
+    }
+
+
+    public function obtenerDiferenciaCajasCerradas()
+    {
+        return $this->queryBase()->where('estatus', 'CERRADA')->sum('diferencia');
     }
 
 
@@ -79,6 +91,24 @@ class CajaRepository
     }
 
 
+    public function obtenerCajaConUsuario(int $id)
+    {
+        return $this->modelo
+            ->with([
+                'usuarioApertura:id,name',
+                'usuarioCierre:id,name'
+            ])
+            ->find($id);
+    }
+
+
+
+    public function calcularTotalVentaCajaActual(Builder $query)
+    {
+        return $query->sum('v.total');
+    }
+
+
     private function filtrosFecha(Builder $query, ?string $fechaInicio, ?string $fechaFin)
     {
         $query->when($fechaInicio, function ($query) use ($fechaInicio) {
@@ -91,17 +121,5 @@ class CajaRepository
         });
 
         return $query;
-    }
-
-
-
-    public function obtenerCajaConUsuario(int $id)
-    {
-        return $this->modelo
-            ->with([
-                'usuarioApertura:id,name',
-                'usuarioCierre:id,name'
-            ])
-            ->find($id);
     }
 }

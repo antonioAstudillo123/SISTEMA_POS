@@ -65,14 +65,21 @@
                 </div>
 
                 <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-                    <p class="text-sm text-gray-500">Venta caja actual</p>
-                    <p class="mt-3 text-2xl font-bold text-gray-900">$320.00</p>
+                    <p class="text-sm text-gray-500">Ventas de la caja actual</p>
+                    <p class="mt-3 text-2xl font-bold text-gray-900">${{ format_money($this->ventaCajaActual) }}</p>
                     <p class="mt-2 text-xs text-gray-400">Total de la caja abierta</p>
                 </div>
 
                 <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
                     <p class="text-sm text-gray-500">Diferencia caja</p>
-                    <p class="mt-3 text-2xl font-bold text-green-600">$0.00</p>
+
+                    @if ($this->diferenciaCajas < 0)
+                        <p class="mt-3 text-2xl font-bold text-red-600">${{ format_money($this->diferenciaCajas) }}</p>
+                    @else
+                        <p class="mt-3 text-2xl font-bold text-green-600">${{ format_money($this->diferenciaCajas) }}
+                        </p>
+                    @endif
+
                     <p class="mt-2 text-xs text-gray-400">Cortes cerrados</p>
                 </div>
             </div>
