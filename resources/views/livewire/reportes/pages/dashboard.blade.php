@@ -24,7 +24,7 @@
                     </div>
 
                     <div class="flex items-end">
-                        <button wire:click='$refresh()'
+                        <button wire:click='aplicarFiltros'
                             class="w-full rounded-xl bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gray-800">
                             Filtrar
                         </button>
@@ -93,7 +93,7 @@
 
                     <div
                         class="flex h-80 items-center justify-center rounded-xl border border-dashed border-gray-300 bg-gray-50">
-                        <p class="text-sm text-gray-400">Aquí va la gráfica de ventas por día</p>
+                        <canvas id="ventasPorDiaChart"></canvas>
                     </div>
                 </div>
 
@@ -247,3 +247,72 @@
         </div>
     </div>
 </div>
+
+@assets
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+@endassets
+
+
+@script
+    <script>
+        let ventasPorDiaChart = null;
+
+        document.addEventListener('livewire:initialized', () => {
+            $wire.ventasPorDia().then(res => {
+                renderVentasPorDia(res);
+            });
+
+            $wire.on('actualizarVentasPorDia', event => {
+                renderVentasPorDia(event.ventas);
+            });
+        });
+
+        function renderVentasPorDia(res) {
+            const canvas = document.getElementById('ventasPorDiaChart');
+
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+
+            if (ventasPorDiaChart) {
+                ventasPorDiaChart.destroy();
+            }
+
+            const formateador = new Intl.DateTimeFormat('es-ES', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric'
+            });
+
+            const fechasHumanas = res.map(item => {
+                const fechaObjeto = new Date(item.fecha + 'T00:00:00');
+                return formateador.format(fechaObjeto);
+            });
+
+            const data = res.map(item => Number(item.total_vendido));
+
+            ventasPorDiaChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: fechasHumanas,
+                    datasets: [{
+                        label: 'Ventas',
+                        data: data,
+                        borderColor: '#4f46e5',
+                        backgroundColor: 'rgba(79,70,229,0.15)',
+                        fill: true,
+                        tension: 0.35,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        pointBackgroundColor: '#4f46e5',
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+        }
+    </script>
+@endscript

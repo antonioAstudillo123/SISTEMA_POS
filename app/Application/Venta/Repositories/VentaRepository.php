@@ -106,4 +106,16 @@ class VentaRepository
     {
         return $query->avg('total');
     }
+
+
+
+    public function ventasPorDia(Builder $query)
+    {
+        return $query
+            ->selectRaw('DATE(created_at) as fecha')
+            ->selectRaw('SUM(total) as total_vendido')
+            ->groupBy('fecha')
+            ->orderBy('fecha')
+            ->get();
+    }
 }

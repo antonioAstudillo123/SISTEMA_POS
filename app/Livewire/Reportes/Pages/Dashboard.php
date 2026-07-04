@@ -8,7 +8,9 @@ use App\Application\Venta\Services\Reportes\CalcularProductosVendidos;
 use App\Application\Venta\Services\Reportes\CalcularTicketPromedio;
 use App\Application\Venta\Services\Reportes\CalcularTotalVendido;
 use App\Application\Venta\Services\Reportes\CalcularVentasRealizadas;
+use App\Application\Venta\Services\Reportes\VentasPorDia;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 class Dashboard extends Component
@@ -69,6 +71,20 @@ class Dashboard extends Component
 
     public function limpiar()
     {
-        return $this->reset(['fechaInicio', 'fechaFin']);
+        $this->reset(['fechaInicio', 'fechaFin']);
+        $this->dispatch('actualizarVentasPorDia', ventas: $this->ventasPorDia());
+
+        return;
+    }
+
+
+    public function ventasPorDia()
+    {
+        return app(VentasPorDia::class)->ejecutar($this->fechaInicio, $this->fechaFin);
+    }
+
+    public function aplicarFiltros(): void
+    {
+        $this->dispatch('actualizarVentasPorDia', ventas: $this->ventasPorDia());
     }
 }
