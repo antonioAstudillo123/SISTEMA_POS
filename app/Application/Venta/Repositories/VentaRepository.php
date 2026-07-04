@@ -4,6 +4,8 @@ namespace App\Application\Venta\Repositories;
 
 use App\Application\Venta\Services\FiltroHistorialVentas;
 use App\Models\Venta;
+use Illuminate\Database\Eloquent\Builder;
+
 
 class VentaRepository
 {
@@ -78,5 +80,30 @@ class VentaRepository
     public function obtenerDetalleVentaPorId(int $ventaId)
     {
         return $this->modelo->with(['detallesVenta', 'usuario', 'caja'])->find($ventaId);
+    }
+
+
+
+    public function queryBase(): Builder
+    {
+        return $this->modelo->query();
+    }
+
+
+    public function obtenerTotalVendido(Builder $query)
+    {
+        return $query->sum('total');
+    }
+
+
+    public function obtenerVentasRealizadas(Builder $query)
+    {
+        return $query->count();
+    }
+
+
+    public function obtenerTicketPromedio(Builder $query)
+    {
+        return $query->avg('total');
     }
 }
