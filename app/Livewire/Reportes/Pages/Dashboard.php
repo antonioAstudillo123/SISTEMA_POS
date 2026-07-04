@@ -2,15 +2,10 @@
 
 namespace App\Livewire\Reportes\Pages;
 
-use App\Application\Caja\Services\Reportes\ObtenerDiferenciaCaja;
-use App\Application\Caja\Services\Reportes\ObtenerVentasCajaActual;
-use App\Application\Venta\Services\Reportes\CalcularProductosVendidos;
-use App\Application\Venta\Services\Reportes\CalcularTicketPromedio;
-use App\Application\Venta\Services\Reportes\CalcularTotalVendido;
-use App\Application\Venta\Services\Reportes\CalcularVentasRealizadas;
-use App\Application\Venta\Services\Reportes\VentasPorDia;
+
+use App\Application\Caja\Services\Reportes\ObtenerResumenCajas;
+use App\Application\Venta\Services\Reportes\ObtenerResumenVentas;
 use Livewire\Attributes\Computed;
-use Livewire\Attributes\On;
 use Livewire\Component;
 
 class Dashboard extends Component
@@ -29,34 +24,58 @@ class Dashboard extends Component
     #[Computed]
     public function totalVendido()
     {
-        return app(CalcularTotalVendido::class)->ejecutar($this->fechaInicio, $this->fechaFin);
+        return app()->make(
+            ObtenerResumenVentas::class,
+            [
+                'fechaInicio' => $this->fechaInicio,
+                'fechaFin' => $this->fechaFin,
+            ]
+        )->calcularTotalVendido();
     }
 
 
     #[Computed]
     public function ventasRealizadas()
     {
-        return app(CalcularVentasRealizadas::class)->ejecutar($this->fechaInicio, $this->fechaFin);
+        return app()->make(
+            ObtenerResumenVentas::class,
+            [
+                'fechaInicio' => $this->fechaInicio,
+                'fechaFin' => $this->fechaFin,
+            ]
+        )->obtenerVentasRealizadas();
     }
 
     #[Computed]
     public function ticketPromedio()
     {
-        return app(CalcularTicketPromedio::class)->ejecutar($this->fechaInicio, $this->fechaFin);
+        return app()->make(
+            ObtenerResumenVentas::class,
+            [
+                'fechaInicio' => $this->fechaInicio,
+                'fechaFin' => $this->fechaFin,
+            ]
+        )->calcularTicketPromedio();
     }
 
 
     #[Computed]
     public function productosVendidos()
     {
-        return app(CalcularProductosVendidos::class)->ejecutar($this->fechaInicio, $this->fechaFin);
+        return app()->make(
+            ObtenerResumenVentas::class,
+            [
+                'fechaInicio' => $this->fechaInicio,
+                'fechaFin' => $this->fechaFin,
+            ]
+        )->calcularProductosVendidos();
     }
 
 
     #[Computed]
     public function ventaCajaActual()
     {
-        return app(ObtenerVentasCajaActual::class)->ejecutar();
+        return app(ObtenerResumenCajas::class)->obtenerVentasCajaActual();
     }
 
 
@@ -64,7 +83,7 @@ class Dashboard extends Component
     #[Computed]
     public function diferenciaCajas()
     {
-        return app(ObtenerDiferenciaCaja::class)->ejecutar();
+        return app(ObtenerResumenCajas::class)->obtenerDiferenciaCaja();
     }
 
 
@@ -80,7 +99,13 @@ class Dashboard extends Component
 
     public function ventasPorDia()
     {
-        return app(VentasPorDia::class)->ejecutar($this->fechaInicio, $this->fechaFin);
+        return app()->make(
+            ObtenerResumenVentas::class,
+            [
+                'fechaInicio' => $this->fechaInicio,
+                'fechaFin' => $this->fechaFin,
+            ]
+        )->ventasPorDia();
     }
 
     public function aplicarFiltros(): void

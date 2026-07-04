@@ -5,12 +5,18 @@ namespace App\Application\Caja\Services\Reportes;
 use App\Application\Caja\Repositories\CajaRepository;
 
 
-class ObtenerVentasCajaActual
+class ObtenerResumenCajas
 {
     public function __construct(private CajaRepository $cajaRepository) {}
 
 
-    public function ejecutar()
+    public function obtenerDiferenciaCaja()
+    {
+        return $this->cajaRepository->obtenerDiferenciaCajasCerradas();
+    }
+
+
+    public function obtenerVentasCajaActual()
     {
         $query = $this->cajaRepository->queryBase();
 
