@@ -139,7 +139,7 @@
                     </div>
 
 
-                    <x-nav-link :active="request()->routeIs('reportes.*')">
+                    <x-nav-link :href="route('reportes.index')">
                         Reportes
                     </x-nav-link>
 
@@ -235,7 +235,7 @@
             <x-responsive-nav-link :href="route('cajas.aperturar')">Apertura de caja</x-responsive-nav-link>
             <x-responsive-nav-link :href="route('cajas.cerrar')">Corte de caja</x-responsive-nav-link>
             <x-responsive-nav-link :href="route('cajas.historial.cortes')">Historial de cortes</x-responsive-nav-link>
-            <x-responsive-nav-link :active="request()->routeIs('reportes.*')">
+            <x-responsive-nav-link :href="route('reportes.index')">
                 Reportes
             </x-responsive-nav-link>
         </div>

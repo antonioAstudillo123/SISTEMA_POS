@@ -24,3 +24,4 @@ require __DIR__ . '/caja.php';
 require __DIR__ . '/marca.php';
 require __DIR__ . '/categoria.php';
 require __DIR__ . '/almacen.php';
+require __DIR__ . '/reportes.php';
