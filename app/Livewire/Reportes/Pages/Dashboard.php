@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Reportes\Pages;
 
+use App\Application\Venta\Services\Reportes\CalcularProductosVendidos;
 use App\Application\Venta\Services\Reportes\CalcularTicketPromedio;
 use App\Application\Venta\Services\Reportes\CalcularTotalVendido;
 use App\Application\Venta\Services\Reportes\CalcularVentasRealizadas;
@@ -38,6 +39,13 @@ class Dashboard extends Component
     public function ticketPromedio()
     {
         return app(CalcularTicketPromedio::class)->ejecutar($this->fechaInicio, $this->fechaFin);
+    }
+
+
+    #[Computed]
+    public function productosVendidos()
+    {
+        return app(CalcularProductosVendidos::class)->ejecutar($this->fechaInicio, $this->fechaFin);
     }
 
 

@@ -60,14 +60,14 @@
 
                 <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
                     <p class="text-sm text-gray-500">Productos vendidos</p>
-                    <p class="mt-3 text-2xl font-bold text-gray-900">136</p>
+                    <p class="mt-3 text-2xl font-bold text-gray-900">{{ $this->productosVendidos }}</p>
                     <p class="mt-2 text-xs text-gray-400">Unidades vendidas</p>
                 </div>
 
                 <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-                    <p class="text-sm text-gray-500">Descuentos</p>
+                    <p class="text-sm text-gray-500">Venta caja actual</p>
                     <p class="mt-3 text-2xl font-bold text-gray-900">$320.00</p>
-                    <p class="mt-2 text-xs text-gray-400">Total aplicado</p>
+                    <p class="mt-2 text-xs text-gray-400">Total de la caja abierta</p>
                 </div>
 
                 <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">

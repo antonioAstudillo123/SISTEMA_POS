@@ -3,6 +3,7 @@
 namespace App\Application\Venta\Repositories;
 
 use App\Models\DetalleVenta;
+use Illuminate\Database\Eloquent\Builder;
 
 
 class VentaDetalleRepository
@@ -20,11 +21,24 @@ class VentaDetalleRepository
         }
     }
 
+    public function queryBase()
+    {
+        return $this->modelo->query();
+    }
+
+
+    public function calcularProductosVendidos(Builder $query)
+    {
+        return $query->sum('cantidad');
+    }
+
 
     private function crearLinea(array $item)
     {
         return $this->modelo->create($item);
     }
+
+
 
     private function formatearLinea(array $item, int $ventaId)
     {
