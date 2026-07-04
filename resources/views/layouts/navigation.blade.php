@@ -80,9 +80,6 @@
                                 <x-dropdown-link :href="route('almacen.historialMovimientos')">
                                     Historial de movimientos
                                 </x-dropdown-link>
-                                <x-dropdown-link>
-                                    Stock bajo
-                                </x-dropdown-link>
                             </x-slot>
                         </x-dropdown>
                     </div>
@@ -226,7 +223,6 @@
             <x-responsive-nav-link :href="route('almacen.entradasStock')">Entradas de stock</x-responsive-nav-link>
             <x-responsive-nav-link :href="route('almacen.ajusteInventario')">Ajustes de inventario</x-responsive-nav-link>
             <x-responsive-nav-link :href="route('almacen.historialMovimientos')">Historial de movimientos</x-responsive-nav-link>
-            <x-responsive-nav-link>Stock bajo</x-responsive-nav-link>
 
             <div class="px-4 pt-4 pb-1 text-xs font-semibold text-gray-400 uppercase">
                 Ventas
