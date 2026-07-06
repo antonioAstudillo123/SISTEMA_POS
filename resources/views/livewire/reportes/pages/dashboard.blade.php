@@ -152,24 +152,42 @@
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-gray-100">
-                                <tr>
-                                    <td class="px-5 py-4 text-gray-600">03/07/2026</td>
-                                    <td class="px-5 py-4 font-medium text-gray-900">VNT-00025</td>
-                                    <td class="px-5 py-4 text-gray-600">Efectivo</td>
-                                    <td class="px-5 py-4 text-right font-semibold text-gray-900">$553.22</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-5 py-4 text-gray-600">03/07/2026</td>
-                                    <td class="px-5 py-4 font-medium text-gray-900">VNT-00024</td>
-                                    <td class="px-5 py-4 text-gray-600">Tarjeta</td>
-                                    <td class="px-5 py-4 text-right font-semibold text-gray-900">$203.18</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-5 py-4 text-gray-600">02/07/2026</td>
-                                    <td class="px-5 py-4 font-medium text-gray-900">VNT-00023</td>
-                                    <td class="px-5 py-4 text-gray-600">Efectivo</td>
-                                    <td class="px-5 py-4 text-right font-semibold text-gray-900">$189.50</td>
-                                </tr>
+                                @forelse ($this->ultimasVentas as $item)
+                                    <tr>
+                                        <td class="px-5 py-4 text-gray-600">
+                                            {{ $item->created_at->format('d M Y, h:i A') }}</td>
+                                        <td class="px-5 py-4 font-medium text-gray-900">{{ $item->folio }}</td>
+                                        <td class="px-5 py-4 text-gray-600">{{ $item->metodo_pago }}</td>
+                                        <td class="px-5 py-4 text-right font-semibold text-gray-900">
+                                            ${{ format_money($item->total) }}</td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="4" class="py-10">
+                                            <div class="flex flex-col items-center justify-center gap-3">
+                                                <div class="rounded-full bg-gray-100 p-4">
+                                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                                        class="h-8 w-8 text-gray-400" fill="none" viewBox="0 0 24 24"
+                                                        stroke="currentColor" stroke-width="1.5">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                            d="M2.25 3h1.386c.51 0 .955.343 1.087.836L5.29 6.25m0 0h13.17c.776 0 1.354.747 1.15 1.495l-1.5 5.5a1.125 1.125 0 0 1-1.086.83H8.12a1.125 1.125 0 0 1-1.086-.83L5.29 6.25ZM5.29 6.25 4.523 3.836M8.25 18.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm9 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+                                                    </svg>
+                                                </div>
+
+                                                <div class="text-center">
+                                                    <h3 class="text-sm font-semibold text-gray-700">
+                                                        Aún no hay ventas registradas
+                                                    </h3>
+
+                                                    <p class="mt-1 text-sm text-gray-500">
+                                                        Las últimas ventas aparecerán aquí cuando se realice
+                                                        la primera compra.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforelse
                             </tbody>
                         </table>
                     </div>

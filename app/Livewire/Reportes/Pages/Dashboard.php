@@ -37,6 +37,19 @@ class Dashboard extends Component
 
 
     #[Computed]
+    public function ultimasVentas()
+    {
+        return app()->make(
+            ObtenerResumenVentas::class,
+            [
+                'fechaInicio' => $this->fechaInicio,
+                'fechaFin' => $this->fechaFin,
+            ]
+        )->obtenerUltimasVentas();
+    }
+
+
+    #[Computed]
     public function ventasRealizadas()
     {
         return app()->make(

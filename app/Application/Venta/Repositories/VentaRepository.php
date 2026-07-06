@@ -128,4 +128,13 @@ class VentaRepository
             ->groupBy('metodo_pago')
             ->get();
     }
+
+
+
+    public function obtenerUltimasVentas(?int $cantidad = 5)
+    {
+        return $this->queryBase()->latest()
+            ->limit($cantidad)
+            ->get();
+    }
 }

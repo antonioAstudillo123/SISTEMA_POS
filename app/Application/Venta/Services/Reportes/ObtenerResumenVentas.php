@@ -63,6 +63,12 @@ class ObtenerResumenVentas
     }
 
 
+    public function obtenerUltimasVentas(?int $cantidad = 3)
+    {
+        return $this->ventaRepository->obtenerUltimasVentas($cantidad);
+    }
+
+
 
     private function obtenerQueryBase()
     {
