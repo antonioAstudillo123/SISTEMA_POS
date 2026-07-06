@@ -4,6 +4,7 @@ namespace App\Application\Venta\Repositories;
 
 use App\Models\DetalleVenta;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\DB;
 
 
 class VentaDetalleRepository
@@ -30,6 +31,21 @@ class VentaDetalleRepository
     public function calcularProductosVendidos(Builder $query)
     {
         return $query->sum('cantidad');
+    }
+
+
+    public function obtenerProductosMasVendidos(Builder $query, ?int $limite = 5)
+    {
+        return $query
+            ->select(
+                'producto_id',
+                'nombre_producto',
+                DB::raw('SUM(cantidad) as veces_vendido')
+            )
+            ->groupBy('producto_id', 'nombre_producto')
+            ->orderByDesc('veces_vendido')
+            ->limit($limite)
+            ->get();
     }
 
 

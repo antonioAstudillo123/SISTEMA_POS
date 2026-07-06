@@ -4,6 +4,7 @@ namespace App\Livewire\Reportes\Pages;
 
 
 use App\Application\Caja\Services\Reportes\ObtenerResumenCajas;
+use App\Application\Producto\Services\Reportes\ObtenerResumenProductos;
 use App\Application\Venta\Services\Reportes\ObtenerResumenVentas;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
@@ -92,6 +93,7 @@ class Dashboard extends Component
     {
         $this->reset(['fechaInicio', 'fechaFin']);
         $this->dispatch('actualizarVentasPorDia', ventas: $this->ventasPorDia());
+        $this->dispatch('actualizarProductoMasVendido', productos: $this->productosMasVendidos());
 
         return;
     }
@@ -111,5 +113,12 @@ class Dashboard extends Component
     public function aplicarFiltros(): void
     {
         $this->dispatch('actualizarVentasPorDia', ventas: $this->ventasPorDia());
+        $this->dispatch('actualizarProductoMasVendido', productos: $this->productosMasVendidos());
+    }
+
+
+    public function productosMasVendidos()
+    {
+        return app(ObtenerResumenProductos::class)->ejecutar($this->fechaInicio, $this->fechaFin);
     }
 }

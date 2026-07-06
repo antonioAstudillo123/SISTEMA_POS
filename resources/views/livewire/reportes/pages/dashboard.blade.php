@@ -105,7 +105,7 @@
 
                     <div
                         class="flex h-80 items-center justify-center rounded-xl border border-dashed border-gray-300 bg-gray-50">
-                        <p class="text-sm text-gray-400">Aquí va la gráfica de productos más vendidos</p>
+                        <canvas id="productosMasVendidosChart"></canvas>
                     </div>
                 </div>
 
@@ -256,14 +256,24 @@
 @script
     <script>
         let ventasPorDiaChart = null;
+        let productosMasVendidosChart = null;
 
         document.addEventListener('livewire:initialized', () => {
             $wire.ventasPorDia().then(res => {
                 renderVentasPorDia(res);
             });
 
+            $wire.productosMasVendidos().then(res => {
+                renderProductosMasVendidos(res);
+            });
+
             $wire.on('actualizarVentasPorDia', event => {
                 renderVentasPorDia(event.ventas);
+            });
+
+
+            $wire.on('actualizarProductoMasVendido', event => {
+                renderProductosMasVendidos(event.productos);
             });
         });
 
@@ -313,6 +323,68 @@
                     maintainAspectRatio: false
                 }
             });
+        }
+
+
+
+        function renderProductosMasVendidos(res) {
+
+            const ctx = document.getElementById('productosMasVendidosChart');
+
+            if (!ctx) return;
+
+            if (productosMasVendidosChart) {
+                productosMasVendidosChart.destroy();
+            }
+
+
+            const labels = res.map(item => item.nombre_producto);
+            const data = res.map(item => item.veces_vendido);
+
+            productosMasVendidosChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Unidades vendidas',
+                        data: data,
+                        borderWidth: 1,
+                        borderRadius: 8,
+                        barThickness: 28,
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.raw} unidades vendidas`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: {
+                                precision: 0
+                            }
+                        },
+                        y: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+
         }
     </script>
 @endscript
