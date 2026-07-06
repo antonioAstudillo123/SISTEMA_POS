@@ -117,7 +117,7 @@
 
                     <div
                         class="flex h-80 items-center justify-center rounded-xl border border-dashed border-gray-300 bg-gray-50">
-                        <p class="text-sm text-gray-400">Aquí va la gráfica de métodos de pago</p>
+                        <canvas id = "ventasMetodoPagoChart"></canvas>
                     </div>
                 </div>
 
@@ -129,7 +129,7 @@
 
                     <div
                         class="flex h-80 items-center justify-center rounded-xl border border-dashed border-gray-300 bg-gray-50">
-                        <p class="text-sm text-gray-400">Aquí va la gráfica de movimientos</p>
+                        <canvas id = "movimientosInventarioChart"> </canvas>
                     </div>
                 </div>
             </div>
@@ -257,6 +257,8 @@
     <script>
         let ventasPorDiaChart = null;
         let productosMasVendidosChart = null;
+        let metodosDePagoChart = null;
+        let movimientosInventarioChart = null;
 
         document.addEventListener('livewire:initialized', () => {
             $wire.ventasPorDia().then(res => {
@@ -267,8 +269,27 @@
                 renderProductosMasVendidos(res);
             });
 
+            $wire.resumenMetodosDePago().then(res => {
+                renderMetodosDePago(res);
+            });
+
+
+            $wire.obtenerResumenMovimientosInventario().then(res => {
+                renderMovimientosInventario(res);
+            });
+
+
             $wire.on('actualizarVentasPorDia', event => {
                 renderVentasPorDia(event.ventas);
+            });
+
+
+            $wire.on('actualizarMetodosDePagoChart', event => {
+                renderMetodosDePago(event.metodos);
+            });
+
+            $wire.on('actualizarMovimientosInventarioChart', event => {
+                renderMovimientosInventario(event.movimientos);
             });
 
 
@@ -379,6 +400,111 @@
                         y: {
                             grid: {
                                 display: false
+                            }
+                        }
+                    }
+                }
+            });
+
+        }
+
+
+
+        function renderMetodosDePago(res) {
+
+            const ctxMetodoPago = document.getElementById('ventasMetodoPagoChart');
+
+            if (metodosDePagoChart) {
+                metodosDePagoChart.destroy();
+            }
+
+            const labels = res.map(item => item.metodo_pago);
+            const data = res.map(item => item.cantidad);
+
+            metodosDePagoChart = new Chart(ctxMetodoPago, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Ventas',
+                        data: data,
+                        borderWidth: 2,
+                        hoverOffset: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '65%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const total = context.dataset.data.reduce((acc, value) => acc + value, 0);
+                                    const value = context.raw;
+                                    const percentage = ((value / total) * 100).toFixed(1);
+
+                                    return `${context.label}: ${value} ventas (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+        }
+
+
+
+        function renderMovimientosInventario(res) {
+
+            const ctxMovimientos = document.getElementById('movimientosInventarioChart');
+
+            if (movimientosInventarioChart) {
+                movimientosInventarioChart.destroy();
+            }
+
+
+            const entradas = res.total_entradas === null ? 0 : res.total_entradas;
+            const salidas = res.total_salidas === null ? 0 : res.total_salidas;
+            const ajustes = res.total_ajustes === null ? 0 : res.total_ajustes;
+
+            movimientosInventarioChart = new Chart(ctxMovimientos, {
+                type: 'doughnut',
+                data: {
+                    labels: [
+                        'Entradas',
+                        'Salidas',
+                        'Ajustes'
+                    ],
+                    datasets: [{
+                        data: [entradas, salidas, ajustes],
+                        borderWidth: 2,
+                        hoverOffset: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '65%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const total = context.dataset.data
+                                        .reduce((acc, value) => acc + value, 0);
+
+                                    const value = context.raw;
+                                    const percentage = ((value / total) * 100).toFixed(1);
+
+                                    return `${context.label}: ${value} movimientos (${percentage}%)`;
+                                }
                             }
                         }
                     }

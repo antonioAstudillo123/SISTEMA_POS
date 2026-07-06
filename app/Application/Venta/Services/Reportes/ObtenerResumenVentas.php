@@ -57,6 +57,13 @@ class ObtenerResumenVentas
 
 
 
+    public function resumenMetodosDePago()
+    {
+        return $this->ventaRepository->resumenMetodosDePago($this->query);
+    }
+
+
+
     private function obtenerQueryBase()
     {
         return  $this->ventaRepository->queryBase();

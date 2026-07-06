@@ -43,6 +43,7 @@ class MovimientosInventarioRepository
     }
 
 
+
     public function obtenerMovimientoPorId(int $id): MovimientoInventario
     {
         return $this->queryBase()->where('id', $id)->with(['producto', 'venta', 'usuario'])->first();

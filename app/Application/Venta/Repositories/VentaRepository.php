@@ -118,4 +118,14 @@ class VentaRepository
             ->orderBy('fecha')
             ->get();
     }
+
+
+    public function resumenMetodosDePago(Builder $query)
+    {
+        return $query
+            ->selectRaw('metodo_pago')
+            ->selectRaw('COUNT(*) as cantidad')
+            ->groupBy('metodo_pago')
+            ->get();
+    }
 }

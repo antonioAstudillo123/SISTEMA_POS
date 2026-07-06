@@ -3,6 +3,7 @@
 namespace App\Livewire\Reportes\Pages;
 
 
+use App\Application\Almacen\Services\Reportes\ResumenMovimientosInventario;
 use App\Application\Caja\Services\Reportes\ObtenerResumenCajas;
 use App\Application\Producto\Services\Reportes\ObtenerResumenProductos;
 use App\Application\Venta\Services\Reportes\ObtenerResumenVentas;
@@ -94,6 +95,8 @@ class Dashboard extends Component
         $this->reset(['fechaInicio', 'fechaFin']);
         $this->dispatch('actualizarVentasPorDia', ventas: $this->ventasPorDia());
         $this->dispatch('actualizarProductoMasVendido', productos: $this->productosMasVendidos());
+        $this->dispatch('actualizarMetodosDePagoChart', metodos: $this->resumenMetodosDePago());
+        $this->dispatch('actualizarMovimientosInventarioChart', movimientos: $this->obtenerResumenMovimientosInventario());
 
         return;
     }
@@ -112,13 +115,40 @@ class Dashboard extends Component
 
     public function aplicarFiltros(): void
     {
+
         $this->dispatch('actualizarVentasPorDia', ventas: $this->ventasPorDia());
         $this->dispatch('actualizarProductoMasVendido', productos: $this->productosMasVendidos());
+        $this->dispatch('actualizarMetodosDePagoChart', metodos: $this->resumenMetodosDePago());
+        $this->dispatch('actualizarMovimientosInventarioChart', movimientos: $this->obtenerResumenMovimientosInventario());
     }
 
 
     public function productosMasVendidos()
     {
         return app(ObtenerResumenProductos::class)->ejecutar($this->fechaInicio, $this->fechaFin);
+    }
+
+
+    public function resumenMetodosDePago()
+    {
+        return app()->make(
+            ObtenerResumenVentas::class,
+            [
+                'fechaInicio' => $this->fechaInicio,
+                'fechaFin' => $this->fechaFin,
+            ]
+        )->resumenMetodosDePago();
+    }
+
+
+    public function obtenerResumenMovimientosInventario()
+    {
+        return app()->make(
+            ResumenMovimientosInventario::class,
+            [
+                'fechaInicio' => $this->fechaInicio,
+                'fechaFin' => $this->fechaFin,
+            ]
+        )->movimientosInventario();
     }
 }
