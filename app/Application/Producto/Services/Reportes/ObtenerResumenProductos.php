@@ -3,6 +3,7 @@
 namespace App\Application\Producto\Services\Reportes;
 
 
+use App\Application\Producto\Repositories\ProductoRepository;
 use App\Application\Venta\Repositories\VentaDetalleRepository;
 
 class ObtenerResumenProductos
@@ -25,5 +26,12 @@ class ObtenerResumenProductos
         }
 
         return $this->ventaDetalleRepository->obtenerProductosMasVendidos($query);
+    }
+
+
+
+    public function productosConStockBajo(?int $stockBajo = 10, ?int $paginador = 10)
+    {
+        return app(ProductoRepository::class)->obtenerProductosConStockBajo($stockBajo,  $paginador);
     }
 }

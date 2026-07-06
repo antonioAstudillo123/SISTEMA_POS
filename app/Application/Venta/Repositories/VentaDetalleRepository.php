@@ -49,6 +49,7 @@ class VentaDetalleRepository
     }
 
 
+
     private function crearLinea(array $item)
     {
         return $this->modelo->create($item);

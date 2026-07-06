@@ -9,9 +9,11 @@ use App\Application\Producto\Services\Reportes\ObtenerResumenProductos;
 use App\Application\Venta\Services\Reportes\ObtenerResumenVentas;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class Dashboard extends Component
 {
+    use WithPagination;
 
     public ?string $fechaInicio = null;
     public ?string $fechaFin = null;
@@ -71,6 +73,13 @@ class Dashboard extends Component
                 'fechaFin' => $this->fechaFin,
             ]
         )->calcularTicketPromedio();
+    }
+
+
+    #[Computed]
+    public function productosStockBajo()
+    {
+        return app(ObtenerResumenProductos::class)->productosConStockBajo(5, 3);
     }
 
 

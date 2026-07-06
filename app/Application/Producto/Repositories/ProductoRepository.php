@@ -119,6 +119,16 @@ class ProductoRepository
             ->first();
     }
 
+    public function obtenerProductosConStockBajo(int $stockMinimo, int $cantidadDeProductos)
+    {
+        $query = $this->crearQueryBase()->where('stock', '<', $stockMinimo);
+
+
+        $query = $this->conCategoriaYMarca($query);
+
+        return $query->paginate($cantidadDeProductos);
+    }
+
 
 
     public function conCategoriaYMarca(Builder $query): Builder
