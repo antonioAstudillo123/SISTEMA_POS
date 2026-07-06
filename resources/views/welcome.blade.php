@@ -65,7 +65,7 @@
                 </p>
 
                 <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-                    <a href="{{ route('login') }}"
+                    <a href="{{ route('reportes.index') }}"
                         class="rounded-2xl bg-blue-500 px-7 py-3.5 text-center text-sm font-bold text-white shadow-lg shadow-blue-500/25 transition hover:bg-blue-400">
                         Entrar al sistema
                     </a>
